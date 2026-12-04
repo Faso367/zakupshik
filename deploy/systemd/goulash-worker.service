@@ -1,0 +1,17 @@
+[Unit]
+Description=Goulash catalog worker
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=goulash
+Group=goulash
+WorkingDirectory=/opt/goulash/backend
+EnvironmentFile=/etc/goulash/backend.env
+ExecStart=/opt/goulash/backend/.venv/bin/python -m goulash.worker serve
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+[Unit]
+Description=Schedule the Goulash weekly catalog run
+
+[Timer]
+OnCalendar=Mon *-*-* 04:00:00 Asia/Yekaterinburg
+Persistent=true
+Unit=goulash-weekly.service
+
+[Install]
+WantedBy=timers.target

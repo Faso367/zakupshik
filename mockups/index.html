@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goulash · Поиск поставщиков</title>
+<link rel="stylesheet" href="assets/catalog-fonts.css"><link rel="stylesheet" href="assets/catalog-icons.css"><link rel="stylesheet" href="catalog.css">
+<style>body{margin:0;background:#e8e7e8;color:#29262e;font:14px Manrope,Arial,sans-serif}.switcher{display:flex;align-items:center;gap:4px;padding:8px 18px;flex-wrap:wrap;max-width:1260px;margin:auto}.switcher[hidden]{display:none}.switcher span{font-size:12px;margin-right:8px}.switcher a{font-weight:650;color:#423a48;text-decoration:none;padding:6px 12px;border-radius:20px}.switcher a[aria-current]{background:white;box-shadow:0 1px 5px #29262e1c}.switcher a:focus-visible{outline:2px solid #553080}#goods-round{max-width:1280px;margin:auto}@media(max-width:440px){.switcher{padding:6px}.switcher a{padding:6px 8px}.switcher span{margin-right:2px}}</style></head>
+<body><nav hidden class="switcher" aria-label="Варианты интерфейса"><span>Макеты</span><a href="#market">Витрина</a><a href="#desk">Пульт</a><a href="#route">Маршрут</a></nav>
+<main id="goods-round" class="viz-carousel" aria-label="Поиск и отбор поставщиков" data-previous-label="Назад" data-next-label="Вперёд">
+<section class="goods market" data-mode="market" data-variant="Витрина" aria-label="Витрина" hidden></section>
+<section class="goods desk" data-mode="desk" data-variant="Пульт" aria-label="Пульт" hidden></section>
+<section class="goods route" data-mode="route" data-variant="Маршрут" aria-label="Маршрут"></section>
+</main><script src="catalog-data.js"></script><script src="catalog.js"></script>
+<script>
+function showMock(){const modes=document.querySelectorAll('.goods');const match=[...modes].find(el=>'#'+el.dataset.mode===location.hash)||document.querySelector('.goods.route');document.querySelector('.switcher').hidden=match.dataset.mode==='route';for(const el of modes)el.hidden=el!==match;for(const a of document.querySelectorAll('.switcher a')){if(a.hash==='#'+match.dataset.mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}}
+addEventListener('hashchange',showMock);showMock();
+</script></body></html>

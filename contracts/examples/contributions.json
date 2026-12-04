@@ -1,0 +1,774 @@
+{
+  "guest-post": {
+    "request": {
+      "method": "POST",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000001/comments",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "X-CSRF-Token": "0000000000000000000000000000000000000000000000000000000000000000",
+        "Idempotency-Key": "comment-001"
+      },
+      "body": {
+        "text": "Отправил запрос на 500 кг. В пятницу уточнить стоимость доставки."
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "comment": {
+          "id": "60000000-0000-4000-8000-000000000001",
+          "text": "Отправил запрос на 500 кг. В пятницу уточнить стоимость доставки.",
+          "created_at": "2026-12-04T07:30:00Z"
+        },
+        "count": 1
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "guest-retry": {
+    "request": {
+      "method": "POST",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000001/comments",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "X-CSRF-Token": "0000000000000000000000000000000000000000000000000000000000000000",
+        "Idempotency-Key": "comment-001"
+      },
+      "body": {
+        "text": "Отправил запрос на 500 кг. В пятницу уточнить стоимость доставки."
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "comment": {
+          "id": "60000000-0000-4000-8000-000000000001",
+          "text": "Отправил запрос на 500 кг. В пятницу уточнить стоимость доставки.",
+          "created_at": "2026-12-04T07:30:00Z"
+        },
+        "count": 1
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "guest-same-text-new-key": {
+    "request": {
+      "method": "POST",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000001/comments",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "X-CSRF-Token": "0000000000000000000000000000000000000000000000000000000000000000",
+        "Idempotency-Key": "comment-002"
+      },
+      "body": {
+        "text": "Отправил запрос на 500 кг. В пятницу уточнить стоимость доставки."
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "comment": {
+          "id": "60000000-0000-4000-8000-000000000002",
+          "text": "Отправил запрос на 500 кг. В пятницу уточнить стоимость доставки.",
+          "created_at": "2026-12-04T07:31:00Z"
+        },
+        "count": 2
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "guest-read-clean-browser": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000001/comments"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "comments": [
+          {
+            "id": "60000000-0000-4000-8000-000000000001",
+            "text": "Отправил запрос на 500 кг. В пятницу уточнить стоимость доставки.",
+            "created_at": "2026-12-04T07:30:00Z"
+          },
+          {
+            "id": "60000000-0000-4000-8000-000000000002",
+            "text": "Отправил запрос на 500 кг. В пятницу уточнить стоимость доставки.",
+            "created_at": "2026-12-04T07:31:00Z"
+          }
+        ],
+        "count": 2
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "b-unchanged": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000002/comments"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "comments": [],
+        "count": 0
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "comment-csrf-required": {
+    "request": {
+      "method": "POST",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000001/comments",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "Idempotency-Key": "comment-bad-csrf"
+      },
+      "body": {
+        "text": "Отправил запрос на 500 кг. В пятницу уточнить стоимость доставки."
+      }
+    },
+    "response": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "invalid_csrf",
+          "message": "Обновите сеанс и повторите запрос."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "comment-empty": {
+    "request": {
+      "method": "POST",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000001/comments",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "X-CSRF-Token": "0000000000000000000000000000000000000000000000000000000000000000",
+        "Idempotency-Key": "comment-empty"
+      },
+      "body": {
+        "text": " "
+      }
+    },
+    "response": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Введите текст комментария.",
+          "fields": [
+            {
+              "field": "text",
+              "code": "validation_error"
+            }
+          ]
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "comment-rate-limit": {
+    "request": {
+      "method": "POST",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000001/comments",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "X-CSRF-Token": "0000000000000000000000000000000000000000000000000000000000000000",
+        "Idempotency-Key": "comment-003"
+      },
+      "body": {
+        "text": "Отправил запрос на 500 кг. В пятницу уточнить стоимость доставки."
+      }
+    },
+    "response": {
+      "status": 429,
+      "body": {
+        "error": {
+          "code": "rate_limited",
+          "message": "Попробуйте позже."
+        }
+      },
+      "headers": {
+        "Retry-After": "30",
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "create-category": {
+    "request": {
+      "method": "POST",
+      "path": "/api/categories",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "X-CSRF-Token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "body": {
+        "name": "Крупы"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "10000000-0000-4000-8000-000000000004",
+        "name": "Крупы",
+        "author": {
+          "$ref": "fixtures.json#/buyers/anna"
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "duplicate-category": {
+    "request": {
+      "method": "POST",
+      "path": "/api/categories",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "X-CSRF-Token": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "body": {
+        "name": "  КРУПЫ "
+      }
+    },
+    "response": {
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "category_exists",
+          "message": "Такая категория уже есть.",
+          "fields": [
+            {
+              "field": "name",
+              "code": "category_exists"
+            }
+          ]
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "public-category": {
+    "request": {
+      "method": "GET",
+      "path": "/api/categories"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "$ref": "fixtures.json#/categories/flour"
+          },
+          {
+            "$ref": "fixtures.json#/categories/sugar"
+          },
+          {
+            "$ref": "fixtures.json#/categories/empty"
+          },
+          {
+            "$ref": "#/create-category/response/body"
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "empty-new-category": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000004"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": []
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "minimal-candidate": {
+    "request": {
+      "method": "POST",
+      "path": "/api/candidates",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "X-CSRF-Token": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "Idempotency-Key": "candidate-001"
+      },
+      "body": {
+        "name": "Кандидат В",
+        "category_id": "10000000-0000-4000-8000-000000000004"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "supplier": {
+          "id": "30000000-0000-4000-8000-000000000003",
+          "name": "Кандидат В",
+          "verification": "unverified",
+          "author": {
+            "$ref": "fixtures.json#/buyers/boris"
+          },
+          "source_url": null,
+          "updated_at": null,
+          "refresh_available": false
+        },
+        "product": {
+          "id": "40000000-0000-4000-8000-000000000004",
+          "supplier_id": "30000000-0000-4000-8000-000000000003",
+          "category_id": "10000000-0000-4000-8000-000000000004",
+          "name": null
+        },
+        "offer": {
+          "id": "50000000-0000-4000-8000-000000000005",
+          "supplier_product_id": "40000000-0000-4000-8000-000000000004",
+          "warehouse": null,
+          "minimum_order": null,
+          "price": {
+            "kind": "unknown"
+          },
+          "documents": {
+            "kind": "unknown"
+          },
+          "delivery": null
+        },
+        "selected": true
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "retry-candidate": {
+    "request": {
+      "method": "POST",
+      "path": "/api/candidates",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "X-CSRF-Token": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "Idempotency-Key": "candidate-001"
+      },
+      "body": {
+        "name": "Кандидат В",
+        "category_id": "10000000-0000-4000-8000-000000000004"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "supplier": {
+          "id": "30000000-0000-4000-8000-000000000003",
+          "name": "Кандидат В",
+          "verification": "unverified",
+          "author": {
+            "$ref": "fixtures.json#/buyers/boris"
+          },
+          "source_url": null,
+          "updated_at": null,
+          "refresh_available": false
+        },
+        "product": {
+          "id": "40000000-0000-4000-8000-000000000004",
+          "supplier_id": "30000000-0000-4000-8000-000000000003",
+          "category_id": "10000000-0000-4000-8000-000000000004",
+          "name": null
+        },
+        "offer": {
+          "id": "50000000-0000-4000-8000-000000000005",
+          "supplier_product_id": "40000000-0000-4000-8000-000000000004",
+          "warehouse": null,
+          "minimum_order": null,
+          "price": {
+            "kind": "unknown"
+          },
+          "documents": {
+            "kind": "unknown"
+          },
+          "delivery": null
+        },
+        "selected": true
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "candidate-with-delivery": {
+    "request": {
+      "method": "POST",
+      "path": "/api/candidates",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "X-CSRF-Token": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "Idempotency-Key": "candidate-002"
+      },
+      "body": {
+        "name": "Кандидат Г",
+        "category_id": "10000000-0000-4000-8000-000000000004",
+        "source_url": "https://candidate.example/sales",
+        "contact": {
+          "kind": "email",
+          "value": "sales@candidate.example"
+        },
+        "delivery": {
+          "territory_codes": [
+            "ekaterinburg"
+          ],
+          "tariff_text": "Уточнить по телефону",
+          "lead_time": {
+            "max": 24,
+            "unit": "hour",
+            "start": "payment",
+            "end": "delivery"
+          },
+          "free_delivery_from": {
+            "value": 20,
+            "unit": "t"
+          }
+        }
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "supplier": {
+          "id": "30000000-0000-4000-8000-000000000004",
+          "name": "Кандидат Г",
+          "verification": "unverified",
+          "author": {
+            "$ref": "fixtures.json#/buyers/boris"
+          },
+          "source_url": "https://candidate.example/sales",
+          "updated_at": null,
+          "refresh_available": false
+        },
+        "product": {
+          "id": "40000000-0000-4000-8000-000000000005",
+          "supplier_id": "30000000-0000-4000-8000-000000000004",
+          "category_id": "10000000-0000-4000-8000-000000000004",
+          "name": null
+        },
+        "offer": {
+          "id": "50000000-0000-4000-8000-000000000006",
+          "supplier_product_id": "40000000-0000-4000-8000-000000000005",
+          "warehouse": null,
+          "minimum_order": null,
+          "price": {
+            "kind": "unknown"
+          },
+          "documents": {
+            "kind": "unknown"
+          },
+          "delivery": {
+            "method": "supplier",
+            "territory_codes": [
+              "ekaterinburg"
+            ],
+            "excluded_territory_codes": [],
+            "evidence": {
+              "origin": "manual",
+              "author": {
+                "$ref": "fixtures.json#/buyers/boris"
+              }
+            },
+            "tariff": {
+              "kind": "unknown",
+              "text": "Уточнить по телефону"
+            },
+            "free_delivery_from": {
+              "value": 20,
+              "unit": "t"
+            },
+            "lead_time": {
+              "max": 24,
+              "unit": "hour",
+              "start": "payment",
+              "end": "delivery"
+            },
+            "schedule": null,
+            "pickup": null
+          }
+        },
+        "selected": true
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "catalog-any-territory": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000004"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "supplier": {
+              "$ref": "#/minimal-candidate/response/body/supplier"
+            },
+            "product": {
+              "$ref": "#/minimal-candidate/response/body/product"
+            },
+            "offer": {
+              "$ref": "#/minimal-candidate/response/body/offer"
+            },
+            "assessment": {
+              "result": "eligible",
+              "minimum": "not_requested",
+              "delivery": "not_requested"
+            },
+            "contact": null,
+            "comment_count": 0,
+            "contact_status": null,
+            "selected": null
+          },
+          {
+            "supplier": {
+              "$ref": "#/candidate-with-delivery/response/body/supplier"
+            },
+            "product": {
+              "$ref": "#/candidate-with-delivery/response/body/product"
+            },
+            "offer": {
+              "$ref": "#/candidate-with-delivery/response/body/offer"
+            },
+            "assessment": {
+              "result": "eligible",
+              "minimum": "not_requested",
+              "delivery": "not_requested"
+            },
+            "contact": {
+              "kind": "email",
+              "value": "sales@candidate.example",
+              "href": "mailto:sales@candidate.example",
+              "source_url": null
+            },
+            "comment_count": 0,
+            "contact_status": null,
+            "selected": null
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "catalog-manual-territory": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000004",
+        "territory_code": "ekaterinburg"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "supplier": {
+              "$ref": "#/candidate-with-delivery/response/body/supplier"
+            },
+            "product": {
+              "$ref": "#/candidate-with-delivery/response/body/product"
+            },
+            "offer": {
+              "$ref": "#/candidate-with-delivery/response/body/offer"
+            },
+            "assessment": {
+              "result": "clarify",
+              "minimum": "not_requested",
+              "delivery": "manual"
+            },
+            "contact": {
+              "kind": "email",
+              "value": "sales@candidate.example",
+              "href": "mailto:sales@candidate.example",
+              "source_url": null
+            },
+            "comment_count": 0,
+            "contact_status": null,
+            "selected": null
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "catalog-confirmed-territory": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000004",
+        "territory_code": "ekaterinburg",
+        "confirmed_delivery": true
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": []
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "catalog-money-threshold": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000004",
+        "max_free_delivery": 20000
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": []
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "boris-candidates": {
+    "request": {
+      "method": "GET",
+      "path": "/api/me/selection",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 2,
+        "filtered_companies": 2,
+        "can_compare": true,
+        "groups": [
+          {
+            "supplier": {
+              "$ref": "#/minimal-candidate/response/body/supplier"
+            },
+            "items": [
+              {
+                "product": {
+                  "$ref": "#/minimal-candidate/response/body/product"
+                },
+                "offer": {
+                  "$ref": "#/minimal-candidate/response/body/offer"
+                },
+                "selected": true,
+                "contact": null,
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 0,
+                "contact_status": "not_contacted"
+              }
+            ]
+          },
+          {
+            "supplier": {
+              "$ref": "#/candidate-with-delivery/response/body/supplier"
+            },
+            "items": [
+              {
+                "product": {
+                  "$ref": "#/candidate-with-delivery/response/body/product"
+                },
+                "offer": {
+                  "$ref": "#/candidate-with-delivery/response/body/offer"
+                },
+                "selected": true,
+                "contact": {
+                  "kind": "email",
+                  "value": "sales@candidate.example",
+                  "href": "mailto:sales@candidate.example",
+                  "source_url": null
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 0,
+                "contact_status": "not_contacted"
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "anna-candidates-empty": {
+    "request": {
+      "method": "GET",
+      "path": "/api/me/selection",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000004"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 0,
+        "filtered_companies": 0,
+        "can_compare": false,
+        "groups": []
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  }
+}

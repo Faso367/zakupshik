@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Goulash · Три макета закупочного сервиса</title>
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="workspace.css">
+<style>body{margin:0;background:#e6e5df;font:14px Inter,Arial,sans-serif;color:#262824}main{max-width:1230px;margin:0 auto 30px;background:#fff}.reviewnav{display:flex;align-items:center;gap:6px;max-width:1230px;margin:auto;padding:12px 16px;box-sizing:border-box;flex-wrap:wrap}.reviewnav span{margin-right:8px;font-size:12px}.reviewnav a{font-size:13px;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:20px;color:#41433d}.reviewnav a[aria-current]{background:#29312f;color:white}.reviewnav a:focus-visible{outline:3px solid #176ae5}@media(max-width:500px){.reviewnav{padding:8px;gap:2px}.reviewnav span{width:100%}}</style>
+</head><body>
+<nav class="reviewnav" aria-label="Варианты дизайна"><span>Вариант интерфейса</span><a href="#atlas">Атлас</a><a href="#registry">Реестр</a><a href="#dossier">Досье</a></nav>
+<main id="procurement-variants">
+<section class="g-work g-atlas" data-mode="atlas" data-variant="Атлас" aria-label="Атлас поставщиков"></section>
+<section class="g-work g-registry" data-mode="registry" data-variant="Реестр" aria-label="Реестр поставщиков" hidden></section>
+<section class="g-work g-dossier" data-mode="dossier" data-variant="Досье" aria-label="Досье поставщика" hidden></section>
+</main>
+<script type="application/json" id="supplier-samples">[
+  {
+    "id": "torg",
+    "mark": "ТМ",
+    "name": "ТоргМука",
+    "product": "Пшеничная мука · высший сорт",
+    "pack": "50 кг, «Птица-мельница»",
+    "minimum": "от 250 кг",
+    "minKg": 250,
+    "price": "См. прайс",
+    "delivery": "По городу и области, 6 дней в неделю. Стоимость отдельно.",
+    "region": "Екатеринбург и область",
+    "deliveryConfirmed": true,
+    "docs": "Поставщик заявляет сертификацию",
+    "contactURL": "https://torgmuka.ru/vizitka/",
+    "contactLabel": "Контакты отдела продаж",
+    "links": [
+      [
+        "Условия и контакты",
+        "https://torgmuka.ru/vizitka/"
+      ],
+      [
+        "Прайс",
+        "https://torgmuka.ru/prajs/"
+      ],
+      [
+        "Доставка",
+        "https://torgmuka.ru/"
+      ]
+    ],
+    "date": "03.12.2026",
+    "deliveryBrief": "Город и область · 6 дней в неделю"
+  },
+  {
+    "id": "gross",
+    "mark": "ГФ",
+    "name": "Гросс Фуд",
+    "product": "Пшеничная мука · «Снегири»",
+    "pack": "25 кг",
+    "minimum": "от 20 000 ₽ с доставкой",
+    "minRub": 20000,
+    "unitRub": 64.2,
+    "packKg": 25,
+    "price": "64,20 ₽/кг",
+    "delivery": "По согласованному графику. Минимум самовывоза — 10 000 ₽.",
+    "region": "Екатеринбург и область",
+    "deliveryConfirmed": true,
+    "docs": "Поставщик указывает накладные и декларации",
+    "contactURL": "https://ekat.grossfood.ru/catalog/bakaleya/muka/",
+    "contactLabel": "+7 (912) 642-22-05 · сайт",
+    "links": [
+      [
+        "Товар и условия",
+        "https://ekat.grossfood.ru/catalog/bakaleya/muka/"
+      ]
+    ],
+    "date": "03.12.2026",
+    "deliveryBrief": "Город и область · по графику"
+  },
+  {
+    "id": "zerno",
+    "mark": "ЗО",
+    "name": "Зерноопт",
+    "product": "Пшеничная мука · 1-й и высший сорт",
+    "region": "Офис в Екатеринбурге",
+    "deliveryConfirmed": false,
+    "contactURL": "https://www.zernoopt.com/flour",
+    "contactLabel": "Контакты отдела зерновых",
+    "links": [
+      [
+        "Каталог и контакты",
+        "https://www.zernoopt.com/flour"
+      ]
+    ],
+    "demoFailure": true,
+    "date": "03.12.2026",
+    "deliveryBrief": "Территория не указана"
+  },
+  {
+    "id": "azalit",
+    "mark": "АЗ",
+    "name": "Азалит",
+    "product": "Пшеничная мука · 1-й и высший сорт",
+    "minKg": 5000,
+    "pack": "50 кг",
+    "minimum": "от 5 000 кг",
+    "delivery": "Указана доставка, территория не приведена",
+    "region": "Адрес в Екатеринбурге",
+    "deliveryConfirmed": false,
+    "docs": "Заявлена сертификация, ссылка отсутствует",
+    "contactURL": "https://m.opt-union.ru/i_store/item_1003391919/muka-muka-pshenichnaya-melkim-i-krupnym-optom.html",
+    "contactLabel": "Контакты в каталоге",
+    "links": [
+      [
+        "Предложение поставщика",
+        "https://m.opt-union.ru/i_store/item_1003391919/muka-muka-pshenichnaya-melkim-i-krupnym-optom.html"
+      ]
+    ],
+    "date": "03.12.2026",
+    "deliveryBrief": "Территория не указана"
+  }
+]</script>
+<script src="workspace.js"></script>
+<script>
+  function showDesign(){
+    const items=[...document.querySelectorAll("[data-mode]")];
+    const current=items.find(el=>"#"+el.dataset.mode===location.hash)||items[0];
+    items.forEach(el=>{el.hidden=el!==current;});
+    document.querySelectorAll(".reviewnav a").forEach(a=>{if(a.hash==="#"+current.dataset.mode)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  }
+  window.addEventListener("hashchange",showDesign);showDesign();
+</script></body></html>

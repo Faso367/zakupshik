@@ -1,0 +1,2381 @@
+{
+  "listings": {
+    "https://productcenter.ru/producers/r-svierdlovskaia-obl-209/c-iekatierinburg-3746/catalog-produkty-pitaniia-45": 48,
+    "https://productcenter.ru/producers/r-svierdlovskaia-obl-209/c-iekatierinburg-3746/catalog-produkty-pitaniia-45/page-2": 4,
+    "https://productcenter.ru/producers/r-svierdlovskaia-obl-209/catalog-produkty-pitaniia-45": 48,
+    "https://productcenter.ru/producers/r-svierdlovskaia-obl-209/catalog-produkty-pitaniia-45/page-2": 32,
+    "https://productcenter.ru/producers/r-chieliabinskaia-obl-224/catalog-produkty-pitaniia-45": 48
+  },
+  "distinct_listing_profiles": 128,
+  "cached_profile_responses": 127,
+  "eligible_profiles": 120,
+  "rejected": [
+    {
+      "url": "https://productcenter.ru/producers/11324/uralskii-tsientr-miedvied",
+      "reason": "out_of_scope"
+    },
+    {
+      "url": "https://productcenter.ru/producers/17388/uralskii-tovaro-proizvodstviennyi-zavod-im-d-v",
+      "reason": "out_of_scope"
+    },
+    {
+      "url": "https://productcenter.ru/producers/36972/alphamale-ltd",
+      "reason": "out_of_scope"
+    },
+    {
+      "url": "https://productcenter.ru/producers/22980/ooo-abitsieia-proizvoditieli-naturalnoi-biokosmietiki",
+      "reason": "out_of_scope"
+    },
+    {
+      "url": "https://productcenter.ru/producers/12256/proizvoditiel-sielkhozproduktsii-raduga",
+      "reason": "out_of_scope"
+    },
+    {
+      "url": "https://productcenter.ru/producers/13071/ta-zhnyi-tsielitiel",
+      "reason": "out_of_scope"
+    },
+    {
+      "url": "https://productcenter.ru/producers/37746/ooo-zhivaia-dolina",
+      "reason": "missing_capture"
+    },
+    {
+      "url": "https://productcenter.ru/producers/37118/citron",
+      "reason": "missing_capture"
+    }
+  ],
+  "database": "goulash_stage",
+  "inserted": [
+    {
+      "company_id": "0d052c32-e27f-40b2-b115-03e71ebf417c",
+      "offer_id": "4fe1658c-31f5-40a8-b94f-59b54633703e",
+      "key": "producer:673:product:13956",
+      "company": "Производитель макаронных изделий «МакСтори»",
+      "product": {
+        "name": "Макароны ТМ «МакСтори»",
+        "url": "https://productcenter.ru/products/13956/makarony-i-makaronnyie-izdieliia-optom-makstori"
+      },
+      "evidence": "Макароны ТМ «МакСтори»",
+      "profile_url": "https://productcenter.ru/producers/673/ievro-aziatskaia-makaronnaia-kompaniia-makstori",
+      "observed_at": "2026-12-04T10:58:48.926797+00:00",
+      "response_sha256": "0c1bfc0653f389147b254eb44fe24a121a62856e7606bfcb439f818fd97380fc",
+      "category": "Макароны",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "fc9cf0a0-f20e-4190-b74b-99ee829b86b6",
+      "offer_id": "af961e94-7342-42d6-9eb3-b565e66a4de5",
+      "key": "producer:25024:product:35027",
+      "company": "ООО «Биолоджик»",
+      "product": {
+        "name": "Медофеты с натуральным медом",
+        "url": "https://productcenter.ru/products/35027/miedofiety-s-naturalnym-miedom"
+      },
+      "evidence": "Медофеты с натуральным медом",
+      "profile_url": "https://productcenter.ru/producers/25024/ooo-biolodzhik",
+      "observed_at": "2026-12-04T10:58:50.694422+00:00",
+      "response_sha256": "46f49808bf31c53178c1fa96ce797d12f75d236500299279e65ecb550c5513d3",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "77fffe55-0177-4553-a631-b23870c25b3d",
+      "offer_id": "0acde671-619b-4561-b242-171875504b7e",
+      "key": "producer:6262:product:37021",
+      "company": "ООО «Хладокомбинат №3»",
+      "product": {
+        "name": "Пломбир в вафельном стаканчике",
+        "url": "https://productcenter.ru/products/37021/plombir-v-vafielnom-stakanchikie"
+      },
+      "evidence": "Пломбир в вафельном стаканчике",
+      "profile_url": "https://productcenter.ru/producers/6262/ooo-khladokombinat-3",
+      "observed_at": "2026-12-04T10:58:53.010523+00:00",
+      "response_sha256": "fa2f3b025788653a13910781194eef56e41e8d7c54344eb070ede824b8adaf29",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "17a500e8-e3a7-452d-b374-ce622172e46e",
+      "offer_id": "b8e8f72a-7532-4ca8-8007-f51f9dcf62bf",
+      "key": "producer:30536:product:94468",
+      "company": "ПК Родник",
+      "product": {
+        "name": "Соус томатный «Родник»",
+        "url": "https://productcenter.ru/products/94468/sous-tomatnyi-rodnik"
+      },
+      "evidence": "Соус томатный «Родник»",
+      "profile_url": "https://productcenter.ru/producers/30536/pk-rodnik",
+      "observed_at": "2026-12-04T10:58:54.786341+00:00",
+      "response_sha256": "a6dd801597622645c961210664f51e683bef82f534df5ae4ddd44e054b4cacb0",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "89b12f1d-eb44-4626-b57d-83c607b951df",
+      "offer_id": "0d26250f-3d73-490b-9b47-d84df8e2008d",
+      "key": "producer:14535:product:56218",
+      "company": "Производитель арахисовой пасты «Король Орех»",
+      "product": {
+        "name": "Арахисовая паста «СПОРТ»",
+        "url": "https://productcenter.ru/products/56218/arakhisovaia-pasta-sport"
+      },
+      "evidence": "Арахисовая паста «СПОРТ»",
+      "profile_url": "https://productcenter.ru/producers/14535/proizvoditiel-arakhisovoi-pasty-korol-oriekh",
+      "observed_at": "2026-12-04T10:58:56.792492+00:00",
+      "response_sha256": "56828d36e782264e508dcd2b22086e9db222d645daacb87a49d8bdcb1c3fe9fd",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "d0d70f3d-53e8-45f8-a0aa-1f8519178035",
+      "offer_id": "8448f680-7a1e-4738-a199-e32767320b92",
+      "key": "producer:12260:product:51508",
+      "company": "Хлебокомбинат «СМАК»",
+      "product": {
+        "name": "Пирожные Trolls в упаковке",
+        "url": "https://productcenter.ru/products/51508/pirozhnyie-trolls-v-upakovkie"
+      },
+      "evidence": "Пирожные Trolls в упаковке",
+      "profile_url": "https://productcenter.ru/producers/12260/khliebokombinat-smak",
+      "observed_at": "2026-12-04T10:58:58.574675+00:00",
+      "response_sha256": "e36f3e97dd7b7bafd064b32f913b70fc47dfed1cf3375c0efdf34e2b0ea76881",
+      "category": "Пирожные",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "80a6905d-39fc-4d2b-b13f-0a498fbdc420",
+      "offer_id": "ba3ab3ee-8921-4145-9147-734d294a5518",
+      "key": "producer:9723:product:45008",
+      "company": "Завод «Эвертон»",
+      "product": {
+        "name": "Ржаные сухарики со вкусами",
+        "url": "https://productcenter.ru/products/45008/rzhanyie-sukhariki-so-vkusami"
+      },
+      "evidence": "Ржаные сухарики со вкусами",
+      "profile_url": "https://productcenter.ru/producers/9723/zavod-evierton",
+      "observed_at": "2026-12-04T10:59:02.233178+00:00",
+      "response_sha256": "bcc9c8da95acc2e56b7ed9d7de91e88a6cd9499b338fd9fdb00c65c5578819f9",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "d67757fe-d938-4ed8-b719-9b148ad32306",
+      "offer_id": "2eeadf96-626a-44fb-a8ba-38d85cba81ec",
+      "key": "producer:8512:product:42360",
+      "company": "Экологический ресурс",
+      "product": {
+        "name": "Безалкогольный газированный напиток «Funny smile»",
+        "url": "https://productcenter.ru/products/42360/gazirovannyie-napitki-smile-0-5-l"
+      },
+      "evidence": "Безалкогольный газированный напиток «Funny smile»",
+      "profile_url": "https://productcenter.ru/producers/8512/ekologichieskii-riesurs",
+      "observed_at": "2026-12-04T10:59:03.916628+00:00",
+      "response_sha256": "0983d1be228f5b9ef8a59176608f9d3114c27e2fc7dfc6d3b49624a4ade3c35e",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "103d10de-125e-4c53-8afb-a2bab4b572e4",
+      "offer_id": "ae114116-653f-46bd-8c56-35b820d4a64a",
+      "key": "producer:11504:product:49528",
+      "company": "Компания «Можно»",
+      "product": {
+        "name": "Ягодные конфеты натуральные",
+        "url": "https://productcenter.ru/products/49528/iagodnyie-konfiety-naturalnyie"
+      },
+      "evidence": "Ягодные конфеты натуральные",
+      "profile_url": "https://productcenter.ru/producers/11504/kompaniia-mozhno",
+      "observed_at": "2026-12-04T10:59:05.615244+00:00",
+      "response_sha256": "d669f1f4ec4e4977f7af1740ad72c8de61ab9fcd8706948140385651d9cc24ea",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "ea1f29de-1dc9-4c7d-9113-c89338c043e9",
+      "offer_id": "a009a711-397e-4f9c-942b-35aedc5b8ea8",
+      "key": "producer:10640:product:47328",
+      "company": "«Красноуфимский завод диетпродуктов»",
+      "product": {
+        "name": "Супы в стеклянных банках",
+        "url": "https://productcenter.ru/products/47328/supy-v-stiekliannykh-bankakh"
+      },
+      "evidence": "Супы в стеклянных банках",
+      "profile_url": "https://productcenter.ru/producers/10640/krasnoufimskii-zavod-diietproduktov",
+      "observed_at": "2026-12-04T10:59:07.416303+00:00",
+      "response_sha256": "723746e4ad639a77647202910b2cb9a98d7a3ec3f29c5549c89a1f7319c711f0",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "0574513e-53c7-4cc6-8090-470b264ecaf3",
+      "offer_id": "62786227-cbcf-4d87-ae41-38c55a83df6a",
+      "key": "producer:4233:product:31263",
+      "company": "Пищевой комбинат «Хороший вкус»",
+      "product": {
+        "name": "Колбасы вареные серии",
+        "url": "https://productcenter.ru/products/31263/kolbasy-varienyie-sierii"
+      },
+      "evidence": "Колбасы вареные серии",
+      "profile_url": "https://productcenter.ru/producers/4233/pishchievoi-kombinat-khoroshii-vkus",
+      "observed_at": "2026-12-04T10:59:09.209425+00:00",
+      "response_sha256": "5fbad91c690608455b282d8b8226d7308cb623cf38a880d697fb82ce9bc21d8c",
+      "category": "Колбасы",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "f7500298-b2d8-4be3-a269-953c016d71ef",
+      "offer_id": "4f8da4a0-a2e9-4f0d-8ed1-56d7bc1e2b2e",
+      "key": "producer:10140:product:46091",
+      "company": "Кондитерская фабрика «Слада»",
+      "product": {
+        "name": "Сахарное печенье весовое",
+        "url": "https://productcenter.ru/products/46091/sakharnoie-piechienie-viesovoie"
+      },
+      "evidence": "Сахарное печенье весовое",
+      "profile_url": "https://productcenter.ru/producers/10140/konditierskaia-fabrika-slada",
+      "observed_at": "2026-12-04T10:59:10.954555+00:00",
+      "response_sha256": "623de2589450e83a659c3d673d325017d65b32c451ac5f1766df34e3b16f002a",
+      "category": "Печенье",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "6d40c6fb-b333-4d6d-bdc1-cb5522f75c50",
+      "offer_id": "5e800eab-30d7-414b-82cb-1668d23099d2",
+      "key": "producer:40277:product:125499",
+      "company": "Витек",
+      "product": {
+        "name": "Сладкий снег",
+        "url": "https://productcenter.ru/products/125499/sladkii-snieg"
+      },
+      "evidence": "Сладкий снег",
+      "profile_url": "https://productcenter.ru/producers/40277/vitiek",
+      "observed_at": "2026-12-04T10:59:12.670866+00:00",
+      "response_sha256": "730b7668db0738bdb374603b2cdf5eac872a76f115e9b2a5fac35aaa11117644",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "385a2eed-e93c-47dd-a660-50c465dd4fc7",
+      "offer_id": "c34716fe-fec3-4e13-b3c6-67f1a63d8f5d",
+      "key": "producer:38494:product:121857",
+      "company": "Производитель минеральной воды «Глубина 1472»",
+      "product": {
+        "name": "Минеральная питьевая вода 0,5 л",
+        "url": "https://productcenter.ru/products/121857/minieralnaia-pitievaia-voda-0-5-l"
+      },
+      "evidence": "Минеральная питьевая вода 0,5 л",
+      "profile_url": "https://productcenter.ru/producers/38494/glubina-1472",
+      "observed_at": "2026-12-04T10:59:14.352453+00:00",
+      "response_sha256": "b780789378945a1ab35b66cfd9386c79645e737df5ab1660244e27138855e446",
+      "category": "Питьевая вода",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "f7060e31-f718-4460-ae07-a4c30ade1a63",
+      "offer_id": "95fe37ff-b05f-4146-82c7-8cb53590364a",
+      "key": "producer:31536:product:99668",
+      "company": "ООО «ОБЛАКА»",
+      "product": {
+        "name": "Сырники протеиновые замороженные",
+        "url": "https://productcenter.ru/products/99668/syrniki-protieinovyie"
+      },
+      "evidence": "Сырники протеиновые замороженные",
+      "profile_url": "https://productcenter.ru/producers/31536/ooo-oblaka",
+      "observed_at": "2026-12-04T10:59:16.033745+00:00",
+      "response_sha256": "b7b10eb8ea9933bce8de819daea113775fb48a1075885394a2c049a67628495a",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "54a8efc4-3860-44c4-8a4e-541e4af68c36",
+      "offer_id": "8a9aecab-a5aa-4c91-9004-74a9c2360545",
+      "key": "producer:30611:product:95072",
+      "company": "ООО «Молочный Кит»",
+      "product": {
+        "name": "Сырок творожный",
+        "url": "https://productcenter.ru/products/95072/syrok-tvorozhnyi"
+      },
+      "evidence": "Сырок творожный",
+      "profile_url": "https://productcenter.ru/producers/30611/ooo-molochnyi-kit",
+      "observed_at": "2026-12-04T10:59:17.772641+00:00",
+      "response_sha256": "a1dcbb93c66074dde5ead8ca60745e2e32c4775c51503465ef6f37475f1d0276",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "f7b879e8-943e-409c-a2ac-c9db2b5a38d9",
+      "offer_id": "44f59d92-9637-408f-b470-315876001871",
+      "key": "producer:11973:product:50689",
+      "company": "Компания «Девять Островов»",
+      "product": {
+        "name": "Кексы (коробка-телевизор)",
+        "url": "https://productcenter.ru/products/50689/kieksy-korobka-tielievizor"
+      },
+      "evidence": "Кексы (коробка-телевизор)",
+      "profile_url": "https://productcenter.ru/producers/11973/kompaniia-dieviat-ostrovov",
+      "observed_at": "2026-12-04T10:59:19.513872+00:00",
+      "response_sha256": "2858cf253cf51642dbd62bd1e35aec8a5671e496fd9a5896f8d4500af04f7ab1",
+      "category": "Кексы",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "38fe3e99-c2e5-4ead-916b-51b4c93a465b",
+      "offer_id": "4bcf999c-ec02-492b-a017-22a2cbd771c0",
+      "key": "producer:11914:product:50562",
+      "company": "«Екатеринбургский хлебокомбинат»",
+      "product": {
+        "name": "Булочки для хот-дога",
+        "url": "https://productcenter.ru/products/50562/bulochki-dlia-khot-doga"
+      },
+      "evidence": "Булочки для хот-дога",
+      "profile_url": "https://productcenter.ru/producers/11914/iekatierinburgskii-khliebokombinat",
+      "observed_at": "2026-12-04T10:59:21.302478+00:00",
+      "response_sha256": "1a4d7601e31ef4ebec35d529fa96566965a2a6fa1ca9c4f5fe68580f2ce1d33b",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "713a5884-497e-478f-a935-9ff14573491b",
+      "offer_id": "e6bf1ed7-02df-4d91-8b7f-08ebda0d48a4",
+      "key": "producer:4482:product:32097",
+      "company": "Завод безалкогольных напитков «Тонус»",
+      "product": {
+        "name": "Минеральная вода «Обуховская-1»",
+        "url": "https://productcenter.ru/products/32097/minieralnaia-voda-obukhovskaia-1"
+      },
+      "evidence": "Минеральная вода «Обуховская-1»",
+      "profile_url": "https://productcenter.ru/producers/4482/zavod-biezalkogolnykh-napitkov-tonus",
+      "observed_at": "2026-12-04T10:59:22.950746+00:00",
+      "response_sha256": "56ac95f05b186fdf1d48b232af2748b93e91566cde17cf64ed4243d10b520c43",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "52d0b485-356b-472f-b5d9-76a80c7910e3",
+      "offer_id": "dd7b9636-db3f-422f-8fd1-3d43b67dc3c2",
+      "key": "producer:17395:product:61927",
+      "company": "Кондитерская фабрика «Конфетный Двор»",
+      "product": {
+        "name": "Сдобное печенье глазурованное",
+        "url": "https://productcenter.ru/products/61927/sdobnoie-piechienie-glazurovannoie"
+      },
+      "evidence": "Сдобное печенье глазурованное",
+      "profile_url": "https://productcenter.ru/producers/17395/konditierskaia-fabrika-konfietnyi-dvor",
+      "observed_at": "2026-12-04T10:59:24.636169+00:00",
+      "response_sha256": "62e85c327a1adbe63998be726238e5ffba9a3e62a4962e137ebc35693438bb78",
+      "category": "Печенье",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "13d6e41f-8659-49ec-96b7-dfba1ee15213",
+      "offer_id": "197c40fc-5145-45bf-9b9d-c7d0912402de",
+      "key": "producer:17391:product:61974",
+      "company": "Производитель масложировой продукции «Олеоэксим»",
+      "product": {
+        "name": "Пищевые специальные жиры «Зенрок»",
+        "url": "https://productcenter.ru/products/61974/pishchievyie-spietsialnyie-zhiry-zienrok"
+      },
+      "evidence": "Пищевые специальные жиры «Зенрок»",
+      "profile_url": "https://productcenter.ru/producers/17391/olieoeksim",
+      "observed_at": "2026-12-04T10:59:26.334192+00:00",
+      "response_sha256": "72f44f03df3ecf1ae37ecc59772592aa6badec83a2c1f250d0e91c1ba14bddb8",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "ec2a16f1-3b30-4a06-8ea5-9b4b384418ed",
+      "offer_id": "00be1ab5-3b8a-4a85-92c3-c0937bfcb720",
+      "key": "producer:14529:product:56207",
+      "company": "Мясоперерабатывающее предприятие «Жуковские колбас",
+      "product": {
+        "name": "Колбасы полукопченые на вес",
+        "url": "https://productcenter.ru/products/56207/kolbasy-polukopchienyie-na-vies"
+      },
+      "evidence": "Колбасы полукопченые на вес",
+      "profile_url": "https://productcenter.ru/producers/14529/miasopierierabatyvaiushchieie-priedpriiatiie-zhukovskiie-kolbas",
+      "observed_at": "2026-12-04T10:59:28.190462+00:00",
+      "response_sha256": "4197bb2185ff2e5776c82922386240d9e4dc99dbed21b65c9780521af05edf4f",
+      "category": "Колбасы",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "14556586-9cf1-44a9-9922-8709ec5d1705",
+      "offer_id": "7e87596d-d0d9-48d9-8b35-def8202b1a4f",
+      "key": "producer:4714:product:32853",
+      "company": "ООО «Тектум»",
+      "product": {
+        "name": "Хот-доги и гамбургеры, хлеб для сэндвичей",
+        "url": "https://productcenter.ru/products/32853/bulochki-dlia-khot-dogov-i-gamburgierov"
+      },
+      "evidence": "Хот-доги и гамбургеры, хлеб для сэндвичей",
+      "profile_url": "https://productcenter.ru/producers/4714/ooo-tiektum",
+      "observed_at": "2026-12-04T10:59:29.912171+00:00",
+      "response_sha256": "064081c753c65caa6e43ac12b37d282a1edad58baaeb60c97135e6695b951aec",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "15ac60c3-b655-4151-90e5-1b323c0d306b",
+      "offer_id": "d4c6c68b-e0ec-4001-9b4d-b514c45c7b02",
+      "key": "producer:7134:product:39087",
+      "company": "SWEET NESS",
+      "product": {
+        "name": "Леденцы на палочке",
+        "url": "https://productcenter.ru/products/39087/liedientsy-na-palochkie"
+      },
+      "evidence": "Леденцы на палочке",
+      "profile_url": "https://productcenter.ru/producers/7134/sweet-ness",
+      "observed_at": "2026-12-04T10:59:31.611998+00:00",
+      "response_sha256": "5de3b27b97ab4d6af0b24497de7646ab3b301205fda40b53dfb0311287bf709c",
+      "category": "Леденцы",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "4f7c6e49-efd9-45ac-b77a-3b189bb09e10",
+      "offer_id": "db63796f-b5c1-4545-bd40-f0ec61c2dac8",
+      "key": "producer:40417:product:125744",
+      "company": "Italian Pizza",
+      "product": {
+        "name": "Пицца чили пеппер 30см",
+        "url": "https://productcenter.ru/products/125744/pitstsa-chili-pieppier-30sm"
+      },
+      "evidence": "Пицца чили пеппер 30см",
+      "profile_url": "https://productcenter.ru/producers/40417/italian-pizza",
+      "observed_at": "2026-12-04T10:59:33.323413+00:00",
+      "response_sha256": "2c7b5793a755d8b46e4bc8ad5d186affd453540f2cb920ace5bddb6a7b691dad",
+      "category": "Пицца",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "c0d1e614-7f63-4fde-b698-d8521f4a3fd3",
+      "offer_id": "784d8560-d618-4b50-811c-e7263c7d1a70",
+      "key": "producer:40320:product:125551",
+      "company": "ООО «Паритет»",
+      "product": {
+        "name": "Томатная паста",
+        "url": "https://productcenter.ru/products/125551/tomatnaia-pasta"
+      },
+      "evidence": "Томатная паста",
+      "profile_url": "https://productcenter.ru/producers/40320/ooo-paritiet",
+      "observed_at": "2026-12-04T10:59:35.217769+00:00",
+      "response_sha256": "86f5d927f0c3de9822a80df0b89c2a38b80dc1466aee0d3a18cb61954b7e06d0",
+      "category": "Томатная паста",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "44243140-cf51-4ee1-8bc9-4cc072420f75",
+      "offer_id": "88c4f75a-825a-4145-bfea-83b2ae4b688f",
+      "key": "producer:38506:product:121901",
+      "company": "«Обуховские минеральные воды»",
+      "product": {
+        "name": "Минеральная вода «Обуховская-11» 2,0 л",
+        "url": "https://productcenter.ru/products/121901/minieralnaia-voda-obukhovskaia-11"
+      },
+      "evidence": "Минеральная вода «Обуховская-11» 2,0 л",
+      "profile_url": "https://productcenter.ru/producers/38506/ooo-torgovyi-dom-obukhovskiie-minieralnyie-vody",
+      "observed_at": "2026-12-04T10:59:36.893818+00:00",
+      "response_sha256": "c8bba78271d2d99ad1b49e1ff7724c20f8bb4166a37329cc7ec5182ea06efa0e",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "41ad3deb-be64-439f-974c-95868038d98f",
+      "offer_id": "6d35f07e-5875-4d9f-bac0-06cac0021965",
+      "key": "producer:35561:product:116390",
+      "company": "Кофейная компания «Ingresso Coffee»",
+      "product": {
+        "name": "Натуральный кофе",
+        "url": "https://productcenter.ru/products/116390/naturalnyi-kofie"
+      },
+      "evidence": "Натуральный кофе",
+      "profile_url": "https://productcenter.ru/producers/35561/ingresso-coffee",
+      "observed_at": "2026-12-04T10:59:38.902855+00:00",
+      "response_sha256": "41bfb94fa641487ff4dae154ca9d38718098c4915b8f93b3463633d1b347d53c",
+      "category": "Кофе",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "3a151ffc-f971-4df0-91bf-73ac21a90200",
+      "offer_id": "91187d58-5a7b-40ad-a718-f68428b0eae1",
+      "key": "producer:28964:product:92477",
+      "company": "ООО Кыргыз Агро",
+      "product": {
+        "name": "Фисташка очищенная зеленая",
+        "url": "https://productcenter.ru/products/92477/fistashka-ochishchiennaia-zielienaia"
+      },
+      "evidence": "Фисташка очищенная зеленая",
+      "profile_url": "https://productcenter.ru/producers/28964/ooo-kyrgyz-agro",
+      "observed_at": "2026-12-04T10:59:40.937198+00:00",
+      "response_sha256": "15a2c67c68b95836cef6db33efa132db58c4bed853a232d145af0107e6b9fdfd",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "1d00653c-a02e-4455-a181-dcf2947219c8",
+      "offer_id": "2a59d01a-be24-43ab-9b3f-99a87e87e432",
+      "key": "producer:28061:product:87466",
+      "company": "«Мясное Ремесло»",
+      "product": {
+        "name": "Сушеное мясо Говядины, снэк 35г",
+        "url": "https://productcenter.ru/products/87466/sushienoie-miaso-goviadiny-40gr"
+      },
+      "evidence": "Сушеное мясо Говядины, снэк 35г",
+      "profile_url": "https://productcenter.ru/producers/28061/miasnoie-riemieslo",
+      "observed_at": "2026-12-04T10:59:42.691012+00:00",
+      "response_sha256": "bdf30ca886d60e2de94d83ab5d9f23430ff636bc0415d25917bbe521143a8fff",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "d9c1d2ea-4e42-4080-ae57-a6b8b99674db",
+      "offer_id": "8481d292-2aac-4909-8d7f-962c95742c0c",
+      "key": "producer:23254:product:80393",
+      "company": "«ECO|FRESH ШАМПИНЬОН»",
+      "product": {
+        "name": "Шампиньоны коричневые",
+        "url": "https://productcenter.ru/products/80393/shampinony-korichnievyie"
+      },
+      "evidence": "Шампиньоны коричневые",
+      "profile_url": "https://productcenter.ru/producers/23254/eco-fresh-shampinon",
+      "observed_at": "2026-12-04T10:59:44.455850+00:00",
+      "response_sha256": "90f6681972a2125e5989fac22b140a725adbef166cbbe2b83bb8283d5dcf8564",
+      "category": "Шампиньоны",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "be20a7ea-3119-4dcf-a5fd-91fe5b87649e",
+      "offer_id": "f26fde9e-165a-4e6e-8d82-084a2af26c72",
+      "key": "producer:21659:product:74063",
+      "company": "Агростор",
+      "product": {
+        "name": "Мёд «Разнотравие 2019»",
+        "url": "https://productcenter.ru/products/74063/m-d-raznotraviie-2019"
+      },
+      "evidence": "Мёд «Разнотравие 2019»",
+      "profile_url": "https://productcenter.ru/producers/21659/agrostor",
+      "observed_at": "2026-12-04T10:59:46.288110+00:00",
+      "response_sha256": "3e09837bf994f56300e5123a9b5541e4663a0d3cdbde45d208aade7d7341f497",
+      "category": "Мёд",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "8295167b-4471-40b1-9c5e-461400a78cda",
+      "offer_id": "face54e6-9978-4d80-9c42-f5d9c5ab56e6",
+      "key": "producer:18229:product:78033",
+      "company": "КФ «Натуральные сладости».",
+      "product": {
+        "name": "Конфеты «Кубики».",
+        "url": "https://productcenter.ru/products/78033/konfiety-kubiki"
+      },
+      "evidence": "Конфеты «Кубики».",
+      "profile_url": "https://productcenter.ru/producers/18229/tsukaty-optom-ot-proizvoditielia",
+      "observed_at": "2026-12-04T10:59:47.987310+00:00",
+      "response_sha256": "b83d735d1911da93ed1a5ed85e3ad7f6f7c1debabfcc1632ec02b875bdbf4a19",
+      "category": "Конфеты",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "d384250e-5355-4e88-9858-4ac1fcf69508",
+      "offer_id": "b17c0deb-34a5-45b5-b714-0aace386a743",
+      "key": "producer:16486:product:60009",
+      "company": "Производитель крема «Беллария»",
+      "product": {
+        "name": "Сливки для взбивания",
+        "url": "https://productcenter.ru/products/60009/slivki-dlia-vzbivaniia"
+      },
+      "evidence": "Сливки для взбивания",
+      "profile_url": "https://productcenter.ru/producers/16486/proizvoditiel-kriema-biellariia",
+      "observed_at": "2026-12-04T10:59:51.465075+00:00",
+      "response_sha256": "294046cb9a17d6c4947c9d72c151d94c74e5589044acd8e25eed257e3dbedd65",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "9743b818-169d-453f-bb93-57cf4f3c7c89",
+      "offer_id": "107e50cb-c7d6-41a9-ab35-e50a47d03819",
+      "key": "producer:15173:product:57589",
+      "company": "ООО Кондитерская фабрика ЛАЙФИТЕРИЯ",
+      "product": {
+        "name": "Батончик с протеином",
+        "url": "https://productcenter.ru/products/57589/batonchik-s-protieinom"
+      },
+      "evidence": "Батончик с протеином",
+      "profile_url": "https://productcenter.ru/producers/15173/ooo-konditierskaia-fabrika-laifitieriia",
+      "observed_at": "2026-12-04T10:59:53.116964+00:00",
+      "response_sha256": "87a87cee3eede8dd135b68113192e159541381daefd614eb60ddcc68c97b91df",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "ba95579a-898a-4f69-a3c8-fbafc683ba8f",
+      "offer_id": "3aabe199-0ce7-4e94-bc40-fdd317bb0a20",
+      "key": "producer:15004:product:57248",
+      "company": "Мясной производитель «МАТИНАЛЬ»",
+      "product": {
+        "name": "Котлеты замороженные весовые",
+        "url": "https://productcenter.ru/products/57248/kotliety-zamorozhiennyie-viesovyie"
+      },
+      "evidence": "Котлеты замороженные весовые",
+      "profile_url": "https://productcenter.ru/producers/15004/miasnoi-proizvoditiel-matinal",
+      "observed_at": "2026-12-04T10:59:54.867878+00:00",
+      "response_sha256": "27e5a7c1894393e96012fc79ffca991b163261a408903823a11eaed15f97b18c",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "0c4ae470-07e1-40a7-b8a5-c987c37dc9ae",
+      "offer_id": "f507cda3-35f5-4e97-ba87-080b3375b7c1",
+      "key": "producer:6587:product:67153",
+      "company": "ТМ «Кондитер Профи»",
+      "product": {
+        "name": "МАРМЕЛАД «ФРУКТОВО-ЯГОДНАЯ СМЕСЬ» 500 г (по ГОСТУ)",
+        "url": "https://productcenter.ru/products/67153/marmielad-fruktovo-iagodnaia-smies-500-g-po-gostu"
+      },
+      "evidence": "МАРМЕЛАД «ФРУКТОВО-ЯГОДНАЯ СМЕСЬ» 500 г (по ГОСТУ)",
+      "profile_url": "https://productcenter.ru/producers/6587/ooo-tk-konditier-profi",
+      "observed_at": "2026-12-04T10:59:56.721301+00:00",
+      "response_sha256": "89fc175102842b13ea2225541fb18a9edf0cf61f2de4f2bf6491a6c4beb65304",
+      "category": "Мармелад",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "0f98187e-6e77-442f-bed1-3d85f47286ee",
+      "offer_id": "cc151131-963e-4bb5-a9bd-d01e3521f864",
+      "key": "producer:6537:product:39527",
+      "company": "ООО ППР «Свердловский»",
+      "product": {
+        "name": "Яйцо пищевое куриное",
+        "url": "https://productcenter.ru/products/39527/iaitso-pishchievoie-kurinoie"
+      },
+      "evidence": "Яйцо пищевое куриное",
+      "profile_url": "https://productcenter.ru/producers/6537/ooo-ppr-svierdlovskii",
+      "observed_at": "2026-12-04T10:59:58.496616+00:00",
+      "response_sha256": "14970bf592fa01d6fe407ac6474dead16be1e5f0314bacd9e89fd1fe3c351dad",
+      "category": "Яйцо",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "732cd581-eb98-4bcc-a3b1-5b420a0afb95",
+      "offer_id": "f98078d4-1a1b-4e4f-a734-d0d1d529c6af",
+      "key": "producer:4723:product:32881",
+      "company": "ЗАО «Селена Люкс»",
+      "product": {
+        "name": "Лапша быстрого приготовления",
+        "url": "https://productcenter.ru/products/32881/lapsha-bystrogo-prigotovlieniia"
+      },
+      "evidence": "Лапша быстрого приготовления",
+      "profile_url": "https://productcenter.ru/producers/4723/zao-sieliena-liuks",
+      "observed_at": "2026-12-04T11:00:00.274478+00:00",
+      "response_sha256": "a5b5cb50d3aee0af344d38a9dc17c34088180a17ea3ebd457d118906190caf6c",
+      "category": "Лапша быстрого приготовления",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "a49e5fdc-350e-462d-b0d0-2bb7e9d5a9c9",
+      "offer_id": "df2c58f3-b457-430f-ac0a-d2fb0a5a573e",
+      "key": "producer:15249:product:57744",
+      "company": "«Птицефабрика «Свердловская»",
+      "product": {
+        "name": "Куриное яйцо пищевое обычное",
+        "url": "https://productcenter.ru/products/57744/kurinoie-iaitso-pishchievoie-obychnoie"
+      },
+      "evidence": "Куриное яйцо пищевое обычное",
+      "profile_url": "https://productcenter.ru/producers/15249/ptitsiefabrika-svierdlovskaia",
+      "observed_at": "2026-12-04T11:00:02.777708+00:00",
+      "response_sha256": "4fa7ed8c20a526a4a6dce413014d0a6cca11157e349536bdfa49537aa7e1704e",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "2f970b2e-ebdc-41ee-982b-287c93c2b3b9",
+      "offer_id": "8653e655-00bc-478e-b3be-b64d68b082d6",
+      "key": "producer:5530:product:35074",
+      "company": "Компания «Витек»",
+      "product": {
+        "name": "Зефирное суфле в упаковке",
+        "url": "https://productcenter.ru/products/35074/ziefirnoie-suflie-v-upakovkie"
+      },
+      "evidence": "Зефирное суфле в упаковке",
+      "profile_url": "https://productcenter.ru/producers/5530/kompaniia-vitiek",
+      "observed_at": "2026-12-04T11:00:04.764793+00:00",
+      "response_sha256": "742bb910c0b3f6c82229bd55a101be5bb6158f620b77d93d23aa637c70abcc4c",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "afdd5109-d985-44d4-aa9e-4d14696adfb8",
+      "offer_id": "06b8a070-ed9d-476f-918b-8a7ded76b161",
+      "key": "producer:4736:product:32921",
+      "company": "Компания «Уральский Деликатес»",
+      "product": {
+        "name": "Охлажденное и замороженное мясо свинины",
+        "url": "https://productcenter.ru/products/32921/okhlazhdiennoie-i-zamorozhiennoie-miaso"
+      },
+      "evidence": "Охлажденное и замороженное мясо свинины",
+      "profile_url": "https://productcenter.ru/producers/4736/kompaniia-uralskii-dielikaties",
+      "observed_at": "2026-12-04T11:00:09.023422+00:00",
+      "response_sha256": "ac7eaecfd1e9e800609265caff739524894770504ea9cb9d2dfca36cf08cbc87",
+      "category": "Мясо",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "911f0fef-3aad-4112-b697-28e61cb06403",
+      "offer_id": "bcc6f0b1-0b40-4f51-84bc-f1e2da7f08af",
+      "key": "producer:1225:product:16436",
+      "company": "Кондитерская фабрика «ТОРТиКо»",
+      "product": {
+        "name": "Торт «Солнечная феерия»",
+        "url": "https://productcenter.ru/products/16436/tort-solniechnaia-fieieriia"
+      },
+      "evidence": "Торт «Солнечная феерия»",
+      "profile_url": "https://productcenter.ru/producers/1225/konditierskaia-fabrika-tortiko",
+      "observed_at": "2026-12-04T11:00:10.646945+00:00",
+      "response_sha256": "36a2b3146b518c08a05c97416dd470b524ce014e6a118b6c72ec6986b8b2ead3",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "d53d0dd9-624f-4872-a43f-2acd1d4cea2d",
+      "offer_id": "86cd881a-1a5f-48c5-aeea-02ccb32b4179",
+      "key": "producer:17117:product:61371",
+      "company": "Уральский Завод КДК",
+      "product": {
+        "name": "Вода артезианская газированная",
+        "url": "https://productcenter.ru/products/61371/vietrovka-dietskaia-osiennie-viesienniaia"
+      },
+      "evidence": "Вода артезианская газированная",
+      "profile_url": "https://productcenter.ru/producers/17117/aknazar-priemium-i-aqua-iriendyk",
+      "observed_at": "2026-12-04T11:00:12.454892+00:00",
+      "response_sha256": "06782be8bc9fdcf4bd0d7d6dbbbd375e789787ab348b2115cd322c1f0edd0d64",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "7db69fe0-50ac-4d54-ba85-3c1b6696a771",
+      "offer_id": "c0563635-31dc-4acf-8763-fa8a545295e0",
+      "key": "producer:29364:product:90441",
+      "company": "Пицца Сан",
+      "product": {
+        "name": "Пицца",
+        "url": "https://productcenter.ru/products/90441/pitstsa"
+      },
+      "evidence": "Пицца",
+      "profile_url": "https://productcenter.ru/producers/29364/pitstsa-san",
+      "observed_at": "2026-12-04T11:00:18.215582+00:00",
+      "response_sha256": "95ccfa95dfa34365e433ba0d22deeec21b8b7d320a7f07c2ddd77a25f8c27d58",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "0461652d-2aff-4954-b7c4-178cd7144c58",
+      "offer_id": "dc11689c-c39d-4b80-9864-0625a5894abd",
+      "key": "producer:21683:product:72510",
+      "company": "ООО «Империя»",
+      "product": {
+        "name": "Говядина 1 кат полутуши / четвертины",
+        "url": "https://productcenter.ru/products/72510/goviadina-1-kat-polutushi-chietviertiny"
+      },
+      "evidence": "Говядина 1 кат полутуши / четвертины",
+      "profile_url": "https://productcenter.ru/producers/21683/ooo-impieriia",
+      "observed_at": "2026-12-04T11:00:20.005245+00:00",
+      "response_sha256": "804e021a15354cc31a82a85af1f9b2c774aa8fffdc57a371362f6b5ac7d59d51",
+      "category": "Говядина",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "3a98eada-2da8-48e3-a28f-4354bc51e432",
+      "offer_id": "59ae790e-027e-4321-9981-14bc8349f172",
+      "key": "producer:18696:product:66055",
+      "company": "«Кипрей Опт»",
+      "product": {
+        "name": "Иван-чай ферментированный, листовой, 150 г.",
+        "url": "https://productcenter.ru/products/66055/varienie-iz-sosnovykh-shishiek"
+      },
+      "evidence": "Иван-чай ферментированный, листовой, 150 г.",
+      "profile_url": "https://productcenter.ru/producers/18696/ooo-kipriei-opt",
+      "observed_at": "2026-12-04T11:00:22.115513+00:00",
+      "response_sha256": "3479884b0c53786da2184d425f80e1c2a90235ed9abab3493db0f63c132de29a",
+      "category": "Чай",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "ca175ac4-d0bd-4cca-8cad-8f0e82a584d0",
+      "offer_id": "97e3894d-0108-432d-bd88-59cda87577f0",
+      "key": "producer:30909:product:96603",
+      "company": "Компания «Спиро Групп»",
+      "product": {
+        "name": "Килька в томатном соусе Спиро",
+        "url": "https://productcenter.ru/products/96603/kilka-v-tomatnom-sousie-spiro"
+      },
+      "evidence": "Килька в томатном соусе Спиро",
+      "profile_url": "https://productcenter.ru/producers/30909/spiro-grupp",
+      "observed_at": "2026-12-04T11:00:23.821383+00:00",
+      "response_sha256": "676f42e0aa0b71c0ea5f1d0a685916a4c3d2d81a316129986bed76f0264c931f",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Екатеринбург",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "ff2856d9-ed71-4471-87bf-f5cdd4be389e",
+      "offer_id": "95aaa956-ce16-4e7c-9ba8-752e4a8475b9",
+      "key": "producer:14325:product:55738",
+      "company": "Птицефабрика «Первоуральская»",
+      "product": {
+        "name": "Колбасы полукопченые по ГОСТ",
+        "url": "https://productcenter.ru/products/55738/kolbasy-polukopchienyie-po-gost"
+      },
+      "evidence": "Колбасы полукопченые по ГОСТ",
+      "profile_url": "https://productcenter.ru/producers/14325/ptitsiefabrika-piervouralskaia",
+      "observed_at": "2026-12-04T11:00:25.493099+00:00",
+      "response_sha256": "0455e01d6362210c6a92dd0e5cea0a95722219cfa212683d9abc22b96de7c911",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Первоуральск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "f500ccfc-cfc1-46ce-8fd7-feb90887e926",
+      "offer_id": "acc6bc8a-a40e-4353-a39b-1f37b6e5c179",
+      "key": "producer:12101:product:51033",
+      "company": "Режевской хлебокомбинат",
+      "product": {
+        "name": "Печенье творожное в упаковке",
+        "url": "https://productcenter.ru/products/51033/piechienie-tvorozhnoie-v-upakovkie"
+      },
+      "evidence": "Печенье творожное в упаковке",
+      "profile_url": "https://productcenter.ru/producers/12101/riezhievskoi-khliebokombinat",
+      "observed_at": "2026-12-04T11:00:27.297196+00:00",
+      "response_sha256": "9afdfe69c399f80a43ce25a6085b30c90ef9110155c1de96a95c21e0eeefbee7",
+      "category": "Печенье",
+      "region": "Свердловская область",
+      "locality": "Реж",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "96490dc6-88e0-4eb5-9249-b122e85a2b02",
+      "offer_id": "13cd39c4-16ce-47ac-9f77-5d0d635739cb",
+      "key": "producer:13559:product:54451",
+      "company": "Компания «Альтиплано»",
+      "product": {
+        "name": "Натуральное варенье из майских одуванчиков",
+        "url": "https://productcenter.ru/products/54451/naturalnoie-varienie-nomad-v-banochkakh"
+      },
+      "evidence": "Натуральное варенье из майских одуванчиков",
+      "profile_url": "https://productcenter.ru/producers/13559/ooo-altiplano",
+      "observed_at": "2026-12-04T11:00:29.007971+00:00",
+      "response_sha256": "91d29293f6aacd168a8428b6121f36b808aabe4f131430abb1678caf8abfcacd",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Арамиль",
+      "legal_identifier_kinds": [
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "ffa13ea9-9d7c-4fae-be21-8cabcc678bcb",
+      "offer_id": "ed92d25e-9828-45d6-87cd-12b9adc1084a",
+      "key": "producer:20415:product:69736",
+      "company": "«Алапаевский молочный завод»",
+      "product": {
+        "name": "Сливки 10% «Белые росы»",
+        "url": "https://productcenter.ru/products/69736/slivki-10-bielyie-rosy"
+      },
+      "evidence": "Сливки 10% «Белые росы»",
+      "profile_url": "https://productcenter.ru/producers/20415/alapaievskii-molochnyi-zavod",
+      "observed_at": "2026-12-04T11:00:30.708746+00:00",
+      "response_sha256": "a1eb4426dab392fd56eedcb910b7dd0ea9e514a10c7f085fe7e77845971150bb",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Алапаевск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "17995954-2d85-4511-a3b7-10143772d813",
+      "offer_id": "a789c40a-5c69-468b-a12a-dc6c005217cf",
+      "key": "producer:15260:product:57768",
+      "company": "«Птицефабрика Среднеуральская»",
+      "product": {
+        "name": "Тушки цыплят-бройлеров",
+        "url": "https://productcenter.ru/products/57768/tushki-tsypliat-broilierov"
+      },
+      "evidence": "Тушки цыплят-бройлеров",
+      "profile_url": "https://productcenter.ru/producers/15260/ptitsiefabrika-sriednieuralskaia",
+      "observed_at": "2026-12-04T11:00:33.178699+00:00",
+      "response_sha256": "32ecf70e02a925dcdbd29a21867eb6c570907cb2ed31e4882648bc529dd38f44",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Среднеуральск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "ef0af471-d539-4257-baa2-d5194913d7b3",
+      "offer_id": "72dc67f2-2bed-4bb9-b2ff-8c4d59ae2c81",
+      "key": "producer:9854:product:45330",
+      "company": "«Серовский гормолзавод»",
+      "product": {
+        "name": "Йогурт фруктовый 2,5%",
+        "url": "https://productcenter.ru/products/45330/iogrut-fruktovyi-2-5"
+      },
+      "evidence": "Йогурт фруктовый 2,5%",
+      "profile_url": "https://productcenter.ru/producers/9854/sierovskii-gormolzavod",
+      "observed_at": "2026-12-04T11:00:34.927830+00:00",
+      "response_sha256": "4a11742ca1524597195e26434a135973e62ba45e7f6f188f25981372736a3ae4",
+      "category": "Йогурт",
+      "region": "Свердловская область",
+      "locality": "Серов",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "49ec1f3d-62f7-4dfc-9b80-53d65df1d15b",
+      "offer_id": "a74c8443-3ac2-47a3-8f84-580bf92faab6",
+      "key": "producer:5287:product:34453",
+      "company": "Ирбитский молочный завод",
+      "product": {
+        "name": "Пастеризованное питьевое молоко",
+        "url": "https://productcenter.ru/products/34453/pastierizovannoie-pitievoie-moloko"
+      },
+      "evidence": "Пастеризованное питьевое молоко",
+      "profile_url": "https://productcenter.ru/producers/5287/irbitskii-molochnyi-zavod",
+      "observed_at": "2026-12-04T11:00:36.730006+00:00",
+      "response_sha256": "12bf9e27b245b1123ba08c5d5b9f3690bd3aa17289aa56b3fc4b6e37ad8fd9ff",
+      "category": "Молоко",
+      "region": "Свердловская область",
+      "locality": "Ирбит",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "e813824a-a94d-4309-b6cb-bce55465f7db",
+      "offer_id": "a796e24c-7e82-47a5-a67e-281c5108e708",
+      "key": "producer:10247:product:46353",
+      "company": "Компания «Косьминский гостинец»",
+      "product": {
+        "name": "Иван-Чай мелколистовой ферментированный",
+        "url": "https://productcenter.ru/products/46353/ivan-chai-mielkolistovoi-fiermientirovannyi"
+      },
+      "evidence": "Иван-Чай мелколистовой ферментированный",
+      "profile_url": "https://productcenter.ru/producers/10247/kompaniia-kosminskii-gostiniets",
+      "observed_at": "2026-12-04T11:00:41.402444+00:00",
+      "response_sha256": "0bc8d7ddee8644d57b5fe8e4380658db452f612230b6632ff8b14d8ff7b9df7f",
+      "category": "Чай",
+      "region": "Свердловская область",
+      "locality": "Верхотурье",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "2df33a5e-c9a6-4b13-8e09-c07fa78dc86d",
+      "offer_id": "81e63c1f-b1d9-44e5-ab3b-c39d2e761a19",
+      "key": "producer:4737:product:32925",
+      "company": "ООО «Новоуральский мясной двор»",
+      "product": {
+        "name": "Мясные деликатесные закуски",
+        "url": "https://productcenter.ru/products/32925/miasnyie-dielikatiesnyie-zakuski"
+      },
+      "evidence": "Мясные деликатесные закуски",
+      "profile_url": "https://productcenter.ru/producers/4737/ooo-novouralskii-miasnoi-dvor",
+      "observed_at": "2026-12-04T11:00:47.545686+00:00",
+      "response_sha256": "790b290a7597e857ca0d62a9160a1fae1d065bff1651b04ad667fd3cb44fed8d",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Новоуральск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "b2a9a7ac-6c2b-42cd-9233-6ee6ae980b5b",
+      "offer_id": "bf2c5000-d17d-4ccb-8911-7e2fe644d3e2",
+      "key": "producer:4784:product:33069",
+      "company": "ООО «Вита Люкс»",
+      "product": {
+        "name": "Природная вода Энвиона Классик",
+        "url": "https://productcenter.ru/products/33069/pitievaia-voda-enviona-klassik"
+      },
+      "evidence": "Природная вода Энвиона Классик",
+      "profile_url": "https://productcenter.ru/producers/4784/ooo-vita-liuks",
+      "observed_at": "2026-12-04T11:00:49.373001+00:00",
+      "response_sha256": "fdf7a27e458264e5c2a662c29338bedca98cb6757012db9c7e7ff1f0c1902e07",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Сухой Лог",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "d9b7edd5-9d08-4c98-bf47-97394065c7dc",
+      "offer_id": "44863ce3-43d4-4046-a3a0-e1c6af0ed6ef",
+      "key": "producer:32807:product:106128",
+      "company": "Беляевские Снеки ООО «ВЭД»",
+      "product": {
+        "name": "Арахис в хрустящей корочке",
+        "url": "https://productcenter.ru/products/106128/arakhis-v-khrustiashchiei-korochkie"
+      },
+      "evidence": "Арахис в хрустящей корочке",
+      "profile_url": "https://productcenter.ru/producers/32807/bieliaievskiie-snieki",
+      "observed_at": "2026-12-04T11:00:51.163889+00:00",
+      "response_sha256": "5745be70815a46c6bc67b4239022f627b9bd36d05d25ebca20d294489799062b",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Каменск-Уральский",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "3c589efb-bf36-4b5c-a4e0-361d04cb1385",
+      "offer_id": "afcd1da9-1b7d-45a3-aabc-9c99d11565e8",
+      "key": "producer:32792:product:107346",
+      "company": "ООО «Медовая компания»",
+      "product": {
+        "name": "Мёд Подсолнечниковый 5 кг",
+        "url": "https://productcenter.ru/products/107346/m-d-podsolniechnikovyi-5-kg"
+      },
+      "evidence": "Мёд Подсолнечниковый 5 кг",
+      "profile_url": "https://productcenter.ru/producers/32792/ooo-miedovaia-kompaniia",
+      "observed_at": "2026-12-04T11:00:52.916585+00:00",
+      "response_sha256": "342e1925ba22d24be753aa186ad934d789fbb05c2495a8be7e0011fa645f617e",
+      "category": "Мёд",
+      "region": "Свердловская область",
+      "locality": "Сысерть",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "bf9c51de-8590-419f-a2fc-bcf64072e235",
+      "offer_id": "549439ea-46a6-45b8-a6f6-b8b6b58fc9dd",
+      "key": "producer:29647:product:91287",
+      "company": "OOO «КВАС-ЛЮКС»",
+      "product": {
+        "name": "«Любимый квас»",
+        "url": "https://productcenter.ru/products/91287/liubimyi-kvas"
+      },
+      "evidence": "«Любимый квас»",
+      "profile_url": "https://productcenter.ru/producers/29647/ooo-kvas-liuks",
+      "observed_at": "2026-12-04T11:00:54.692092+00:00",
+      "response_sha256": "b8bddaed23ba49515270ba45cce912fc63a5fcbed8a1d75ba91d2036584cba7f",
+      "category": "Квас",
+      "region": "Свердловская область",
+      "locality": "Каменск-Уральский",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "c98c22e6-444f-4e73-88da-6700b5bd5023",
+      "offer_id": "74afaf00-bd01-4bf6-8647-a1bdcee4e0e7",
+      "key": "producer:25904:product:82087",
+      "company": "ООО «ТД Уралстар-Трейд»",
+      "product": {
+        "name": "Напиток «Черешня» из серии «Море воды»",
+        "url": "https://productcenter.ru/products/82087/napitok-chierieshnia-iz-sierii-morie-vody"
+      },
+      "evidence": "Напиток «Черешня» из серии «Море воды»",
+      "profile_url": "https://productcenter.ru/producers/25904/ooo-td-uralstar-trieid",
+      "observed_at": "2026-12-04T11:00:58.272192+00:00",
+      "response_sha256": "09081a9e9fb7da75bf67b5e08e276b6a5523c729798e4340a8472c9369959088",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Камышлов",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "44401aa8-5e6e-4e94-ab59-c8d3a93e3c8a",
+      "offer_id": "99f11cac-1b65-40f4-a0a2-f78654fcd227",
+      "key": "producer:22589:product:78036",
+      "company": "ООО «Интериндустрия»",
+      "product": {
+        "name": "Яичный порошок.",
+        "url": "https://productcenter.ru/products/78036/iaichnyi-poroshok"
+      },
+      "evidence": "Яичный порошок.",
+      "profile_url": "https://productcenter.ru/producers/22589/intierindustriia-tm-milmiks",
+      "observed_at": "2026-12-04T11:01:00.402128+00:00",
+      "response_sha256": "36c3105b8ee73eb5cdf91f7f765a1ec85f4a6d271a6b0d389ea63993369da018",
+      "category": "Яичный порошок",
+      "region": "Свердловская область",
+      "locality": "Первоуральск",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "3f636302-d0b3-4197-9bc6-42bb5ba6c024",
+      "offer_id": "9683e11e-b501-4403-9deb-69a3ce4eab31",
+      "key": "producer:30698:product:95522",
+      "company": "ООО «КосулинскоеМП»",
+      "product": {
+        "name": "Творог обезжиренный",
+        "url": "https://productcenter.ru/products/95522/tvorog-obiezzhiriennyi"
+      },
+      "evidence": "Творог обезжиренный",
+      "profile_url": "https://productcenter.ru/producers/30698/ooo-kosulinskoiemp",
+      "observed_at": "2026-12-04T11:01:02.351398+00:00",
+      "response_sha256": "601966914fd20e73e1eba394e7efd836f3091ad4cd19ccc03b43ae6c1f8a41ca",
+      "category": "Творог",
+      "region": "Свердловская область",
+      "locality": "Белоярский",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "6e8fb7c7-172d-4288-bede-8ebef535cd9f",
+      "offer_id": "bc3bd407-f415-4c5b-ace0-fbb666a03bc6",
+      "key": "producer:27894:product:87109",
+      "company": "Производственное предприятие «Лакомка»",
+      "product": {
+        "name": "Печенье «Зебра»",
+        "url": "https://productcenter.ru/products/87109/piechienie-ziebra"
+      },
+      "evidence": "Печенье «Зебра»",
+      "profile_url": "https://productcenter.ru/producers/27894/proizvodstviennoie-priedpriiatiie-lakomka",
+      "observed_at": "2026-12-04T11:01:04.069566+00:00",
+      "response_sha256": "9e7dc9acc3fe1ea7b446fb9e0c200cabf0a259c8749277a004acaffe5c6f3610",
+      "category": "Печенье",
+      "region": "Свердловская область",
+      "locality": "Каменск-Уральский",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "88ddbd09-d089-4512-8921-2633e220a793",
+      "offer_id": "1280315d-7521-4e3a-a5ad-f8c97b12fb16",
+      "key": "producer:20413:product:69728",
+      "company": "Молочный завод «Молочная Благодать»",
+      "product": {
+        "name": "Желе сывороточное ТМ «Молочная Благодать»",
+        "url": "https://productcenter.ru/products/69728/zhielie-syvorotochnoie-tm-molochnaia-blagodat"
+      },
+      "evidence": "Желе сывороточное ТМ «Молочная Благодать»",
+      "profile_url": "https://productcenter.ru/producers/20413/molochnyi-zavod-molochnaia-blagodat",
+      "observed_at": "2026-12-04T11:01:05.808800+00:00",
+      "response_sha256": "28bf9fc6ff803645a7300daf26b395b4283f33c07246690da54e143705e236c2",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Кушва",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "a3ab195a-1fdc-4c51-88b7-58c4d8bbe4a8",
+      "offer_id": "64882ed3-e6c0-4971-9c1b-bbe3b97004d7",
+      "key": "producer:32474:product:105685",
+      "company": "«Первомайская Кондитерская Фабрика»",
+      "product": {
+        "name": "Пирожное «Красное сердечко»",
+        "url": "https://productcenter.ru/products/105685/pirozhnoie-krasnoie-sierdiechko"
+      },
+      "evidence": "Пирожное «Красное сердечко»",
+      "profile_url": "https://productcenter.ru/producers/32474/piervomaiskaia-konditierskaia-fabrika",
+      "observed_at": "2026-12-04T11:01:07.516312+00:00",
+      "response_sha256": "c35a4dcb646582b0e4f92475ad066c9d72bb87091228ea6f3d2aec2e57c51cea",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Каменск-Уральский",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "50751f54-6652-4da0-888f-f59c6d7fa994",
+      "offer_id": "4670c856-7ce9-4c95-98ca-7fade842c25f",
+      "key": "producer:23069:product:77617",
+      "company": "ОАО «Главхлеб».",
+      "product": {
+        "name": "Мука высший сорт",
+        "url": "https://productcenter.ru/products/77617/muka-vysshii-sort"
+      },
+      "evidence": "Мука высший сорт",
+      "profile_url": "https://productcenter.ru/producers/23069/glavkhlieb",
+      "observed_at": "2026-12-04T11:01:09.353065+00:00",
+      "response_sha256": "6f2ff8e478574cee8d74dc6b9bedca3ca29ad0f9084e9e0ab0ee5a41ae52c089",
+      "category": "Мука",
+      "region": "Свердловская область",
+      "locality": "Каменск-Уральский",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "01327df0-ab68-4b37-b2d8-1b1e99c2ca06",
+      "offer_id": "daafb1b7-b4cc-490a-9d11-fd3ce8a70e91",
+      "key": "producer:20409:product:69720",
+      "company": "Слободотуринский молочный комбинат «Надежда»",
+      "product": {
+        "name": "Биойогурты фруктово-ягодные",
+        "url": "https://productcenter.ru/products/69720/bioiogurty-fruktovo-iagodnyie"
+      },
+      "evidence": "Биойогурты фруктово-ягодные",
+      "profile_url": "https://productcenter.ru/producers/20409/slobodoturinskii-molochnyi-kombinat-nadiezhda",
+      "observed_at": "2026-12-04T11:01:11.055730+00:00",
+      "response_sha256": "1dc1172f2286fa03017b3d2200a500638263b2f1cbb95fa98f2f574df34bacb6",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Туринск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "75f256fd-924a-4ff1-ad4c-1236ecb90354",
+      "offer_id": "7e665332-0e71-4020-8e6d-9c38a9be5e18",
+      "key": "producer:7065:product:38955",
+      "company": "Частная пекарня ИП Кокая Б.В.",
+      "product": {
+        "name": "Хлеб",
+        "url": "https://productcenter.ru/products/38955/khlieb"
+      },
+      "evidence": "Хлеб",
+      "profile_url": "https://productcenter.ru/producers/7065/chastnaia-piekarnia-ip-kokaia-b-v",
+      "observed_at": "2026-12-04T11:01:12.693066+00:00",
+      "response_sha256": "84fd685b27a696c84a98ccf7003f9de93c8d31950b024c9b794a3acb9bdb48dc",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Нижний Тагил",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "170f843d-39f4-423a-a976-d1dfa3696924",
+      "offer_id": "96c76646-92ff-4df7-8b44-04dd4bf94f73",
+      "key": "producer:5327:product:34553",
+      "company": "ГК «Арком»",
+      "product": {
+        "name": "Галеты на фруктозе с луком",
+        "url": "https://productcenter.ru/products/34553/galiety-na-fruktozie-s-lukom"
+      },
+      "evidence": "Галеты на фруктозе с луком",
+      "profile_url": "https://productcenter.ru/producers/5327/gk-arkom",
+      "observed_at": "2026-12-04T11:01:14.389169+00:00",
+      "response_sha256": "df5ad5c6785efc51c58b9fb8eb2a19432ac6a4e8667a3fa7864b9f8fa8611b34",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Березовский",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "81d47aae-6066-4d42-8e4a-25148476a497",
+      "offer_id": "3e60af1e-89e4-4fa2-a695-9cd733b0728c",
+      "key": "producer:7820:product:40786",
+      "company": "Молочные заводы «УГМК-Агро»",
+      "product": {
+        "name": "Паста творожная термизированная в стаканчиках",
+        "url": "https://productcenter.ru/products/40786/pasta-tvorozhnaia-tiermizirovannaia-v-stakanchikakh"
+      },
+      "evidence": "Паста творожная термизированная в стаканчиках",
+      "profile_url": "https://productcenter.ru/producers/7820/molochnyie-zavody-ugmk-agro",
+      "observed_at": "2026-12-04T11:01:16.207500+00:00",
+      "response_sha256": "e61ecc778c8705fae2db57783bc392460d38f23badbb020b2dd8f4baf5ca4b75",
+      "category": "Продукты питания",
+      "region": "Свердловская область",
+      "locality": "Верхняя Пышма",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "0a4fed6f-bc02-45ac-8b9b-b11f37fa7873",
+      "offer_id": "4a91bc41-7ceb-4296-8b50-c38174a314a1",
+      "key": "producer:10200:product:46226",
+      "company": "Красноуфимский молочный завод",
+      "product": {
+        "name": "Молоко пастеризованное ТМ «Агрофирма Ключики»",
+        "url": "https://productcenter.ru/products/46226/moloko-pastierizovannoie-tm-agrofirma-kliuchiki"
+      },
+      "evidence": "Молоко пастеризованное ТМ «Агрофирма Ключики»",
+      "profile_url": "https://productcenter.ru/producers/10200/krasnoufimskii-molochnyi-zavod",
+      "observed_at": "2026-12-04T11:01:17.917351+00:00",
+      "response_sha256": "7083dc57fd4e0b62c5903ddee1998c34a03ed91da5db9f0637792d7f1c011a2f",
+      "category": "Молоко",
+      "region": "Свердловская область",
+      "locality": "Красноуфимск",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "5db52abd-01c0-43de-b658-452911a357bb",
+      "offer_id": "42300985-aa8e-4b84-8d76-e3eaa7521432",
+      "key": "producer:18284:product:64616",
+      "company": "Хлебзавод «Черновской Хлеб»",
+      "product": {
+        "name": "Хлеб белый, серый , столовый",
+        "url": "https://productcenter.ru/products/64616/khlieb-bielyi-sieryi-stolovyi"
+      },
+      "evidence": "Хлеб белый, серый , столовый",
+      "profile_url": "https://productcenter.ru/producers/18284/chiernovskoi-khlieb",
+      "observed_at": "2026-12-04T11:00:43.467384+00:00",
+      "response_sha256": "1641945edc2fcadee0c43186e5fcea32f5f0e9001d1baf48c7ff14af6431e88c",
+      "category": "Хлеб",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "97e7d385-51fd-471a-8727-8f21d1327a1c",
+      "offer_id": "61981349-798d-4e52-a664-29a777d694de",
+      "key": "producer:16443:product:59921",
+      "company": "Производственная компания «Спарта»",
+      "product": {
+        "name": "Растительные сливки для взбивания",
+        "url": "https://productcenter.ru/products/59921/rastitielnyie-slivki-dlia-vzbivaniia"
+      },
+      "evidence": "Растительные сливки для взбивания",
+      "profile_url": "https://productcenter.ru/producers/16443/proizvodstviennaia-kompaniia-sparta",
+      "observed_at": "2026-12-04T11:00:47.559323+00:00",
+      "response_sha256": "9e3a9e612e919c52e64851a11801b5f14e688c7f51c82f61e75906a76821f11a",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Агаповка",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "6a1f5652-bfa2-4331-ab10-57433a919e5a",
+      "offer_id": "34260921-c889-4308-88da-c121bcca5dc6",
+      "key": "producer:25628:product:81610",
+      "company": "ТМ «Уральский Иван-чай»",
+      "product": {
+        "name": "Иван-чай с цветами кипрея ферментированный",
+        "url": "https://productcenter.ru/products/81610/ivan-chai-s-tsvietami-kiprieia-fiermientirovannyi"
+      },
+      "evidence": "Иван-чай с цветами кипрея ферментированный",
+      "profile_url": "https://productcenter.ru/producers/25628/uralskii-ivan-chai",
+      "observed_at": "2026-12-04T11:00:50.448707+00:00",
+      "response_sha256": "7a68edfb34a504d587d4ea2464ac44fbffbc234e350d2e17b321a28747e72af8",
+      "category": "Чай",
+      "region": "Челябинская область",
+      "locality": "Куса",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "210abb8b-2a9c-4856-9066-ecd96aa2999e",
+      "offer_id": "3e4ee92f-ea6d-42fb-9d40-7b973d50c0bf",
+      "key": "producer:6583:product:37731",
+      "company": "ООО Агрокомплекс «Чурилово»",
+      "product": {
+        "name": "Огурцы свежие длинноплодные и среднеплодные",
+        "url": "https://productcenter.ru/products/37731/ogurtsy-sviezhiie-dlinnoplodnyie-i-sriednieplodnyie"
+      },
+      "evidence": "Огурцы свежие длинноплодные и среднеплодные",
+      "profile_url": "https://productcenter.ru/producers/6583/ooo-agrokomplieks-churilovo",
+      "observed_at": "2026-12-04T11:00:53.184945+00:00",
+      "response_sha256": "7e27c81f49cdb5172b643cc3ffa526372c365813ee2d13d2613cdbf4decb290c",
+      "category": "Огурцы",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "5acf8613-7053-412b-8f5c-3ab9bc19975f",
+      "offer_id": "a1cd6e3c-b084-4d43-9492-fe1e32c414ee",
+      "key": "producer:5309:product:34508",
+      "company": "ООО «Чебаркульская птица»",
+      "product": {
+        "name": "Куриное яйцо в упаковке",
+        "url": "https://productcenter.ru/products/34508/kurinoie-iaitso-v-upakovkie"
+      },
+      "evidence": "Куриное яйцо в упаковке",
+      "profile_url": "https://productcenter.ru/producers/5309/ooo-chiebarkulskaia-ptitsa",
+      "observed_at": "2026-12-04T11:00:55.900145+00:00",
+      "response_sha256": "8d33127c1d7d4c295ef6e03582d8fad3dcc5f2e6652dc90b403aff4e387f9d94",
+      "category": "Яйцо",
+      "region": "Челябинская область",
+      "locality": "Чебаркуль",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "4638493f-6a66-41cf-9fa0-74da1653a1a6",
+      "offer_id": "71ec9479-4937-47d6-92e7-30743882c490",
+      "key": "producer:232:product:7912",
+      "company": "Производитель готовых блюд ТМ «ГЛАВСУП»",
+      "product": {
+        "name": "ТМ Главсуп Борщ с курицей",
+        "url": "https://productcenter.ru/products/7912/tm-glavsup-borshch-s-kuritsiei"
+      },
+      "evidence": "ТМ Главсуп Борщ с курицей",
+      "profile_url": "https://productcenter.ru/producers/232/kafie-in-kafie-intiernieshnl-ooo",
+      "observed_at": "2026-12-04T11:00:58.765978+00:00",
+      "response_sha256": "184d81a640f27b3745387e8d86bda3513047b5dcd1b36953b7ee059d15860e72",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Златоуст",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "f54f278f-6738-4df9-b66e-2a6b060eb1a9",
+      "offer_id": "e1821430-ac0a-4c44-b525-7b610b8dc764",
+      "key": "producer:15669:product:58433",
+      "company": "ООО «МТ-ПРОДУКТ»",
+      "product": {
+        "name": "Кисель по ГОСТ",
+        "url": "https://productcenter.ru/products/58433/kisiel-po-gost"
+      },
+      "evidence": "Кисель по ГОСТ",
+      "profile_url": "https://productcenter.ru/producers/15669/ooo-mt-produkt",
+      "observed_at": "2026-12-04T11:01:01.540014+00:00",
+      "response_sha256": "4d7ad02fa19ee7a026541cce30651ef27fd092e6b88db90668d01418d90b97fb",
+      "category": "Кисель",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "7da093fb-88fc-4cfa-9de9-99a509ddd3b6",
+      "offer_id": "a345212a-25c1-4fe6-bafc-51b28b61072b",
+      "key": "producer:13999:product:55181",
+      "company": "ООО ПК «Уральский Лидер»",
+      "product": {
+        "name": "Арахис в хрустящей корочке Хруст NUT",
+        "url": "https://productcenter.ru/products/55181/arakhis-v-glazuri"
+      },
+      "evidence": "Арахис в хрустящей корочке Хруст NUT",
+      "profile_url": "https://productcenter.ru/producers/13999/ooo-pk-uralskii-lidier",
+      "observed_at": "2026-12-04T11:01:04.486521+00:00",
+      "response_sha256": "7eba48c27073c3bdfb7766bad66def1efb143da503f50e76cf0634e974f77ce3",
+      "category": "Арахис",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "4ef14193-ebcd-4274-bc59-f197bfe1327c",
+      "offer_id": "2d5edf56-79c7-4df6-a9b9-691706bfa891",
+      "key": "producer:12214:product:51365",
+      "company": "Продовольственная группа «Русский Хлеб»",
+      "product": {
+        "name": "Мягкое прямоугольное сахарное печенье",
+        "url": "https://productcenter.ru/products/51365/miagkoie-priamougolnoie-sakharnoie-piechienie"
+      },
+      "evidence": "Мягкое прямоугольное сахарное печенье",
+      "profile_url": "https://productcenter.ru/producers/12214/prodovolstviennaia-gruppa-russkii-khlieb",
+      "observed_at": "2026-12-04T11:01:07.302158+00:00",
+      "response_sha256": "ee020e13c0a6104154442c5d3b35b1448d494180da2adc569f6df775be57fa9c",
+      "category": "Печенье",
+      "region": "Челябинская область",
+      "locality": "Магнитогорск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "6fe132ab-cd68-4997-a34d-207249a51d46",
+      "offer_id": "19d8a30d-db9e-4840-a7a1-53dab256aa4d",
+      "key": "producer:11929:product:50602",
+      "company": "Кондитерская фабрика пирожных «Звезды Севера»",
+      "product": {
+        "name": "Бисквитные рулеты с кремом",
+        "url": "https://productcenter.ru/products/50602/biskvitnyie-ruliety-s-kriemom"
+      },
+      "evidence": "Бисквитные рулеты с кремом",
+      "profile_url": "https://productcenter.ru/producers/11929/konditierskaia-fabrika-pirozhnykh-zviezdy-sieviera",
+      "observed_at": "2026-12-04T11:01:10.067797+00:00",
+      "response_sha256": "dc1fb1f2ed261d090ed5663cea5fa89ab230c6a055c57ede1631730054c97d70",
+      "category": "Рулеты",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "6a0c69c8-f839-4842-9cee-bc42fc3ccc31",
+      "offer_id": "d74c4956-4811-410d-9705-a84b4e1104ee",
+      "key": "producer:10149:product:46110",
+      "company": "Кондитерская фабрика «Колос»",
+      "product": {
+        "name": "Кексы с начинкой",
+        "url": "https://productcenter.ru/products/46110/kieksy-s-nachinkoi"
+      },
+      "evidence": "Кексы с начинкой",
+      "profile_url": "https://productcenter.ru/producers/10149/konditierskaia-fabrika-kolos",
+      "observed_at": "2026-12-04T11:01:12.819433+00:00",
+      "response_sha256": "02f53541d2caa75f8260202c3e84c7cf3020055ea9c42b5a874bd541b13a1da8",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "96903dee-7d18-4fd9-9bfd-46a687a16c0d",
+      "offer_id": "7b78e2e8-f4f1-4ae4-a273-a67b7b150927",
+      "key": "producer:6633:product:37858",
+      "company": "ОАО Чебаркульский молочный завод",
+      "product": {
+        "name": "Биойогурты натуральные и с фруктово-ягодными добавками",
+        "url": "https://productcenter.ru/products/37858/bioiogurty-naturalnyie-i-s-fruktovo-iagodnymi-dobavkami"
+      },
+      "evidence": "Биойогурты натуральные и с фруктово-ягодными добавками",
+      "profile_url": "https://productcenter.ru/producers/6633/oao-chiebarkulskii-molochnyi-zavod",
+      "observed_at": "2026-12-04T11:01:15.504641+00:00",
+      "response_sha256": "f738b2d1025e88c13fadeacfdaf9833a143915cdac1961646f3b2c5cee1fb281",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Чебаркуль",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "76e242eb-b0db-47e5-937e-8b42bc6c686d",
+      "offer_id": "aa376aa0-8c4d-4cdb-be3c-62814d1ff76b",
+      "key": "producer:6577:product:37707",
+      "company": "Агропромышленный холдинг «Ариант»",
+      "product": {
+        "name": "Мясные пельмени фирменные",
+        "url": "https://productcenter.ru/products/37707/pielmieni-firmiennyie"
+      },
+      "evidence": "Мясные пельмени фирменные",
+      "profile_url": "https://productcenter.ru/producers/6577/agropromyshliennyi-kholding-ariant",
+      "observed_at": "2026-12-04T11:01:18.173797+00:00",
+      "response_sha256": "e9ba8d32f3b118a49c725166ca6dd7099ac9b68feef5b9ed641d2998b28ffa76",
+      "category": "Пельмени",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "fc8344ba-0750-4faf-ad7b-52ef8d44c400",
+      "offer_id": "b84300eb-a0c3-486a-a9ba-0a6e3a5c7f0b",
+      "key": "producer:4289:product:31430",
+      "company": "ООО «Варненский комбинат хлебопродуктов»",
+      "product": {
+        "name": "Макаронные изделия ТМ “Царь”",
+        "url": "https://productcenter.ru/products/31430/makaronnyie-izdieliia-tm-tsar"
+      },
+      "evidence": "Макаронные изделия ТМ “Царь”",
+      "profile_url": "https://productcenter.ru/producers/4289/ooo-varnienskii-kombinat-khlieboproduktov",
+      "observed_at": "2026-12-04T11:01:21.026555+00:00",
+      "response_sha256": "b1cf2020c3e546b93c54271fc3c7dd7deb9455304936f02e6fb23603d86691fd",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Варна",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "90dd01b7-1f12-4150-8cc8-e72b8a54a5b6",
+      "offer_id": "f6df05d5-6b83-4cad-8b03-f2cdf9e00c00",
+      "key": "producer:15075:product:57390",
+      "company": "Мясоперерабатывающая компания «Ромкор»",
+      "product": {
+        "name": "Колбасы варёные в батонах",
+        "url": "https://productcenter.ru/products/57390/kolbasy-var-nyie-v-batonakh"
+      },
+      "evidence": "Колбасы варёные в батонах",
+      "profile_url": "https://productcenter.ru/producers/15075/miasopierierabatyvaiushchaia-kompaniia-romkor",
+      "observed_at": "2026-12-04T11:01:23.795186+00:00",
+      "response_sha256": "d07a742a1ac23c3c73392821b8f0466ee56625b0d3d00e36ec84273692107042",
+      "category": "Колбасы",
+      "region": "Челябинская область",
+      "locality": "Еманжелинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "1c64e2d8-0ab6-4157-8cca-e7bd853e6b43",
+      "offer_id": "ee74ab04-df09-48b5-85c9-c2c472387291",
+      "key": "producer:25723:product:81630",
+      "company": "Кондитерская фабрика «Демидовская забава»",
+      "product": {
+        "name": "Галеты (изделия хлебобулочные сухие)",
+        "url": "https://productcenter.ru/products/81630/galiety-izdieliia-khliebobulochnyie-sukhiie"
+      },
+      "evidence": "Галеты (изделия хлебобулочные сухие)",
+      "profile_url": "https://productcenter.ru/producers/25723/ooo-ligas-kf-diemidovskaia-zabava",
+      "observed_at": "2026-12-04T11:01:26.533831+00:00",
+      "response_sha256": "51b3e39359d49b786f414346137aafaa0a47a5fc58447eca56397184b50cae2e",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "d589a90c-03a6-4235-8834-fac57d619a88",
+      "offer_id": "fee20d93-895f-45d8-8a38-0e37d231617f",
+      "key": "producer:18390:product:64963",
+      "company": "«Татис»",
+      "product": {
+        "name": "Арахисовая паста",
+        "url": "https://productcenter.ru/products/64963/pasty-iz-oriekhov-i-fruktov"
+      },
+      "evidence": "Арахисовая паста",
+      "profile_url": "https://productcenter.ru/producers/18390/tatis",
+      "observed_at": "2026-12-04T11:01:29.235814+00:00",
+      "response_sha256": "51861801a9a401d0d8535b2625b1ec1e9c1a85e2200b391eac00eb851a270e8d",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "db23df6a-6293-4d15-bd81-46e76ed190ad",
+      "offer_id": "9994b25a-7582-49b2-a723-a97d63150120",
+      "key": "producer:17674:product:62620",
+      "company": "Группа компаний «Калинка»",
+      "product": {
+        "name": "Сырокопченые колбасы ТМ «Калинка»",
+        "url": "https://productcenter.ru/products/62620/syrokopchienyie-kolbasy-tm-kalinka"
+      },
+      "evidence": "Сырокопченые колбасы ТМ «Калинка»",
+      "profile_url": "https://productcenter.ru/producers/17674/gruppa-kompanii-kalinka",
+      "observed_at": "2026-12-04T11:01:31.966018+00:00",
+      "response_sha256": "f7ccf0e32bbc3546e7f3979c30976ce0dbab412960d3fa2b1baba2afcbb9a467",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "7a48b9c1-2596-4231-bcc0-851e5f54f920",
+      "offer_id": "d72c700c-9ca3-4ccc-bf37-d619477c0108",
+      "key": "producer:12578:product:52346",
+      "company": "Компания «Озерский Рыбокоптильный Цех»",
+      "product": {
+        "name": "Пельмени рыбные весовые",
+        "url": "https://productcenter.ru/products/52346/pielmieni-rybnyie-viesovyie"
+      },
+      "evidence": "Пельмени рыбные весовые",
+      "profile_url": "https://productcenter.ru/producers/12578/kompaniia-ozierskii-rybokoptilnyi-tsiekh",
+      "observed_at": "2026-12-04T11:01:34.649280+00:00",
+      "response_sha256": "6dd98706c6eb268c98cdd7304ef8e4437224a7b32e18c3e5ecda65acf6dc655a",
+      "category": "Пельмени",
+      "region": "Челябинская область",
+      "locality": "Озерск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "bc24f8e5-875d-49cb-a5b1-7ba40e016fb6",
+      "offer_id": "d3976355-b17a-4c99-9179-15eccc72c518",
+      "key": "producer:12147:product:51157",
+      "company": "Компания «Сладкий Конди»",
+      "product": {
+        "name": "Вафельное пирожное фасованное",
+        "url": "https://productcenter.ru/products/51157/vafielnoie-pirozhnoie-fasovannoie"
+      },
+      "evidence": "Вафельное пирожное фасованное",
+      "profile_url": "https://productcenter.ru/producers/12147/kompaniia-sladkii-kondi",
+      "observed_at": "2026-12-04T11:01:37.371027+00:00",
+      "response_sha256": "2864d496bd6f94c49807be51e2743eebf14095347c1966786f7d61448c40934d",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "c10db542-7246-4e5f-92c4-fe519cb74d16",
+      "offer_id": "e00cd685-1255-4ad0-a040-07bb8329dc34",
+      "key": "producer:7418:product:39842",
+      "company": "«Первый хлебокомбинат»",
+      "product": {
+        "name": "Хлеба для здорового питания",
+        "url": "https://productcenter.ru/products/39842/khlieba-dlia-zdorovogo-pitaniia"
+      },
+      "evidence": "Хлеба для здорового питания",
+      "profile_url": "https://productcenter.ru/producers/7418/piervyi-khliebokombinat",
+      "observed_at": "2026-12-04T11:01:40.147885+00:00",
+      "response_sha256": "27a1f53a2d6b8a52c9e991553dff5ecf5f1da4a1aab07458fb4d712ec890f897",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "2eedcce8-e2f5-4276-89cf-db3b9869d087",
+      "offer_id": "116ffc01-026d-4519-b037-f6fbb7332c3d",
+      "key": "producer:6579:product:37717",
+      "company": "Челябинский городской молочный комбинат (ОАО ЧГМК)",
+      "product": {
+        "name": "Сметана «Первый вкус» в пластиковых стаканах",
+        "url": "https://productcenter.ru/products/37717/smietana-piervyi-vkus-v-plastikovykh-stakanakh"
+      },
+      "evidence": "Сметана «Первый вкус» в пластиковых стаканах",
+      "profile_url": "https://productcenter.ru/producers/6579/chieliabinskii-gorodskoi-molochnyi-kombinat-oao-chgmk",
+      "observed_at": "2026-12-04T11:01:43.222805+00:00",
+      "response_sha256": "39389e4167957c74d380caaf64d1e0e19eb5e70ddfaa36b4fbb610c1383b0f16",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "53e60814-27c7-4def-88b6-2d729f7a6fa5",
+      "offer_id": "f9901fd5-fc7e-4ec9-8872-0b874b84207f",
+      "key": "producer:6443:product:37387",
+      "company": "Фабрика печенья «Кременкульская»",
+      "product": {
+        "name": "Затяжное глазированное печенье",
+        "url": "https://productcenter.ru/products/37387/zatiazhnoie-glazirovannoie-piechienie"
+      },
+      "evidence": "Затяжное глазированное печенье",
+      "profile_url": "https://productcenter.ru/producers/6443/fabrika-piechienia-kriemienkulskaia",
+      "observed_at": "2026-12-04T11:01:45.975770+00:00",
+      "response_sha256": "6bb316887b1418f89d865750619e1b8d0ae1d9478a96c1bd31b2322063dd58a2",
+      "category": "Печенье",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "1123a187-8ba7-4edc-8efb-30238e318d75",
+      "offer_id": "5f2b9603-0b55-4d67-9201-9aa3336f48bc",
+      "key": "producer:4126:product:30937",
+      "company": "Компания «Увелка»",
+      "product": {
+        "name": "Овсяные каши быстрого приготовления",
+        "url": "https://productcenter.ru/products/30937/ovsianyie-kashi-bystrogo-prigotovlieniia"
+      },
+      "evidence": "Овсяные каши быстрого приготовления",
+      "profile_url": "https://productcenter.ru/producers/4126/kompaniia-uvielka",
+      "observed_at": "2026-12-04T11:01:48.806439+00:00",
+      "response_sha256": "66369909e80d49d4c71979bb1bd5f3b22c3f2639b7982f52a682482a0e7515c8",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Увельский",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "27be9aac-6a7a-4d19-802a-ea8b05c6c252",
+      "offer_id": "c54a6d01-6042-453c-b3a4-69c6da088ca5",
+      "key": "producer:14965:product:57152",
+      "company": "«Озерская лесопромышленная компания»",
+      "product": {
+        "name": "Грибы натуральные замороженные",
+        "url": "https://productcenter.ru/products/57152/griby-naturalnyie-zamorozhiennyie"
+      },
+      "evidence": "Грибы натуральные замороженные",
+      "profile_url": "https://productcenter.ru/producers/14965/ozierskaia-liesopromyshliennaia-kompaniia",
+      "observed_at": "2026-12-04T11:01:51.576891+00:00",
+      "response_sha256": "401c5581f944311a48c50eaaa78a6d8e109ebac80948fff11233f53dde24c1e3",
+      "category": "Грибы",
+      "region": "Челябинская область",
+      "locality": "Озерск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "0ed687b4-855b-48b2-a0ac-ee7a3726c002",
+      "offer_id": "7c00dac6-626b-46ab-8646-fef5632e48a4",
+      "key": "producer:17378:product:61876",
+      "company": "Группа Компаний «Здоровая Ферма»",
+      "product": {
+        "name": "Мясо куриное в упаковке",
+        "url": "https://productcenter.ru/products/61876/miaso-kurinoie-v-upakovkie"
+      },
+      "evidence": "Мясо куриное в упаковке",
+      "profile_url": "https://productcenter.ru/producers/17378/gruppa-kompanii-zdorovaia-fierma",
+      "observed_at": "2026-12-04T11:01:54.298209+00:00",
+      "response_sha256": "8b5c882ae114dd756eb5e5b3d61c07827f9c8b5fefbaf0410456885862a386a5",
+      "category": "Мясо",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "2e02e147-65a6-4099-88b4-e1527a8e85ed",
+      "offer_id": "ff909e52-161e-44e4-8810-cee1f16f1ab7",
+      "key": "producer:29970:product:92031",
+      "company": "ООО «Подовинновское Молоко»",
+      "product": {
+        "name": "Мороженое пломбир в стаканчике.",
+        "url": "https://productcenter.ru/products/92031/vanilnyi-plombir"
+      },
+      "evidence": "Мороженое пломбир в стаканчике.",
+      "profile_url": "https://productcenter.ru/producers/29970/7453281955",
+      "observed_at": "2026-12-04T11:01:57.035322+00:00",
+      "response_sha256": "e6b96b40e07441913169c81e9b7903a9053980ac49e9cfeb7897a4bc8877b7fe",
+      "category": "Мороженое",
+      "region": "Челябинская область",
+      "locality": "Южноуральск",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "b484d68c-d12c-4493-81ba-723d1d98b7ba",
+      "offer_id": "7c8aa92e-da90-45f9-87b8-3ae10b50ab2d",
+      "key": "producer:21954:product:73103",
+      "company": "ООО «Объединение «Союзпищепром»",
+      "product": {
+        "name": "Комбикорм-концентрат для высокопродуктивных коров",
+        "url": "https://productcenter.ru/products/73103/kombikorm-kontsientrat-dlia-vysokoproduktivnykh-korov"
+      },
+      "evidence": "Комбикорм-концентрат для высокопродуктивных коров",
+      "profile_url": "https://productcenter.ru/producers/21954/ooo-obiedinieniie-soiuzpishchieprom",
+      "observed_at": "2026-12-04T11:01:59.660192+00:00",
+      "response_sha256": "e80f6f457b7307f410b448504188431a024a24b024704a6ca38b1fe9183b612d",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Агаповка",
+      "legal_identifier_kinds": [
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "aa6391c5-f063-4aa4-91cd-b9b6c788eb77",
+      "offer_id": "fb4e3ed0-5816-45fa-a2ed-b678b5d9396a",
+      "key": "producer:17313:product:61772",
+      "company": "Производственная компания «Фабрика кофе»",
+      "product": {
+        "name": "Ароматизированный кофе в зёрнах",
+        "url": "https://productcenter.ru/products/61772/aromatizirovannyi-kofie-v-z-rnakh"
+      },
+      "evidence": "Ароматизированный кофе в зёрнах",
+      "profile_url": "https://productcenter.ru/producers/17313/fabrika-kofie",
+      "observed_at": "2026-12-04T11:02:02.492041+00:00",
+      "response_sha256": "4aec5728b4bdf65ebd81324d7cf905b6c4d8bd9fa17289aa5961724e773a758b",
+      "category": "Кофе",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "85a5a893-3c0c-42e8-ac32-51aed5870312",
+      "offer_id": "be5cf4f8-670c-426d-8b08-0774ce1a7f7f",
+      "key": "producer:15683:product:58766",
+      "company": "Компания «Доктор вкус»",
+      "product": {
+        "name": "Кисель натуральный в упаковке",
+        "url": "https://productcenter.ru/products/58766/kisiel-naturalnyi-v-upakovkie"
+      },
+      "evidence": "Кисель натуральный в упаковке",
+      "profile_url": "https://productcenter.ru/producers/15683/tm-doktor-vkus",
+      "observed_at": "2026-12-04T11:02:05.225121+00:00",
+      "response_sha256": "daf965f0e5de699c5637b83d0de0d67e8dbd473d2b3f4b68efd88227e1283f3c",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "61b80984-f8c6-4f22-ba16-998a6f1fd949",
+      "offer_id": "a5141a38-5e12-4a29-bda3-d430db7a9ce1",
+      "key": "producer:12400:product:94944",
+      "company": "«Русские пряники»",
+      "product": {
+        "name": "Пряники печатные «Сувенир» с повидлом",
+        "url": "https://productcenter.ru/products/94944/prianiki-piechatnyie-suvienir-s-povidlom"
+      },
+      "evidence": "Пряники печатные «Сувенир» с повидлом",
+      "profile_url": "https://productcenter.ru/producers/12400/russkiie-prianiki",
+      "observed_at": "2026-12-04T11:02:07.877881+00:00",
+      "response_sha256": "48349e80aa64314ac4edf589a3e02ccb381519469b7af2045832b19c19b45559",
+      "category": "Пряники",
+      "region": "Челябинская область",
+      "locality": "Кыштым",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "69511c8f-32c7-4d6f-b8ca-cafa11253ba5",
+      "offer_id": "06073822-28c2-42ec-8332-615fc1185b3e",
+      "key": "producer:11783:product:50239",
+      "company": "Бисквитная фабрика «Fantel»",
+      "product": {
+        "name": "Пироги голландские с начинкой",
+        "url": "https://productcenter.ru/products/50239/pirogi-gollandskiie-s-nachinkoi"
+      },
+      "evidence": "Пироги голландские с начинкой",
+      "profile_url": "https://productcenter.ru/producers/11783/biskvitnaia-fabrika-fantel",
+      "observed_at": "2026-12-04T11:02:10.757385+00:00",
+      "response_sha256": "94b460ac857a77d95b1a8b08bbd3d89c536ad2adad9300661eb36edfea360dca",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "e6e8f1da-ba2c-479d-8edb-7ab401af94d0",
+      "offer_id": "439b81a7-614d-439e-953a-931b714093c1",
+      "key": "producer:5190:product:34185",
+      "company": "ТМ Отличная кухня",
+      "product": {
+        "name": "Супы",
+        "url": "https://productcenter.ru/products/34185/supy-piurie-v-pakietie"
+      },
+      "evidence": "Супы",
+      "profile_url": "https://productcenter.ru/producers/5190/ooo-fbk",
+      "observed_at": "2026-12-04T11:02:13.588031+00:00",
+      "response_sha256": "e5d0ee1adb98f19d33ac74b31da258ecfd712b7c663f0fc83a08d4d2d9a024fc",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "61b8c3d0-e7c5-455c-899f-0cab709c5394",
+      "offer_id": "27ecd52f-c5f6-4f72-9aa8-a866197598b9",
+      "key": "producer:5118:product:33975",
+      "company": "ООО «Равис – птицефабрика Сосновская»",
+      "product": {
+        "name": "Фарш «Домашний» для люля-кебаб",
+        "url": "https://productcenter.ru/products/33975/farsh-domashnii-dlia-liulia-kiebab"
+      },
+      "evidence": "Фарш «Домашний» для люля-кебаб",
+      "profile_url": "https://productcenter.ru/producers/5118/ooo-ravis-ptitsiefabrika-sosnovskaia",
+      "observed_at": "2026-12-04T11:02:16.663005+00:00",
+      "response_sha256": "07714c9107b740ee1635d859d0aade066c49e7a61fa70addc6903cd029b5dca3",
+      "category": "Фарш",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "f3e854f9-f795-44fd-a034-45c531502bf8",
+      "offer_id": "5ee56107-5b3a-43cc-acf4-d2fdd94db471",
+      "key": "producer:14544:product:56244",
+      "company": "Компания «Хорошая кухня»",
+      "product": {
+        "name": "Пельмени ТМ «Хорошая кухня»",
+        "url": "https://productcenter.ru/products/56244/pielmieni-tm-khoroshaia-kukhnia"
+      },
+      "evidence": "Пельмени ТМ «Хорошая кухня»",
+      "profile_url": "https://productcenter.ru/producers/14544/kompaniia-khoroshaia-kukhnia",
+      "observed_at": "2026-12-04T11:02:19.285844+00:00",
+      "response_sha256": "d3964291af538c5521db4b66e0e1681d68c6e9ce32fc5f2923e3a63aea21522a",
+      "category": "Пельмени",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "eeebe59b-2d68-4daa-b560-1640523e9ed3",
+      "offer_id": "30aff283-320b-45be-b1df-17f0960ba547",
+      "key": "producer:11977:product:50701",
+      "company": "Кондитерская фабрика «Демидовские забавы»",
+      "product": {
+        "name": "Крекер со вкусами",
+        "url": "https://productcenter.ru/products/50701/kriekier-so-vkusami"
+      },
+      "evidence": "Крекер со вкусами",
+      "profile_url": "https://productcenter.ru/producers/11977/konditierskaia-fabrika-diemidovskiie-zabavy",
+      "observed_at": "2026-12-04T11:02:21.980626+00:00",
+      "response_sha256": "df90022cd7d11134df9ac2ba2c13fabb73de07e9fccdf6e6ce43e37b0dc7c1db",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "7385ddaa-44af-4622-861c-8961721addce",
+      "offer_id": "3bde6109-7203-43a4-8ea7-75afa16bd22e",
+      "key": "producer:26751:product:84450",
+      "company": "Ип Митяева А.В.",
+      "product": {
+        "name": "Карамель леденцовая на палочке",
+        "url": "https://productcenter.ru/products/84450/karamiel-liedientsovaia-na-palochkie"
+      },
+      "evidence": "Карамель леденцовая на палочке",
+      "profile_url": "https://productcenter.ru/producers/26751/ip-mitiaieva-a-v",
+      "observed_at": "2026-12-04T11:02:24.681749+00:00",
+      "response_sha256": "4c44510745a61c75019f041b0879fb33795b6b7288d589159d9c0af199bca5a2",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    },
+    {
+      "company_id": "52541c2e-25aa-4ba4-aaaa-5ca91b0a0bc9",
+      "offer_id": "52993520-332f-4451-94d9-d495bb6b9d3b",
+      "key": "producer:15083:product:57406",
+      "company": "Производитель мясных деликатесов «Ямал Фактория»",
+      "product": {
+        "name": "Деликатесы из оленины",
+        "url": "https://productcenter.ru/products/57406/dielikatiesy-iz-olieniny"
+      },
+      "evidence": "Деликатесы из оленины",
+      "profile_url": "https://productcenter.ru/producers/15083/proizvoditiel-miasnykh-dielikatiesov-iamal-faktoriia",
+      "observed_at": "2026-12-04T11:02:27.336075+00:00",
+      "response_sha256": "03ab9fe17d2cec3843c52600c9443e053c0fb24ecc2b6e0c3d02f6f4834c866d",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "7dc31f7e-4398-4ebe-b619-a0ec61d0a75a",
+      "offer_id": "08882ab7-ff2a-4343-a010-d88806103338",
+      "key": "producer:12048:product:50891",
+      "company": "Компания «Мир сладостей»",
+      "product": {
+        "name": "Восточные сладости из миндаля",
+        "url": "https://productcenter.ru/products/50891/vostochnyie-sladosti-iz-mindalia"
+      },
+      "evidence": "Восточные сладости из миндаля",
+      "profile_url": "https://productcenter.ru/producers/12048/kompaniia-mir-sladostiei",
+      "observed_at": "2026-12-04T11:02:32.925077+00:00",
+      "response_sha256": "7a3946ed16de133bb2ee6db9305c901497eb648e14f7a545c86ec0d58c4a92cb",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Пласт",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "d587fdf9-99e2-4de4-9e56-a0f03414d3d7",
+      "offer_id": "a18ea923-d9c8-4489-bc21-db171e978327",
+      "key": "producer:7832:product:40815",
+      "company": "Фабрика мороженого «Фабрика Фрост»",
+      "product": {
+        "name": "Мороженое «Настоящий пломбир»",
+        "url": "https://productcenter.ru/products/40815/linieika-morozhienogo-nastoiashchii-plombir"
+      },
+      "evidence": "Мороженое «Настоящий пломбир»",
+      "profile_url": "https://productcenter.ru/producers/7832/fabrika-morozhienogo-fabrika-frost",
+      "observed_at": "2026-12-04T11:02:35.575329+00:00",
+      "response_sha256": "491eee71d971b0732921be6887795359dbdaa9f75ebc28b427b150091cb69840",
+      "category": "Мороженое",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "af8c527a-ccd1-400b-a0ab-f57746820716",
+      "offer_id": "afa1e657-3412-43f2-9494-e4ce056ad685",
+      "key": "producer:6298:product:36993",
+      "company": "Фабрика «Уральские пельмени»",
+      "product": {
+        "name": "Вареники ТМ «Братцы Вареники»",
+        "url": "https://productcenter.ru/products/36993/varieniki-tm-brattsy-varieniki"
+      },
+      "evidence": "Вареники ТМ «Братцы Вареники»",
+      "profile_url": "https://productcenter.ru/producers/6298/fabrika-uralskiie-pielmieni",
+      "observed_at": "2026-12-04T11:02:38.393375+00:00",
+      "response_sha256": "8d467745cc6d69531ee2d82eba98904dafb72d44357e3a4ef8c13c832b3f3ee8",
+      "category": "Вареники",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "c38e3649-ed6c-48ee-b061-e4b7754bc980",
+      "offer_id": "7fb73ca3-5e0a-4b35-be15-7cfc2b84d349",
+      "key": "producer:5328:product:34558",
+      "company": "Вишневогорская кондитерская фабрика",
+      "product": {
+        "name": "Халва арахисовая на фруктозе",
+        "url": "https://productcenter.ru/products/34558/khalva-arakhisovaia-na-fruktozie"
+      },
+      "evidence": "Халва арахисовая на фруктозе",
+      "profile_url": "https://productcenter.ru/producers/5328/vishnievogorskaia-konditierskaia-fabrika",
+      "observed_at": "2026-12-04T11:02:41.122092+00:00",
+      "response_sha256": "0e5a8898a1423a3318abf548d189d4f95a8defa76451d018bfe6ae4cf797cdd0",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Касли",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "69243bfe-96ea-4df0-8267-8e089964110d",
+      "offer_id": "e8f38a4d-253e-444e-86e9-2b3d3c758515",
+      "key": "producer:5186:product:34171",
+      "company": "Компания «Витэкс»",
+      "product": {
+        "name": "Воздушная кукуруза быстрого приготовления",
+        "url": "https://productcenter.ru/products/34171/vozdushnaia-kukuruza-bystrogo-prigotovlieniia"
+      },
+      "evidence": "Воздушная кукуруза быстрого приготовления",
+      "profile_url": "https://productcenter.ru/producers/5186/kompaniia-viteks",
+      "observed_at": "2026-12-04T11:02:44.176590+00:00",
+      "response_sha256": "92f9afdb7a3d42f8abb4ec65f76157680f6779efd17b14e136ba3c8562c8126a",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "7b2edb49-cf9f-49bc-a799-fcf31fd9b976",
+      "offer_id": "84a92219-aaa6-4c01-8e1f-bfa718d30258",
+      "key": "producer:4756:product:32987",
+      "company": "Компания «СИТНО»",
+      "product": {
+        "name": "Макаронные изделия «Ситно»",
+        "url": "https://productcenter.ru/products/32987/makaronnyie-izdieliia-sitno"
+      },
+      "evidence": "Макаронные изделия «Ситно»",
+      "profile_url": "https://productcenter.ru/producers/4756/kompaniia-sitno",
+      "observed_at": "2026-12-04T11:02:46.899524+00:00",
+      "response_sha256": "672ab6aa2d60ad8a19a46f84e7bffa8edb278f59d829ef720460f5ecf5e80b78",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Магнитогорск",
+      "legal_identifier_kinds": []
+    },
+    {
+      "company_id": "d4e050a7-4506-450c-bfd4-83ddeee145a0",
+      "offer_id": "3993095c-8b77-4c70-bc2d-9054c0727128",
+      "key": "producer:40137:product:125267",
+      "company": "ООО «Панские Разносолы»",
+      "product": {
+        "name": "Солянка «По-Домашнему», 460 г.",
+        "url": "https://productcenter.ru/products/125267/solianka-po-domashniemu-460-g"
+      },
+      "evidence": "Солянка «По-Домашнему», 460 г.",
+      "profile_url": "https://productcenter.ru/producers/40137/ooo-panskiie-raznosoly",
+      "observed_at": "2026-12-04T11:02:49.750807+00:00",
+      "response_sha256": "fc11d2b9c2bc05266202366669da32f082425426d7ba02d42455bf64af082b67",
+      "category": "Продукты питания",
+      "region": "Челябинская область",
+      "locality": "Челябинск",
+      "legal_identifier_kinds": [
+        "inn",
+        "ogrn"
+      ]
+    }
+  ],
+  "omitted": [
+    {
+      "url": "https://productcenter.ru/producers/12706/naturalnyie-sladosti-proizvodstvo-i-optovaia-proda",
+      "reason": "possible_duplicate"
+    },
+    {
+      "url": "https://productcenter.ru/producers/27600/ooo-ppr-svierdlovskii",
+      "reason": "duplicate_verified_identity"
+    }
+  ],
+  "companies_before": 4,
+  "companies_after": 122,
+  "manual_companies_before": 1,
+  "buyers_before": 2,
+  "categories_added": {
+    "Макароны": 1,
+    "Продукты питания": 65,
+    "Пирожные": 1,
+    "Колбасы": 3,
+    "Печенье": 6,
+    "Питьевая вода": 1,
+    "Кексы": 1,
+    "Леденцы": 1,
+    "Пицца": 1,
+    "Томатная паста": 1,
+    "Кофе": 2,
+    "Шампиньоны": 1,
+    "Мёд": 2,
+    "Конфеты": 1,
+    "Мармелад": 1,
+    "Яйцо": 2,
+    "Лапша быстрого приготовления": 1,
+    "Мясо": 2,
+    "Говядина": 1,
+    "Чай": 3,
+    "Йогурт": 1,
+    "Молоко": 2,
+    "Квас": 1,
+    "Яичный порошок": 1,
+    "Творог": 1,
+    "Мука": 1,
+    "Хлеб": 1,
+    "Огурцы": 1,
+    "Кисель": 1,
+    "Арахис": 1,
+    "Рулеты": 1,
+    "Пельмени": 3,
+    "Грибы": 1,
+    "Мороженое": 2,
+    "Пряники": 1,
+    "Фарш": 1,
+    "Вареники": 1
+  },
+  "regions_added": {
+    "Свердловская область": 73,
+    "Челябинская область": 45
+  }
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=Goulash weekly catalog run
+Requires=goulash-worker.service
+After=goulash-worker.service
+
+[Service]
+Type=oneshot
+User=goulash
+Group=goulash
+WorkingDirectory=/opt/goulash/backend
+EnvironmentFile=/etc/goulash/backend.env
+ExecStart=/opt/goulash/backend/.venv/bin/python -m goulash.worker weekly --wait --timeout 5400
+TimeoutStartSec=5500

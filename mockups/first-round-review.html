@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>По сценариям · Макеты закупок</title><link rel="stylesheet" href="assets/fonts.css">
+<style>
+body{margin:0 auto;padding:32px 18px 60px;max-width:740px;font:1rem/1.5 Inter,Arial,sans-serif;background:#f8f6ef;color:#243b2b}
+details{background:#fff;margin:12px 0;padding:16px;border:1px solid #d5dacd;border-radius:8px}summary{cursor:pointer;font-weight:650}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;background:#eef2e8;padding:12px}a{color:#284b39}
+</style></head><body><main>
+<a href="first-round.html#registry">← К макетам</a><h1>По сценариям</h1>
+<p>Проверка трёх макетов, 3 декабря 2026 года. Раскройте сценарий, чтобы увидеть результат, причину решения и фрагмент проверки.</p>
+<details><summary>Найти компанию для заказа 500 кг</summary>
+<p>В выдаче по муке для Екатеринбурга у ТоргМуки виден минимум 250 кг. У Гросс Фуд стоимость 500 кг составляет 32 100 ₽ при пороге доставки 20 000 ₽. У Зерноопта условия требуют уточнения, у Азалита минимальная отгрузка составляет 5 000 кг.</p>
+<p>Менеджеру важны единицы ограничения. Расчёт сопоставляет стоимость введённой массы с денежным порогом.</p>
+<pre>Math.round(amount * s.unitRub * 100) &lt; s.minRub * 100</pre></details>
+<details><summary>Сравнить условия и открыть контакт</summary>
+<p>Отметить две компании, открыть сравнение, перейти в карточку ТоргМуки и вернуться. Обе компании остаются в таблице. В карточке есть ссылки на условия, прайс и контакты отдела продаж.</p>
+<p>После проверки условия закупщик может продолжить работу с прежней подборкой.</p>
+<pre>state.returnPage=state.page==="compare"?"compare":"results";</pre></details>
+<details><summary>Добавить заметку и обновить карточку</summary>
+<p>Заметка, записанная на ТоргМуке, видна после обновления этой карточки. У Зерноопта первое обновление показывает ошибку, повтор завершается успешно. Данные и заметки привязаны к выбранной компании.</p>
+<p>В макетах обновление имитируется, заметки доступны до перезагрузки страницы. Серверное хранение входит в приёмку будущего приложения.</p>
+<pre>notes.set(state.current,[...noteList(state.current),value]);</pre></details>
+<details><summary>Вернуться из пустой выдачи</summary>
+<p>Поиск какао в пилотной выборке выдаёт сообщение об отсутствии совпадений. «Вернуть пример закупки» возвращает четыре компании. Закупщик может одним действием продолжить работу.</p>
+<pre>assert.equal(await p.locator('[data-pick]').count(),4);</pre></details>
+<details><summary>Открыть с телефона и с клавиатуры</summary>
+<p>На ширине 1180, 375 и 320 px пройдены все три оформления. Страница помещается по ширине. В таблице сравнения есть своя область прокрутки. Отдельно проверен вход в карточку клавишей Enter. Фокус переходит на её заголовок, чтобы можно было продолжить чтение.</p>
+<pre>assert(!over,mode+' overflow '+width);</pre></details>
+</main></body></html>

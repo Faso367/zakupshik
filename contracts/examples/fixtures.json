@@ -1,0 +1,294 @@
+{
+  "categories": {
+    "flour": {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "name": "Мука",
+      "author": null
+    },
+    "sugar": {
+      "id": "10000000-0000-4000-8000-000000000002",
+      "name": "Сахар",
+      "author": null
+    },
+    "empty": {
+      "id": "10000000-0000-4000-8000-000000000003",
+      "name": "Упаковка",
+      "author": null
+    }
+  },
+  "buyers": {
+    "anna": {
+      "id": "20000000-0000-4000-8000-000000000001",
+      "display_name": "Анна"
+    },
+    "boris": {
+      "id": "20000000-0000-4000-8000-000000000002",
+      "display_name": "Борис"
+    }
+  },
+  "suppliers": {
+    "a": {
+      "id": "30000000-0000-4000-8000-000000000001",
+      "name": "Поставщик А",
+      "verification": "verified",
+      "author": null,
+      "source_url": "https://a.example/flour/east",
+      "updated_at": "2026-12-03T08:00:00Z",
+      "refresh_available": true
+    },
+    "b": {
+      "id": "30000000-0000-4000-8000-000000000002",
+      "name": "Поставщик Б",
+      "verification": "verified",
+      "author": null,
+      "source_url": "https://b.example/flour",
+      "updated_at": "2026-12-03T08:00:00Z",
+      "refresh_available": true
+    }
+  },
+  "products": {
+    "a_flour": {
+      "id": "40000000-0000-4000-8000-000000000001",
+      "supplier_id": "30000000-0000-4000-8000-000000000001",
+      "category_id": "10000000-0000-4000-8000-000000000001",
+      "name": "Мука пшеничная"
+    },
+    "a_sugar": {
+      "id": "40000000-0000-4000-8000-000000000002",
+      "supplier_id": "30000000-0000-4000-8000-000000000001",
+      "category_id": "10000000-0000-4000-8000-000000000002",
+      "name": "Сахар-песок"
+    },
+    "b_flour": {
+      "id": "40000000-0000-4000-8000-000000000003",
+      "supplier_id": "30000000-0000-4000-8000-000000000002",
+      "category_id": "10000000-0000-4000-8000-000000000001",
+      "name": "Мука пшеничная"
+    }
+  },
+  "evidence": {
+    "a_east_min": {
+      "url": "https://a.example/flour/east",
+      "quote": "От 500 кг со склада Восточный.",
+      "observed_at": "2026-12-03T08:00:00Z"
+    },
+    "a_east_zone": {
+      "url": "https://a.example/delivery/east",
+      "quote": "Со склада Восточный доставляем только по Екатеринбургу.",
+      "observed_at": "2026-12-03T08:00:00Z"
+    },
+    "a_east_tariff": {
+      "url": "https://a.example/delivery/east",
+      "quote": "Рейс от 800 ₽. Бесплатно от 20 000 ₽ в пределах ЕКАД.",
+      "observed_at": "2026-12-03T08:00:00Z"
+    },
+    "a_east_schedule": {
+      "url": "https://a.example/delivery/east",
+      "quote": "Доставляем шесть дней в неделю.",
+      "observed_at": "2026-12-03T08:00:00Z"
+    },
+    "a_east_price": {
+      "url": "https://a.example/flour/east",
+      "quote": "64,20 ₽/кг.",
+      "observed_at": "2026-12-03T08:00:00Z"
+    },
+    "a_east_document": {
+      "url": "https://a.example/flour/east",
+      "quote": "Декларация на муку со склада Восточный.",
+      "observed_at": "2026-12-03T08:00:00Z"
+    },
+    "a_west_min": {
+      "url": "https://a.example/flour/west",
+      "quote": "Минимум 1 т со склада Западный.",
+      "observed_at": "2026-12-03T08:00:00Z"
+    },
+    "a_west_zone": {
+      "url": "https://a.example/flour/west",
+      "quote": "Только Челябинск, Екатеринбург не обслуживаем.",
+      "observed_at": "2026-12-03T08:00:00Z"
+    },
+    "a_sugar": {
+      "url": "https://a.example/sugar",
+      "quote": "Сахар от 10 мешков по 50 кг. Доставим в Екатеринбург до 24 часов после оплаты. Цена по запросу. Есть сертификат.",
+      "observed_at": "2026-12-03T08:00:00Z"
+    },
+    "b_office": {
+      "url": "https://b.example/contacts",
+      "quote": "Адрес офиса: Екатеринбург, ул. Примерная, 2.",
+      "observed_at": "2026-12-03T08:00:00Z"
+    }
+  },
+  "offers": {
+    "a_east": {
+      "id": "50000000-0000-4000-8000-000000000001",
+      "supplier_product_id": "40000000-0000-4000-8000-000000000001",
+      "warehouse": "Восточный",
+      "minimum_order": {
+        "value": 500,
+        "unit": "kg",
+        "evidence": {
+          "$ref": "#/evidence/a_east_min"
+        }
+      },
+      "price": {
+        "kind": "fixed",
+        "amount": 64.2,
+        "currency": "RUB",
+        "unit": "kg",
+        "evidence": {
+          "$ref": "#/evidence/a_east_price"
+        }
+      },
+      "documents": {
+        "kind": "linked",
+        "url": "https://a.example/files/flour.pdf",
+        "evidence": {
+          "$ref": "#/evidence/a_east_document"
+        }
+      },
+      "delivery": {
+        "method": "supplier",
+        "territory_codes": [
+          "ekaterinburg"
+        ],
+        "excluded_territory_codes": [],
+        "evidence": {
+          "$ref": "#/evidence/a_east_zone"
+        },
+        "tariff": {
+          "kind": "from",
+          "amount": 800,
+          "currency": "RUB",
+          "unit": "trip",
+          "evidence": {
+            "$ref": "#/evidence/a_east_tariff"
+          }
+        },
+        "free_delivery_from": {
+          "value": 20000,
+          "unit": "RUB",
+          "qualification": "В пределах ЕКАД",
+          "evidence": {
+            "$ref": "#/evidence/a_east_tariff"
+          }
+        },
+        "lead_time": null,
+        "schedule": {
+          "days_per_week": 6,
+          "evidence": {
+            "$ref": "#/evidence/a_east_schedule"
+          }
+        },
+        "pickup": null
+      }
+    },
+    "a_west": {
+      "id": "50000000-0000-4000-8000-000000000002",
+      "supplier_product_id": "40000000-0000-4000-8000-000000000001",
+      "warehouse": "Западный",
+      "minimum_order": {
+        "value": 1,
+        "unit": "t",
+        "evidence": {
+          "$ref": "#/evidence/a_west_min"
+        }
+      },
+      "price": {
+        "kind": "unknown"
+      },
+      "documents": {
+        "kind": "unknown"
+      },
+      "delivery": {
+        "method": "supplier",
+        "territory_codes": [
+          "chelyabinsk"
+        ],
+        "excluded_territory_codes": [
+          "ekaterinburg"
+        ],
+        "evidence": {
+          "$ref": "#/evidence/a_west_zone"
+        },
+        "tariff": null,
+        "free_delivery_from": null,
+        "lead_time": null,
+        "schedule": null,
+        "pickup": null
+      }
+    },
+    "a_sugar": {
+      "id": "50000000-0000-4000-8000-000000000003",
+      "supplier_product_id": "40000000-0000-4000-8000-000000000002",
+      "warehouse": null,
+      "minimum_order": {
+        "value": 10,
+        "unit": "bag",
+        "kg_per_bag": 50,
+        "evidence": {
+          "$ref": "#/evidence/a_sugar"
+        }
+      },
+      "price": {
+        "kind": "on_request",
+        "evidence": {
+          "$ref": "#/evidence/a_sugar"
+        }
+      },
+      "documents": {
+        "kind": "claimed",
+        "evidence": {
+          "$ref": "#/evidence/a_sugar"
+        }
+      },
+      "delivery": {
+        "method": "supplier",
+        "territory_codes": [
+          "ekaterinburg"
+        ],
+        "excluded_territory_codes": [],
+        "evidence": {
+          "$ref": "#/evidence/a_sugar"
+        },
+        "tariff": null,
+        "free_delivery_from": null,
+        "lead_time": {
+          "max": 24,
+          "unit": "hour",
+          "start": "payment",
+          "end": "delivery",
+          "evidence": {
+            "$ref": "#/evidence/a_sugar"
+          }
+        },
+        "schedule": null,
+        "pickup": null
+      }
+    },
+    "b_flour": {
+      "id": "50000000-0000-4000-8000-000000000004",
+      "supplier_product_id": "40000000-0000-4000-8000-000000000003",
+      "warehouse": null,
+      "minimum_order": null,
+      "price": {
+        "kind": "unknown"
+      },
+      "documents": {
+        "kind": "unknown"
+      },
+      "delivery": null
+    }
+  },
+  "contact_a": {
+    "kind": "email",
+    "value": "sales@a.example",
+    "href": "mailto:sales@a.example",
+    "source_url": "https://a.example/contacts"
+  },
+  "comment": {
+    "id": "60000000-0000-4000-8000-000000000001",
+    "supplier_id": "30000000-0000-4000-8000-000000000001",
+    "text": "Отправил запрос на 500 кг. В пятницу уточнить стоимость доставки.",
+    "created_at": "2026-12-04T07:30:00Z"
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "guest": {
+    "request": {
+      "method": "GET",
+      "path": "/api/session"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "buyer": null,
+        "csrf_token": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "headers": {
+        "Cache-Control": "no-store",
+        "Set-Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG; HttpOnly; Max-Age=86400; Path=/; SameSite=lax; Secure"
+      }
+    }
+  },
+  "login-anna": {
+    "request": {
+      "method": "POST",
+      "path": "/api/session",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "X-CSRF-Token": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "body": {
+        "username": "anna",
+        "password": "<демо-пароль>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "buyer": {
+          "id": "20000000-0000-4000-8000-000000000001",
+          "display_name": "Анна"
+        },
+        "csrf_token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "headers": {
+        "Cache-Control": "no-store",
+        "Set-Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA; HttpOnly; Max-Age=604800; Path=/; SameSite=lax; Secure"
+      }
+    }
+  },
+  "login-attempts-limited": {
+    "request": {
+      "$ref": "#/login-anna/request"
+    },
+    "response": {
+      "status": 429,
+      "headers": {
+        "Cache-Control": "no-store",
+        "Retry-After": "300"
+      },
+      "body": {
+        "error": {
+          "code": "login_rate_limited",
+          "message": "Слишком много попыток входа. Попробуйте позже."
+        }
+      }
+    }
+  },
+  "login-boris": {
+    "request": {
+      "method": "POST",
+      "path": "/api/session",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "X-CSRF-Token": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "body": {
+        "username": "boris",
+        "password": "<демо-пароль>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "buyer": {
+          "id": "20000000-0000-4000-8000-000000000002",
+          "display_name": "Борис"
+        },
+        "csrf_token": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "headers": {
+        "Cache-Control": "no-store",
+        "Set-Cookie": "__Host-goulash_session=a.BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB; HttpOnly; Max-Age=604800; Path=/; SameSite=lax; Secure"
+      }
+    }
+  },
+  "invalid-login": {
+    "request": {
+      "method": "POST",
+      "path": "/api/session",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "X-CSRF-Token": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "body": {
+        "username": "anna",
+        "password": "<неверный пароль>"
+      }
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "invalid_credentials",
+          "message": "Неверные учётные данные."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "login-without-csrf": {
+    "request": {
+      "method": "POST",
+      "path": "/api/session",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+      },
+      "body": {
+        "username": "anna",
+        "password": "<демо-пароль>"
+      }
+    },
+    "response": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "invalid_csrf",
+          "message": "Обновите сеанс и повторите запрос."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "whoami": {
+    "request": {
+      "method": "GET",
+      "path": "/api/session",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "buyer": {
+          "id": "20000000-0000-4000-8000-000000000001",
+          "display_name": "Анна"
+        },
+        "csrf_token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "logout": {
+    "request": {
+      "method": "DELETE",
+      "path": "/api/session",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "X-CSRF-Token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "buyer": null,
+        "csrf_token": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "headers": {
+        "Cache-Control": "no-store",
+        "Set-Cookie": "__Host-goulash_session=g.LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL; HttpOnly; Max-Age=86400; Path=/; SameSite=lax; Secure"
+      }
+    }
+  },
+  "revoked-session": {
+    "request": {
+      "method": "GET",
+      "path": "/api/session",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "buyer": null,
+        "csrf_token": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      "headers": {
+        "Cache-Control": "no-store",
+        "Set-Cookie": "__Host-goulash_session=g.RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR; HttpOnly; Max-Age=86400; Path=/; SameSite=lax; Secure"
+      }
+    }
+  },
+  "guest-cannot-selection": {
+    "request": {
+      "method": "GET",
+      "path": "/api/me/selection",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+      }
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "buyer_required",
+          "message": "Войдите как закупщик."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "guest-cannot-compare": {
+    "request": {
+      "method": "GET",
+      "path": "/api/me/selection/compare",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+      }
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "buyer_required",
+          "message": "Войдите как закупщик."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "guest-cannot-select": {
+    "request": {
+      "method": "PUT",
+      "path": "/api/me/selection/items/50000000-0000-4000-8000-000000000001",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "X-CSRF-Token": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "buyer_required",
+          "message": "Войдите как закупщик."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "guest-cannot-remove": {
+    "request": {
+      "method": "DELETE",
+      "path": "/api/me/selection/items/50000000-0000-4000-8000-000000000001",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "X-CSRF-Token": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "buyer_required",
+          "message": "Войдите как закупщик."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "guest-cannot-status": {
+    "request": {
+      "method": "PUT",
+      "path": "/api/supplier-products/40000000-0000-4000-8000-000000000001/contact-status",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "X-CSRF-Token": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "body": {
+        "status": "in_contact"
+      }
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "buyer_required",
+          "message": "Войдите как закупщик."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "guest-cannot-category": {
+    "request": {
+      "method": "POST",
+      "path": "/api/categories",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "X-CSRF-Token": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "body": {
+        "name": "Крупы"
+      }
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "buyer_required",
+          "message": "Войдите как закупщик."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "guest-cannot-candidate": {
+    "request": {
+      "method": "POST",
+      "path": "/api/candidates",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "X-CSRF-Token": "0000000000000000000000000000000000000000000000000000000000000000",
+        "Idempotency-Key": "candidate-001"
+      },
+      "body": {
+        "name": "Кандидат",
+        "category_id": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "buyer_required",
+          "message": "Войдите как закупщик."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  }
+}

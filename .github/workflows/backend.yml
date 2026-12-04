@@ -1,0 +1,51 @@
+name: Backend
+
+on:
+  push:
+    paths:
+      - "backend/**"
+      - "contracts/openapi.json"
+      - "contracts/examples/**"
+      - "research/productcenter/replay.py"
+      - ".github/workflows/backend.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "contracts/openapi.json"
+      - "contracts/examples/**"
+      - "research/productcenter/replay.py"
+      - ".github/workflows/backend.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: goulash_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d goulash_test"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.16"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --project backend --locked
+      - run: uv run --project backend --locked pytest -ra backend/tests
+        env:
+          GOULASH_TEST_DATABASE_URL: postgresql+psycopg://postgres@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/goulash_test
+      - run: uv run --project backend --locked python -m goulash.openapi --check
+      - run: uv run --project backend --locked python contracts/examples/verify.py openapi --schema contracts/openapi.json

@@ -1,0 +1,545 @@
+{
+  "categories": {
+    "request": {
+      "method": "GET",
+      "path": "/api/categories"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "$ref": "fixtures.json#/categories/flour"
+          },
+          {
+            "$ref": "fixtures.json#/categories/sugar"
+          },
+          {
+            "$ref": "fixtures.json#/categories/empty"
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "flour-500": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001",
+        "territory_code": "ekaterinburg",
+        "quantity": 500,
+        "quantity_unit": "kg"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "product": {
+              "$ref": "fixtures.json#/products/a_flour"
+            },
+            "offer": {
+              "$ref": "fixtures.json#/offers/a_east"
+            },
+            "contact": {
+              "$ref": "fixtures.json#/contact_a"
+            },
+            "assessment": {
+              "result": "eligible",
+              "minimum": "matches",
+              "delivery": "confirmed"
+            },
+            "comment_count": 1,
+            "contact_status": null,
+            "selected": null
+          },
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/b"
+            },
+            "product": {
+              "$ref": "fixtures.json#/products/b_flour"
+            },
+            "offer": {
+              "$ref": "fixtures.json#/offers/b_flour"
+            },
+            "contact": null,
+            "assessment": {
+              "result": "clarify",
+              "minimum": "unknown",
+              "delivery": "unknown"
+            },
+            "comment_count": 0,
+            "contact_status": null,
+            "selected": null
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "category-and-territory": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000002",
+        "territory_code": "ekaterinburg"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "product": {
+              "$ref": "fixtures.json#/products/a_sugar"
+            },
+            "offer": {
+              "$ref": "fixtures.json#/offers/a_sugar"
+            },
+            "contact": {
+              "$ref": "fixtures.json#/contact_a"
+            },
+            "assessment": {
+              "result": "eligible",
+              "minimum": "not_requested",
+              "delivery": "confirmed"
+            },
+            "comment_count": 1,
+            "contact_status": null,
+            "selected": null
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "empty-category": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000003",
+        "territory_code": "ekaterinburg"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": []
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "known-mismatch": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001",
+        "territory_code": "chelyabinsk",
+        "quantity": 500,
+        "quantity_unit": "kg",
+        "confirmed_delivery": true
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": []
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "invalid-quantity": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001",
+        "quantity": 0,
+        "quantity_unit": "kg"
+      }
+    },
+    "response": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "validation_error",
+          "message": "Проверьте параметры запроса.",
+          "fields": [
+            {
+              "field": "quantity",
+              "code": "positive_required"
+            }
+          ]
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "read-failed": {
+    "request": {
+      "$ref": "#/flour-500/request"
+    },
+    "response": {
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "catalog_unavailable",
+          "message": "Не удалось прочитать каталог. Повторите запрос."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "supplier-card": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000001",
+      "query": {
+        "territory_code": "ekaterinburg",
+        "quantity": 500,
+        "quantity_unit": "kg"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "supplier": {
+          "$ref": "fixtures.json#/suppliers/a"
+        },
+        "contact": {
+          "$ref": "fixtures.json#/contact_a"
+        },
+        "comment_count": 1,
+        "last_refresh": null,
+        "office_address": null,
+        "products": [
+          {
+            "product": {
+              "$ref": "fixtures.json#/products/a_flour"
+            },
+            "contact_status": null,
+            "offers": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "assessment": {
+                  "$ref": "#/flour-500/response/body/items/0/assessment"
+                },
+                "selected": null
+              },
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_west"
+                },
+                "assessment": {
+                  "result": "ineligible",
+                  "minimum": "exceeds",
+                  "delivery": "excluded"
+                },
+                "selected": null
+              }
+            ]
+          },
+          {
+            "product": {
+              "$ref": "fixtures.json#/products/a_sugar"
+            },
+            "contact_status": null,
+            "offers": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_sugar"
+                },
+                "assessment": {
+                  "$ref": "#/flour-500/response/body/items/0/assessment"
+                },
+                "selected": null
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "office-only": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000002",
+      "query": {
+        "territory_code": "ekaterinburg",
+        "quantity": 500,
+        "quantity_unit": "kg"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "supplier": {
+          "$ref": "fixtures.json#/suppliers/b"
+        },
+        "contact": null,
+        "comment_count": 0,
+        "last_refresh": null,
+        "office_address": {
+          "text": "Екатеринбург, ул. Примерная, 2",
+          "evidence": {
+            "$ref": "fixtures.json#/evidence/b_office"
+          }
+        },
+        "products": [
+          {
+            "product": {
+              "$ref": "fixtures.json#/products/b_flour"
+            },
+            "contact_status": null,
+            "offers": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/b_flour"
+                },
+                "assessment": {
+                  "$ref": "#/flour-500/response/body/items/1/assessment"
+                },
+                "selected": null
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "missing-card": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000099"
+    },
+    "response": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "supplier_not_found",
+          "message": "Карточка поставщика не найдена."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "max-minimum": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001",
+        "territory_code": "ekaterinburg",
+        "quantity": 500,
+        "quantity_unit": "kg",
+        "max_minimum": 500,
+        "minimum_unit": "kg"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "$ref": "#/flour-500/response/body/items/0"
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "max-price": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001",
+        "territory_code": "ekaterinburg",
+        "quantity": 500,
+        "quantity_unit": "kg",
+        "max_price": 65
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "$ref": "#/flour-500/response/body/items/0"
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "document-link": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001",
+        "territory_code": "ekaterinburg",
+        "quantity": 500,
+        "quantity_unit": "kg",
+        "documents": "linked"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "$ref": "#/flour-500/response/body/items/0"
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "free-threshold": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001",
+        "territory_code": "ekaterinburg",
+        "quantity": 500,
+        "quantity_unit": "kg",
+        "max_free_delivery": 20000
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "$ref": "#/flour-500/response/body/items/0"
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "work-area": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001",
+        "territory_code": "ekaterinburg",
+        "quantity": 500,
+        "quantity_unit": "kg",
+        "work_area_code": "ekaterinburg"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "$ref": "#/flour-500/response/body/items/0"
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "with-comments": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001",
+        "territory_code": "ekaterinburg",
+        "quantity": 500,
+        "quantity_unit": "kg",
+        "has_comments": true
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "$ref": "#/flour-500/response/body/items/0"
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "status-requires-buyer": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001",
+        "territory_code": "ekaterinburg",
+        "quantity": 500,
+        "quantity_unit": "kg",
+        "contact_status": "in_contact"
+      }
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "buyer_required",
+          "message": "Войдите, чтобы фильтровать по статусу общения."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  }
+}

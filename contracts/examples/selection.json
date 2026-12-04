@@ -1,0 +1,1345 @@
+{
+  "empty": {
+    "request": {
+      "method": "GET",
+      "path": "/api/me/selection",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 0,
+        "filtered_companies": 0,
+        "can_compare": false,
+        "groups": []
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "put-east": {
+    "request": {
+      "method": "PUT",
+      "path": "/api/me/selection/items/50000000-0000-4000-8000-000000000001",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "X-CSRF-Token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 1,
+        "filtered_companies": 1,
+        "can_compare": false,
+        "groups": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_flour"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "put-east-again": {
+    "request": {
+      "method": "PUT",
+      "path": "/api/me/selection/items/50000000-0000-4000-8000-000000000001",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "X-CSRF-Token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 1,
+        "filtered_companies": 1,
+        "can_compare": false,
+        "groups": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_flour"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "put-west": {
+    "request": {
+      "method": "PUT",
+      "path": "/api/me/selection/items/50000000-0000-4000-8000-000000000002",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "X-CSRF-Token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 1,
+        "filtered_companies": 1,
+        "can_compare": false,
+        "groups": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_flour"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              },
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_west"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_flour"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "delete-east": {
+    "request": {
+      "method": "DELETE",
+      "path": "/api/me/selection/items/50000000-0000-4000-8000-000000000001",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "X-CSRF-Token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 1,
+        "filtered_companies": 1,
+        "can_compare": false,
+        "groups": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_west"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_flour"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "delete-east-again": {
+    "request": {
+      "method": "DELETE",
+      "path": "/api/me/selection/items/50000000-0000-4000-8000-000000000001",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "X-CSRF-Token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 1,
+        "filtered_companies": 1,
+        "can_compare": false,
+        "groups": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_west"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_flour"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "delete-west": {
+    "request": {
+      "method": "DELETE",
+      "path": "/api/me/selection/items/50000000-0000-4000-8000-000000000002",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "X-CSRF-Token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 0,
+        "filtered_companies": 0,
+        "can_compare": false,
+        "groups": []
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "put-flour": {
+    "request": {
+      "method": "PUT",
+      "path": "/api/me/selection/items/50000000-0000-4000-8000-000000000001",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "X-CSRF-Token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 1,
+        "filtered_companies": 1,
+        "can_compare": false,
+        "groups": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_flour"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "put-sugar": {
+    "request": {
+      "method": "PUT",
+      "path": "/api/me/selection/items/50000000-0000-4000-8000-000000000003",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "X-CSRF-Token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 1,
+        "filtered_companies": 1,
+        "can_compare": false,
+        "groups": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_flour"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              },
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_sugar"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_sugar"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "put-b-flour": {
+    "request": {
+      "method": "PUT",
+      "path": "/api/me/selection/items/50000000-0000-4000-8000-000000000004",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "X-CSRF-Token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 2,
+        "filtered_companies": 2,
+        "can_compare": true,
+        "groups": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_flour"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              },
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_sugar"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_sugar"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              }
+            ]
+          },
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/b"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/b_flour"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/b_flour"
+                },
+                "selected": true,
+                "contact": null,
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 0,
+                "contact_status": "not_contacted"
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "flour-filter": {
+    "request": {
+      "method": "GET",
+      "path": "/api/me/selection",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 2,
+        "filtered_companies": 2,
+        "can_compare": true,
+        "groups": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_flour"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              }
+            ]
+          },
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/b"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/b_flour"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/b_flour"
+                },
+                "selected": true,
+                "contact": null,
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 0,
+                "contact_status": "not_contacted"
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "compare-flour": {
+    "request": {
+      "method": "GET",
+      "path": "/api/me/selection/compare",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 2,
+        "filtered_companies": 2,
+        "can_compare": true,
+        "groups": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_flour"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              }
+            ]
+          },
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/b"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/b_flour"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/b_flour"
+                },
+                "selected": true,
+                "contact": null,
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 0,
+                "contact_status": "not_contacted"
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "confirmed-filter": {
+    "request": {
+      "method": "GET",
+      "path": "/api/me/selection",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001",
+        "territory_code": "ekaterinburg",
+        "confirmed_delivery": true
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 2,
+        "filtered_companies": 1,
+        "can_compare": false,
+        "groups": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_flour"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "confirmed"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "compare-blocked": {
+    "request": {
+      "method": "GET",
+      "path": "/api/me/selection/compare",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001",
+        "territory_code": "ekaterinburg",
+        "confirmed_delivery": true
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 2,
+        "filtered_companies": 1,
+        "can_compare": false,
+        "groups": []
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "clear-filter": {
+    "request": {
+      "method": "GET",
+      "path": "/api/me/selection",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 2,
+        "filtered_companies": 2,
+        "can_compare": true,
+        "groups": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_flour"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              },
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_sugar"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_sugar"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              }
+            ]
+          },
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/b"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/b_flour"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/b_flour"
+                },
+                "selected": true,
+                "contact": null,
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 0,
+                "contact_status": "not_contacted"
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "delete-sugar": {
+    "request": {
+      "method": "DELETE",
+      "path": "/api/me/selection/items/50000000-0000-4000-8000-000000000003",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "X-CSRF-Token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 2,
+        "filtered_companies": 2,
+        "can_compare": true,
+        "groups": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_flour"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              }
+            ]
+          },
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/b"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/b_flour"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/b_flour"
+                },
+                "selected": true,
+                "contact": null,
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 0,
+                "contact_status": "not_contacted"
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "boris-own-list": {
+    "request": {
+      "method": "GET",
+      "path": "/api/me/selection",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 0,
+        "filtered_companies": 0,
+        "can_compare": false,
+        "groups": []
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "boris-deletes-own": {
+    "request": {
+      "method": "DELETE",
+      "path": "/api/me/selection/items/50000000-0000-4000-8000-000000000001",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "X-CSRF-Token": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 0,
+        "filtered_companies": 0,
+        "can_compare": false,
+        "groups": []
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "anna-second-session": {
+    "request": {
+      "method": "GET",
+      "path": "/api/me/selection",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "total_companies": 2,
+        "filtered_companies": 2,
+        "can_compare": true,
+        "groups": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/a_flour"
+                },
+                "selected": true,
+                "contact": {
+                  "$ref": "fixtures.json#/contact_a"
+                },
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 1,
+                "contact_status": "not_contacted"
+              }
+            ]
+          },
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/b"
+            },
+            "items": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/b_flour"
+                },
+                "product": {
+                  "$ref": "fixtures.json#/products/b_flour"
+                },
+                "selected": true,
+                "contact": null,
+                "assessment": {
+                  "result": "eligible",
+                  "minimum": "not_requested",
+                  "delivery": "not_requested"
+                },
+                "comment_count": 0,
+                "contact_status": "not_contacted"
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "anna-status-flour": {
+    "request": {
+      "method": "PUT",
+      "path": "/api/supplier-products/40000000-0000-4000-8000-000000000001/contact-status",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "X-CSRF-Token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "body": {
+        "status": "in_contact"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "supplier_product_id": "40000000-0000-4000-8000-000000000001",
+        "status": "in_contact"
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "anna-status-sugar": {
+    "request": {
+      "method": "PUT",
+      "path": "/api/supplier-products/40000000-0000-4000-8000-000000000002/contact-status",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "X-CSRF-Token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "body": {
+        "status": "declined"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "supplier_product_id": "40000000-0000-4000-8000-000000000002",
+        "status": "declined"
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "boris-status-flour": {
+    "request": {
+      "method": "PUT",
+      "path": "/api/supplier-products/40000000-0000-4000-8000-000000000001/contact-status",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "X-CSRF-Token": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "body": {
+        "status": "no_response"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "supplier_product_id": "40000000-0000-4000-8000-000000000001",
+        "status": "no_response"
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "write-without-csrf": {
+    "request": {
+      "method": "PUT",
+      "path": "/api/me/selection/items/50000000-0000-4000-8000-000000000002",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    },
+    "response": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "invalid_csrf",
+          "message": "Обновите сеанс и повторите запрос."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "anna-card": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000001",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "query": {
+        "territory_code": "ekaterinburg",
+        "quantity": 500,
+        "quantity_unit": "kg"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "supplier": {
+          "$ref": "fixtures.json#/suppliers/a"
+        },
+        "contact": {
+          "$ref": "fixtures.json#/contact_a"
+        },
+        "comment_count": 1,
+        "last_refresh": null,
+        "office_address": null,
+        "products": [
+          {
+            "product": {
+              "$ref": "fixtures.json#/products/a_flour"
+            },
+            "contact_status": "in_contact",
+            "offers": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "assessment": {
+                  "$ref": "catalog.json#/flour-500/response/body/items/0/assessment"
+                },
+                "selected": true
+              },
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_west"
+                },
+                "assessment": {
+                  "result": "ineligible",
+                  "minimum": "exceeds",
+                  "delivery": "excluded"
+                },
+                "selected": false
+              }
+            ]
+          },
+          {
+            "product": {
+              "$ref": "fixtures.json#/products/a_sugar"
+            },
+            "contact_status": "declined",
+            "offers": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_sugar"
+                },
+                "assessment": {
+                  "$ref": "catalog.json#/flour-500/response/body/items/0/assessment"
+                },
+                "selected": false
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "boris-card": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000001",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+      },
+      "query": {
+        "territory_code": "ekaterinburg",
+        "quantity": 500,
+        "quantity_unit": "kg"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "supplier": {
+          "$ref": "fixtures.json#/suppliers/a"
+        },
+        "contact": {
+          "$ref": "fixtures.json#/contact_a"
+        },
+        "comment_count": 1,
+        "last_refresh": null,
+        "office_address": null,
+        "products": [
+          {
+            "product": {
+              "$ref": "fixtures.json#/products/a_flour"
+            },
+            "contact_status": "no_response",
+            "offers": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "assessment": {
+                  "$ref": "catalog.json#/flour-500/response/body/items/0/assessment"
+                },
+                "selected": false
+              },
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_west"
+                },
+                "assessment": {
+                  "result": "ineligible",
+                  "minimum": "exceeds",
+                  "delivery": "excluded"
+                },
+                "selected": false
+              }
+            ]
+          },
+          {
+            "product": {
+              "$ref": "fixtures.json#/products/a_sugar"
+            },
+            "contact_status": "not_contacted",
+            "offers": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_sugar"
+                },
+                "assessment": {
+                  "$ref": "catalog.json#/flour-500/response/body/items/0/assessment"
+                },
+                "selected": false
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "anna-catalog-by-status": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001",
+        "territory_code": "ekaterinburg",
+        "quantity": 500,
+        "quantity_unit": "kg",
+        "contact_status": "in_contact"
+      },
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "supplier": {
+              "$ref": "fixtures.json#/suppliers/a"
+            },
+            "product": {
+              "$ref": "fixtures.json#/products/a_flour"
+            },
+            "offer": {
+              "$ref": "fixtures.json#/offers/a_east"
+            },
+            "contact": {
+              "$ref": "fixtures.json#/contact_a"
+            },
+            "assessment": {
+              "result": "eligible",
+              "minimum": "matches",
+              "delivery": "confirmed"
+            },
+            "comment_count": 1,
+            "contact_status": "in_contact",
+            "selected": true
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "boris-catalog-by-status": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers",
+      "query": {
+        "category_id": "10000000-0000-4000-8000-000000000001",
+        "territory_code": "ekaterinburg",
+        "quantity": 500,
+        "quantity_unit": "kg",
+        "contact_status": "in_contact"
+      },
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": []
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  }
+}

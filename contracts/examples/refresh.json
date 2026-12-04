@@ -1,0 +1,515 @@
+{
+  "queued": {
+    "request": {
+      "method": "POST",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000001/refresh",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "X-CSRF-Token": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "response": {
+      "status": 202,
+      "body": {
+        "id": "70000000-0000-4000-8000-000000000001",
+        "supplier_id": "30000000-0000-4000-8000-000000000001",
+        "status": "queued",
+        "sources": []
+      },
+      "headers": {
+        "Cache-Control": "no-store",
+        "Location": "/api/refresh-jobs/70000000-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  "running": {
+    "request": {
+      "method": "GET",
+      "path": "/api/refresh-jobs/70000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "70000000-0000-4000-8000-000000000001",
+        "supplier_id": "30000000-0000-4000-8000-000000000001",
+        "status": "running",
+        "sources": []
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "already-running": {
+    "request": {
+      "method": "POST",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000001/refresh",
+      "headers": {
+        "Cookie": "__Host-goulash_session=a.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "X-CSRF-Token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "response": {
+      "status": 202,
+      "body": {
+        "id": "70000000-0000-4000-8000-000000000001",
+        "supplier_id": "30000000-0000-4000-8000-000000000001",
+        "status": "running",
+        "sources": []
+      },
+      "headers": {
+        "Cache-Control": "no-store",
+        "Location": "/api/refresh-jobs/70000000-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  "fully-succeeded": {
+    "request": {
+      "method": "GET",
+      "path": "/api/refresh-jobs/70000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "70000000-0000-4000-8000-000000000001",
+        "supplier_id": "30000000-0000-4000-8000-000000000001",
+        "status": "succeeded",
+        "sources": [
+          {
+            "url": "https://a.example/flour/east",
+            "status": "succeeded",
+            "last_success_at": "2026-12-04T08:00:00Z"
+          },
+          {
+            "url": "https://a.example/delivery/east",
+            "status": "succeeded",
+            "last_success_at": "2026-12-04T08:00:00Z"
+          }
+        ],
+        "finished_at": "2026-12-04T08:00:00Z",
+        "last_success_at": "2026-12-04T08:00:00Z",
+        "fact_outcomes": [
+          {
+            "offer_id": "50000000-0000-4000-8000-000000000001",
+            "kind": "minimum_order",
+            "url": "https://a.example/flour/east",
+            "status": "changed",
+            "current_value": {
+              "value": "450",
+              "unit": "kg",
+              "value_kg": "450"
+            },
+            "last_confirmed_at": "2026-12-04T08:00:00Z"
+          },
+          {
+            "offer_id": "50000000-0000-4000-8000-000000000001",
+            "kind": "delivery_coverage",
+            "url": "https://a.example/delivery/east",
+            "status": "confirmed",
+            "current_value": true,
+            "last_confirmed_at": "2026-12-04T08:00:00Z"
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "field-removed": {
+    "request": {
+      "method": "GET",
+      "path": "/api/refresh-jobs/70000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "70000000-0000-4000-8000-000000000001",
+        "supplier_id": "30000000-0000-4000-8000-000000000001",
+        "status": "succeeded",
+        "sources": [
+          {
+            "url": "https://a.example/flour/east",
+            "status": "succeeded",
+            "last_success_at": "2026-12-04T08:00:00Z"
+          },
+          {
+            "url": "https://a.example/delivery/east",
+            "status": "succeeded",
+            "last_success_at": "2026-12-04T08:00:00Z"
+          }
+        ],
+        "finished_at": "2026-12-04T08:00:00Z",
+        "last_success_at": "2026-12-04T08:00:00Z",
+        "fact_outcomes": [
+          {
+            "offer_id": "50000000-0000-4000-8000-000000000001",
+            "kind": "minimum_order",
+            "url": "https://a.example/flour/east",
+            "status": "withdrawn",
+            "current_value": null,
+            "last_confirmed_at": null,
+            "previous": {
+              "value": {
+                "value": "500",
+                "unit": "kg",
+                "value_kg": "500"
+              },
+              "last_confirmed_at": "2026-12-03T08:00:00Z"
+            }
+          },
+          {
+            "offer_id": "50000000-0000-4000-8000-000000000001",
+            "kind": "delivery_coverage",
+            "url": "https://a.example/delivery/east",
+            "status": "confirmed",
+            "current_value": true,
+            "last_confirmed_at": "2026-12-04T08:00:00Z"
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "partial": {
+    "request": {
+      "method": "GET",
+      "path": "/api/refresh-jobs/70000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "70000000-0000-4000-8000-000000000001",
+        "supplier_id": "30000000-0000-4000-8000-000000000001",
+        "status": "partial",
+        "sources": [
+          {
+            "url": "https://a.example/flour/east",
+            "status": "succeeded",
+            "last_success_at": "2026-12-04T08:00:00Z"
+          },
+          {
+            "url": "https://a.example/delivery/east",
+            "status": "failed",
+            "last_success_at": "2026-12-03T08:00:00Z",
+            "error": {
+              "code": "source_unavailable",
+              "http_status": 503
+            }
+          }
+        ],
+        "finished_at": "2026-12-04T08:00:00Z",
+        "last_success_at": "2026-12-04T08:00:00Z",
+        "fact_outcomes": [
+          {
+            "offer_id": "50000000-0000-4000-8000-000000000001",
+            "kind": "minimum_order",
+            "url": "https://a.example/flour/east",
+            "status": "changed",
+            "current_value": {
+              "value": "450",
+              "unit": "kg",
+              "value_kg": "450"
+            },
+            "last_confirmed_at": "2026-12-04T08:00:00Z"
+          },
+          {
+            "offer_id": "50000000-0000-4000-8000-000000000001",
+            "kind": "delivery_coverage",
+            "url": "https://a.example/delivery/east",
+            "status": "stale",
+            "current_value": true,
+            "last_confirmed_at": "2026-12-03T08:00:00Z"
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "full-failure": {
+    "request": {
+      "method": "GET",
+      "path": "/api/refresh-jobs/70000000-0000-4000-8000-000000000001"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "70000000-0000-4000-8000-000000000001",
+        "supplier_id": "30000000-0000-4000-8000-000000000001",
+        "status": "failed",
+        "sources": [
+          {
+            "url": "https://a.example/flour/east",
+            "status": "failed",
+            "last_success_at": "2026-12-03T08:00:00Z",
+            "error": {
+              "code": "parse_error",
+              "http_status": 200
+            }
+          },
+          {
+            "url": "https://a.example/delivery/east",
+            "status": "failed",
+            "last_success_at": "2026-12-03T08:00:00Z",
+            "error": {
+              "code": "source_unavailable",
+              "http_status": 503
+            }
+          }
+        ],
+        "finished_at": "2026-12-04T08:00:00Z",
+        "last_success_at": "2026-12-03T08:00:00Z",
+        "fact_outcomes": [
+          {
+            "offer_id": "50000000-0000-4000-8000-000000000001",
+            "kind": "minimum_order",
+            "url": "https://a.example/flour/east",
+            "status": "stale",
+            "current_value": {
+              "value": "500",
+              "unit": "kg",
+              "value_kg": "500"
+            },
+            "last_confirmed_at": "2026-12-03T08:00:00Z"
+          },
+          {
+            "offer_id": "50000000-0000-4000-8000-000000000001",
+            "kind": "delivery_coverage",
+            "url": "https://a.example/delivery/east",
+            "status": "stale",
+            "current_value": true,
+            "last_confirmed_at": "2026-12-03T08:00:00Z"
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "no-registered-source": {
+    "request": {
+      "method": "POST",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000004/refresh",
+      "headers": {
+        "Cookie": "__Host-goulash_session=g.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "X-CSRF-Token": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "response": {
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "source_not_registered",
+          "message": "Нет подключённого источника."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "missing-job": {
+    "request": {
+      "method": "GET",
+      "path": "/api/refresh-jobs/70000000-0000-4000-8000-000000000099"
+    },
+    "response": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "refresh_job_not_found",
+          "message": "Задание не найдено."
+        }
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "card-after-failure": {
+    "request": {
+      "method": "GET",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000001",
+      "query": {
+        "territory_code": "ekaterinburg",
+        "quantity": 500,
+        "quantity_unit": "kg"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "supplier": {
+          "$ref": "fixtures.json#/suppliers/a"
+        },
+        "contact": {
+          "$ref": "fixtures.json#/contact_a"
+        },
+        "comment_count": 1,
+        "last_refresh": {
+          "id": "70000000-0000-4000-8000-000000000001",
+          "status": "failed",
+          "finished_at": "2026-12-04T08:00:00Z"
+        },
+        "office_address": null,
+        "products": [
+          {
+            "product": {
+              "$ref": "fixtures.json#/products/a_flour"
+            },
+            "contact_status": null,
+            "offers": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_east"
+                },
+                "assessment": {
+                  "$ref": "catalog.json#/flour-500/response/body/items/0/assessment"
+                },
+                "selected": null
+              },
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_west"
+                },
+                "assessment": {
+                  "result": "ineligible",
+                  "minimum": "exceeds",
+                  "delivery": "excluded"
+                },
+                "selected": null
+              }
+            ]
+          },
+          {
+            "product": {
+              "$ref": "fixtures.json#/products/a_sugar"
+            },
+            "contact_status": null,
+            "offers": [
+              {
+                "offer": {
+                  "$ref": "fixtures.json#/offers/a_sugar"
+                },
+                "assessment": {
+                  "$ref": "catalog.json#/flour-500/response/body/items/0/assessment"
+                },
+                "selected": null
+              }
+            ]
+          }
+        ]
+      },
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  },
+  "too-soon-after-refresh": {
+    "request": {
+      "$ref": "#/queued/request"
+    },
+    "response": {
+      "status": 429,
+      "headers": {
+        "Cache-Control": "no-store",
+        "Retry-After": "60",
+        "Location": "/api/refresh-jobs/70000000-0000-4000-8000-000000000001"
+      },
+      "body": {
+        "error": {
+          "code": "refresh_rate_limited",
+          "message": "Подождите перед повторной проверкой."
+        }
+      }
+    }
+  },
+  "refresh-initiator-limited": {
+    "request": {
+      "method": "POST",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000002/refresh",
+      "headers": {
+        "$ref": "#/queued/request/headers"
+      }
+    },
+    "response": {
+      "status": 429,
+      "headers": {
+        "Cache-Control": "no-store",
+        "Retry-After": "600"
+      },
+      "body": {
+        "error": {
+          "code": "refresh_initiator_limited",
+          "message": "Слишком много обновлений. Попробуйте позже."
+        }
+      }
+    }
+  },
+  "refresh-queue-full": {
+    "request": {
+      "$ref": "#/refresh-initiator-limited/request"
+    },
+    "response": {
+      "status": 429,
+      "headers": {
+        "Cache-Control": "no-store",
+        "Retry-After": "15"
+      },
+      "body": {
+        "error": {
+          "code": "refresh_queue_full",
+          "message": "Очередь обновлений заполнена. Попробуйте позже."
+        }
+      }
+    }
+  },
+  "refresh-csrf-required": {
+    "request": {
+      "method": "POST",
+      "path": "/api/suppliers/30000000-0000-4000-8000-000000000001/refresh"
+    },
+    "response": {
+      "status": 403,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "body": {
+        "error": {
+          "code": "invalid_csrf",
+          "message": "Обновите сеанс и повторите запрос."
+        }
+      }
+    }
+  },
+  "retry-queued": {
+    "request": {
+      "$ref": "#/running/request"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "body": {
+        "id": "70000000-0000-4000-8000-000000000001",
+        "supplier_id": "30000000-0000-4000-8000-000000000001",
+        "status": "queued",
+        "sources": {
+          "$ref": "#/partial/response/body/sources"
+        },
+        "last_success_at": {
+          "$ref": "#/partial/response/body/last_success_at"
+        },
+        "fact_outcomes": {
+          "$ref": "#/partial/response/body/fact_outcomes"
+        }
+      }
+    }
+  }
+}
