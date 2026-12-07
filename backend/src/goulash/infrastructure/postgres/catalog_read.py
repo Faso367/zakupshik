@@ -101,12 +101,14 @@ class PostgresCatalogReader:
 
     def offers(
         self, *, category_id: UUID | None = None, offer_ids: Set[UUID] | None = None,
-        filters: catalog.CatalogFilters | None = None,
+        filters: catalog.CatalogFilters | None = None, supplier_product_id: UUID | None = None,
     ) -> tuple[catalog.OfferRow, ...]:
-        extra_conditions = ()
+        extra_conditions = []
+        if supplier_product_id is not None:
+            extra_conditions.append(db.Offer.supplier_product_id == supplier_product_id)
         if filters is not None and filters.has_comments is not None:
             has_comments = select(1).where(public_comments.c.supplier_id == db.Company.id).exists()
-            extra_conditions = (has_comments if filters.has_comments else ~has_comments,)
+            extra_conditions.append(has_comments if filters.has_comments else ~has_comments)
         offers = self.store.list_offers(
             category_id, offer_ids=offer_ids, filters=filters, extra_conditions=extra_conditions,
         )
@@ -215,14 +217,14 @@ def _company_summary(
         company.contacts,
         key=lambda contact: (contact.kind not in ("email", "phone", "form"), contact.kind, contact.value),
     )
-    contact = next((item for record in contacts if (item := _contact(record)) is not None), None)
+    contact = next((item for record in contacts if (item := catalog_contact(record)) is not None), None)
     authors_by_offer = {}
     for entry in candidates:
         authors_by_offer.setdefault(entry.offer_id, authors.get(entry.author_id))
     return CompanySummary(supplier, contact, count, authors_by_offer)
 
 
-def _contact(record: db.Contact) -> catalog.Contact | None:
+def catalog_contact(record: db.Contact) -> catalog.Contact | None:
     if record.kind == "text":
         href = None
     elif record.kind == "email":

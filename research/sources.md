@@ -9,6 +9,49 @@
 | Зерноопт | Есть пшеничная мука первого и высшего сорта и контакт отдела продаж. В проверенном предложении нет условий, позволяющих уверенно подтвердить партию 500 кг с доставкой в Екатеринбург. У компании есть офис в городе. | [Каталог и контакт отдела](https://www.zernoopt.com/flour) |
 | Азалит | На странице предложения компании указаны мешок 50 кг и минимум 5 000 кг. Для 500 кг это явное несовпадение. Компания заявляет сертификацию и доставку. География доставки в предложении не указана. | Опубликованы адрес и телефон. Дополнительные предложения других продавцов на этой странице относятся к другим компаниям. [Предложение Азалита на Опт-Юнион](https://m.opt-union.ru/i_store/item_1003391919/muka-muka-pshenichnaya-melkim-i-krupnym-optom.html) |
 
+## Хватит ли каталога для расчёта доставки
+
+5 декабря в локальной PostgreSQL `goulash_stage` проверены 121 опубликованная компания из источников и 122 их предложения. В действующих фактах из источников доставка заявлена у двух компаний. Зона, включающая Екатеринбург, указана у одной. Числовых тарифов доставки, структурированных тарифов по запросу, порогов бесплатной доставки и числовых цен товара в этой базе нет. «ТоргМука» предлагает оставить заявку, чтобы рассчитать стоимость под объём и условия доставки. «Азалит» указывает только наличие доставки. Отдельная ручная проба включает «Гросс Фуд» с ценой муки 64,20 ₽/кг и порогом 20 000 ₽ для городской доставки. [Сайт «ТоргМуки»](https://torgmuka.ru/) · [Товар и условия «Гросс Фуд»](https://ekat.grossfood.ru/catalog/bakaleya/muka/)
+
+Это замер полноты собранной базы. Основной импорт из ProductCenter добавил 118 компаний по профилям и одному выбранному товару. Его задачей было подтвердить поставщика, ассортимент и адрес. Чтобы оценить долю поставщиков, которые рассчитывают доставку по согласованию, нужны их собственные страницы доставки, прайсы или ответы на конкретный запрос. [Границы импорта](productcenter/report.md)
+
+Проверка в `psql` с подключением к `goulash_stage`.
+
+```sql
+BEGIN READ ONLY;
+SELECT count(DISTINCT c.id) AS companies, count(DISTINCT o.id) AS offers,
+       count(DISTINCT c.id) FILTER (WHERE f.kind = 'delivery_coverage'
+         AND f.value = 'true'::jsonb AND NOT r.is_excluded AND r.method <> 'pickup') AS delivery,
+       count(DISTINCT c.id) FILTER (WHERE f.kind = 'delivery_coverage'
+         AND f.value = 'true'::jsonb AND NOT r.is_excluded AND r.method <> 'pickup'
+         AND t.code = 'ekaterinburg') AS ekaterinburg,
+       count(DISTINCT c.id) FILTER (WHERE f.kind = 'delivery_tariff'
+         AND f.value->>'amount' IS NOT NULL) AS numeric_tariff,
+       count(DISTINCT c.id) FILTER (WHERE f.kind = 'delivery_tariff'
+         AND f.value->>'kind' = 'on_request') AS tariff_on_request,
+       count(DISTINCT c.id) FILTER (WHERE f.kind = 'free_delivery_threshold') AS free_threshold,
+       count(DISTINCT c.id) FILTER (WHERE f.kind = 'price'
+         AND f.value->>'amount' IS NOT NULL) AS numeric_price
+FROM companies c
+JOIN supplier_products p ON p.company_id = c.id
+JOIN offers o ON o.supplier_product_id = p.id
+LEFT JOIN facts f ON f.offer_id = o.id AND f.status = 'current' AND f.origin = 'source'
+LEFT JOIN delivery_rules r ON r.id = f.delivery_rule_id
+LEFT JOIN territories t ON t.id = r.territory_id
+WHERE c.publication_status = 'published' AND c.verification_status = 'verified' AND c.origin = 'source';
+ROLLBACK;
+```
+
+### Заказ на муку, сахар и яйца
+
+Проверка 5 декабря на собранном каталоге для Екатеринбурга. База прочитана в транзакции `READ ONLY`. Открытые страницы сверены через веб-индекс после ответа 503 от локального прокси при прямых HTTP-запросах. Наличие и цены конкретного заказа поставщики не подтверждали.
+
+| Потребность | Что есть в каталоге и чего не хватает для сметы |
+| --- | --- |
+| 100 кг муки | Четыре предложения у четырёх компаний. «ТоргМука» указывает поставку от 250 кг и доставку по Екатеринбургу шесть дней в неделю. У «Азалита» минимум 5 000 кг. Подтверждённой сметы на 100 кг нет. [ТоргМука](https://torgmuka.ru/vizitka/) · [Азалит](https://m.opt-union.ru/i_store/item_1003391919/muka-muka-pshenichnaya-melkim-i-krupnym-optom.html) |
+| 50 кг сахара | В базе нет предложений в категории «Сахар». В открытом прайсе «Гросс Фуд» доступна цена за кг. Стоимость доставки по Екатеринбургу для заказа ниже порога 20 000 ₽ требует уточнения. [Гросс Фуд](https://ekat.grossfood.ru/catalog/bakaleya/specii-i-pripravy/sakhar_1_5kg_/) |
+| 500 яиц | В категории «Яйцо» три предложения от двух компаний. Ещё одно предложение пищевого яйца размещено в общей категории «Продукты питания». «Чебаркульская птица» указывает фасовку по 10, 15 и 30 шт. и договорную цену. Остатки, цену партии и доставку до адреса нужно уточнять. [Чебаркульская птица](https://productcenter.ru/products/34508/kurinoie-iaitso-v-upakovkie) · [Птицефабрика «Свердловская»](https://productcenter.ru/products/57744/kurinoie-iaitso-pishchievoie-obychnoie) |
+
 ## Поиск новых компаний
 
 Для обнаружения кандидатов подходят отраслевые и региональные каталоги. FoodSuppliers показывает 86 карточек в рубрике продуктов питания Екатеринбурга и предупреждает, что в подборку входят сервисные компании. У ProductCenter в заголовке того же города заявлено 60 производителей. Отдельная проба охватила 39 позиций двух выдач. После проверки профиля прошли 35, после трёх подтверждённых межкаталожных дублей остались 32 кандидата. Две записи молочной группы с разными ИНН требуют отдельной сверки. Данные прочитаны через веб-индекс, прямой доступ для регулярного сбора ещё предстоит проверить с сервера. [Выборка, реквизиты и методика](catalog-sample.md) · [FoodSuppliers](https://foodsuppliers.ru/companies/produkty-pitaniya-ekaterinburg) · [ProductCenter](https://productcenter.ru/producers/r-svierdlovskaia-obl-209/c-iekatierinburg-3746/catalog-produkty-pitaniia-45)

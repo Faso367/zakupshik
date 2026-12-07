@@ -4,12 +4,12 @@ from alembic import context
 from sqlalchemy.engine import Connection
 
 from goulash.bootstrap import Settings, create_db_engine
-from goulash.infrastructure.postgres import catalog_models, jobs_models
+from goulash.infrastructure.postgres import catalog_models, jobs_models, purchase_models
 from goulash.infrastructure.postgres.base import Base
 from goulash.infrastructure.postgres.session import metadata as session_metadata
 
 config = context.config
-# Catalog and job imports populate the shared declarative registry.
+# Model imports populate the shared declarative registry.
 target_metadata = [Base.metadata, session_metadata]
 managed_tables = {name for metadata in target_metadata for name in metadata.tables}
 

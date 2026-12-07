@@ -19,7 +19,9 @@ FastAPI предоставляет поиск поставщиков по тов
 
 Для приёмки закупщик открывает опубликованный сервис, ищет муку оптом с доставкой в Екатеринбург, сравнивает минимальные партии и условия доставки, находит контакт и проверяет существенное условие по источнику. Отдельно проверяются обновление по запросу, отсутствие опубликованных условий и повторное открытие заметки. Подробные проверки и пять материалов для сдачи перечислены в [задании](assignment.md).
 
-Команды выполняются из корня репозитория после настройки выделенных баз PostgreSQL. Пример запроса использует UUID категории «Мука» из `GET /api/categories`. [Настройка, запуск и тесты backend](backend/README.md) · [Примеры HTTP для Nuxt](contracts/examples/README.md) · [OpenAPI](contracts/openapi.json)
+Для локальной браузерной приёмки соберите Nuxt и запустите стенд с отдельной PostgreSQL. Стенд обслуживает UI и `/api/` по одному адресу. [Команды сборки и запуска стенда](frontend/README.md) · [Эталон А/Б](e2e/reference.md)
+
+Команды API выполняются из корня репозитория после настройки выделенных баз PostgreSQL. Пример запроса использует UUID категории «Мука» из `GET /api/categories`. [Настройка, запуск и тесты backend](backend/README.md) · [Примеры HTTP для Nuxt](contracts/examples/README.md) · [OpenAPI](contracts/openapi.json)
 
 ```sh
 uv sync --locked --project backend
@@ -32,4 +34,4 @@ uv run --locked --project backend uvicorn goulash.main:create_app --factory --ho
 GET /api/suppliers?category_id={uuid}&territory_code=ekaterinburg&quantity=500&quantity_unit=kg
 ```
 
-Результаты проверок backend собраны в [техническом плане](backend-plan.md) и [отчёте по сценариям](mockups/review.html#backend-plan). Браузерные сценарии закупщика на Nuxt относятся к этапу подключения фронтенда.
+Результаты проверок backend собраны в [техническом плане](backend-plan.md) и [отчёте по сценариям](mockups/review.html#backend-plan). Сценарии Nuxt и критерии их приёмки описаны в [плане фронтенда](frontend-plan.md).

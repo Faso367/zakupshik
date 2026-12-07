@@ -11,13 +11,13 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from goulash.api.dependencies import get_db
 from goulash.api.errors import DATABASE_RESPONSE, install_http_errors
-from goulash.api.routers import catalog, community, refresh, selection, session
+from goulash.api.routers import catalog, community, purchase, refresh, selection, session
 from goulash.bootstrap import Settings, create_db_engine, create_session_factory
 
 API_PREFIX = "/api"
 # The migrations also run outside the installed API package. Keep this release's
 # expected revision in sync with them in the PostgreSQL integration test.
-SCHEMA_REVISION = "0005"
+SCHEMA_REVISION = "0008"
 
 
 def create_app(settings: Settings | None = None, *, engine: Engine | None = None) -> FastAPI:
@@ -59,7 +59,7 @@ def create_app(settings: Settings | None = None, *, engine: Engine | None = None
             raise HTTPException(503)
         return {"status": "ready"}
 
-    for router in (catalog.router, session.router, selection.router, community.router, refresh.router):
+    for router in (catalog.router, session.router, selection.router, community.router, refresh.router, purchase.router):
         app.include_router(router, prefix=API_PREFIX, responses={503: DATABASE_RESPONSE})
 
     install_http_errors(app)

@@ -1,0 +1,1573 @@
+/* Общие стили утверждённого макета «Маршрут» из mockups/catalog.css. */
+@import "./fonts/golos.css";
+@import "./icons.css";
+
+body {
+  margin: 0;
+  background: #f8fbfa;
+}
+
+.goods.route {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 100vh;
+  margin-inline: auto;
+}
+
+.goods {
+  --r: 15px;
+  box-sizing: border-box;
+  min-height: 690px;
+  color-scheme: light;
+  background: var(--bg);
+  color: var(--text);
+  font: 500 14px/1.5 var(--font);
+  container-type: inline-size;
+}
+
+.goods[hidden] {
+  display: none !important;
+}
+
+.goods *,
+.goods *::before,
+.goods *::after {
+  box-sizing: border-box;
+}
+
+.goods button,
+.goods input,
+.goods select,
+.goods textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.goods button,
+.goods select {
+  cursor: pointer;
+}
+
+.goods button {
+  letter-spacing: inherit;
+}
+
+.goods button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.goods h1,
+.goods h2,
+.goods h3,
+.goods p {
+  margin: 0;
+}
+
+.goods h1,
+.goods h2,
+.goods h3 {
+  color: var(--ink);
+}
+
+.goods h1 {
+  font-size: clamp(34px, 5.1cqw, 65px);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.062em;
+}
+
+.goods h2 {
+  font-size: clamp(24px, 3cqw, 40px);
+  font-weight: 725;
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+}
+
+.goods h3 {
+  font-size: 17px;
+  font-weight: 720;
+  letter-spacing: -0.025em;
+}
+
+.goods small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.goods fieldset,
+.goods legend {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.goods :is(button, input, select, textarea, a, [tabindex]):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.goods [data-focus]:focus {
+  outline: none;
+}
+
+.goods button:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+.goods .ic {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.goods .ic:empty::before,
+.goods .ic:has(> i)::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  mask: var(--glyph) center/contain no-repeat;
+  -webkit-mask: var(--glyph) center/contain no-repeat;
+}
+
+.goods .ic i {
+  display: none;
+}
+
+.goods .ic svg {
+  width: 100%;
+  height: 100%;
+}
+
+.goods .mast {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  height: 68px;
+  padding: 0 clamp(16px, 4.4cqw, 58px);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.goods .wordmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.085em;
+  background: transparent;
+  color: var(--ink);
+  padding: 4px 0;
+  border: 0;
+}
+
+.goods .brandDot {
+  margin-left: -7px;
+  color: var(--ink);
+}
+
+.goods .brandShape {
+  width: 24px;
+  height: 27px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  transform: skewY(-18deg);
+}
+
+.goods .brandShape i {
+  display: block;
+  width: 6px;
+  border-radius: 4px;
+  background: var(--ink);
+  height: 15px;
+}
+
+.goods .brandShape i:nth-child(2) {
+  height: 25px;
+}
+
+.goods .brandShape i:nth-child(3) {
+  height: 19px;
+}
+
+.goods .mastLine {
+  height: 20px;
+  width: 1px;
+  background: var(--line);
+}
+
+.goods .mastName {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.goods .mast > .gb {
+  margin-left: auto;
+}
+
+.goods .gb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  min-height: 39px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 690;
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.goods .gb.quiet {
+  font-size: 13px;
+}
+
+.goods .gb.quiet b {
+  font-size: 12px;
+  min-width: 23px;
+  border-radius: 30px;
+  background: var(--soft);
+  padding: 3px 6px;
+}
+
+.goods .gb.primary {
+  background: var(--accent);
+  color: var(--onAccent);
+  border: 1px solid var(--ink);
+  min-height: 46px;
+  white-space: nowrap;
+  gap: 16px;
+  padding: 12px 19px;
+}
+
+.goods .gb.soft,
+.goods .gb.pick,
+.goods .gb.close {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.goods .gb.pick,
+.goods .gb.close {
+  width: 37px;
+  min-height: 37px;
+  padding: 7px;
+  flex-shrink: 0;
+}
+
+.goods .gb.pick.chosen,
+.goods .gb.activeTool,
+.goods .gb.solidSoft {
+  background: var(--soft);
+  border-color: var(--ink);
+}
+
+.goods .gb.textBtn {
+  padding: 4px 0;
+  min-height: 29px;
+  font-size: 13px;
+}
+
+.goods .gb.textBtn:hover,
+.goods .nameBtn:hover {
+  text-decoration: underline;
+}
+
+.goods .field {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+}
+
+.goods .field > span,
+.goods .multi > legend {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 685;
+}
+
+.goods .field > span .ic {
+  width: 15px;
+  height: 15px;
+  margin-right: 2px;
+}
+
+.goods select,
+.goods input,
+.goods textarea {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  padding: 9px 10px;
+  min-height: 40px;
+}
+
+.goods select {
+  padding-right: 7px;
+}
+
+.goods textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.goods .inside {
+  padding: clamp(24px, 5.4cqw, 72px) clamp(18px, 6.1cqw, 85px) 42px;
+}
+
+.route .gb.primary {
+  border: 0;
+}
+
+.route {
+  --font: "Golos Text", Manrope, sans-serif;
+  --bg: #f8fbfa;
+  --surface: #fff;
+  --ink: #172f31;
+  --text: #234149;
+  --muted: #496363;
+  --line: #c6d6d3;
+  --accent: #154e51;
+  --onAccent: #fff;
+  --soft: #def5ed;
+  --r: 10px;
+}
+
+.route .mast {
+  background: #fff;
+}
+
+.route .brandShape i {
+  background: #154e51;
+}
+
+.route .routeIntro {
+  padding: clamp(23px, 3cqw, 40px) clamp(18px, 4cqw, 55px);
+  background: #def5ed;
+}
+
+.route .routeIntro h1 {
+  font-size: clamp(32px, 4.3cqw, 53px);
+  margin-bottom: 23px;
+  letter-spacing: -0.055em;
+}
+
+.route .compactSearch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  gap: 14px;
+  align-items: end;
+  max-width: 900px;
+}
+
+.route .compactSearch .primary {
+  min-height: 40px;
+  padding-block: 10px;
+}
+
+.route .routeCols {
+  display: flex;
+  align-items: start;
+  gap: 22px;
+  padding: clamp(18px, 3.8cqw, 48px) clamp(18px, 4cqw, 55px);
+}
+
+.route .routeList {
+  flex: 1;
+  min-width: 0;
+}
+
+.goods .total {
+  font-size: 13px;
+  letter-spacing: 0;
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 20px;
+  padding: 4px 9px;
+  font-weight: 650;
+}
+
+.route .routeList .resultRow {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px 12px;
+}
+
+.route .routeList .rowShipping {
+  grid-column: 1;
+  padding-left: 52px;
+  align-items: start;
+}
+
+.route .routeList .resultRow > .pick {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+}
+
+.route .routeList .rowShipping small {
+  display: none;
+}
+
+.goods .listHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.goods .listHead h2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.goods .listTools {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.goods .scopeLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 12px 0 16px;
+}
+
+.goods .scopeLine > span > span {
+  padding: 0 5px;
+  opacity: 0.65;
+}
+
+.goods .resultList {
+  border-top: 1px solid var(--line);
+}
+
+.goods .resultRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(145px, 0.8fr) auto;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+}
+
+.goods .identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.goods .identity > div,
+.goods .rowShipping {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.goods .nameBtn {
+  padding: 0;
+  justify-self: start;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 710;
+  text-decoration: none;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+}
+
+.goods .avatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 730;
+  letter-spacing: -0.035em;
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.goods .a-1 {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.goods .a-2 {
+  background: transparent;
+  border: 1px dashed var(--line);
+}
+
+.goods .deliveryTag {
+  font-size: 12px;
+  font-weight: 620;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.goods .deliveryTag.certain {
+  color: var(--ink);
+}
+
+.goods .deliveryTag .ic {
+  width: 15px;
+  height: 15px;
+}
+
+.goods .zero {
+  padding: 30px 0;
+}
+
+.goods .zero p {
+  margin: 6px 0 12px;
+  color: var(--muted);
+}
+
+.goods .facets {
+  margin-top: 17px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.goods .facets > header,
+.goods .facets > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.goods .facets > header {
+  margin-bottom: 15px;
+}
+
+.goods .facets > footer {
+  margin-top: 17px;
+}
+
+.goods .facetGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.goods .multi > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.goods .facets .close {
+  min-height: 30px;
+  width: 30px;
+}
+
+.goods .inside {
+  padding-top: 22px;
+  max-width: 1000px;
+}
+
+.goods .inside > h1 {
+  margin: 20px 0;
+}
+
+.goods .detailHero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 12px;
+}
+
+.goods .detailHero h1 {
+  margin: 6px 0 12px;
+}
+
+.goods .source {
+  color: var(--ink);
+  font-weight: 650;
+  text-underline-offset: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.goods .source .ic {
+  width: 13px;
+  height: 13px;
+}
+
+.goods .facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 25px;
+  margin: 20px 0;
+}
+
+.goods .facts > div {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.goods .facts dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.goods .facts dd {
+  margin: 3px 0 0;
+}
+
+.goods .evidence,
+.goods .note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 15px;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.goods .evidence h3,
+.goods .note .field,
+.goods .note ul {
+  width: 100%;
+}
+
+.goods .evidence small {
+  flex-basis: 100%;
+}
+
+.goods .compareTable {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.goods .compareTable table {
+  border-collapse: collapse;
+  min-width: 100%;
+  font-size: 13px;
+}
+
+.goods .compareTable :is(th, td) {
+  min-width: 140px;
+  max-width: 260px;
+  padding: 10px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.goods .compareTable th:first-child {
+  min-width: 130px;
+}
+
+@container (max-width:750px) {
+  .route .routeCols {
+    gap: 15px;
+  }
+
+  .goods .resultRow {
+    gap: 8px;
+  }
+
+  .goods .facetGrid {
+    gap: 10px;
+  }
+}
+
+@container (max-width:580px) {
+  .goods .mast {
+    height: 55px;
+    gap: 9px;
+    padding-inline: 16px;
+  }
+
+  .goods .wordmark {
+    font-size: 22px;
+  }
+
+  .goods .mastName {
+    font-size: 12px;
+  }
+
+  .goods .mast > .gb {
+    padding: 7px;
+  }
+
+  .goods .listHead {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .goods .resultRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px;
+  }
+
+  .goods .rowShipping {
+    grid-column: 1;
+    padding-left: 52px;
+  }
+
+  .goods .resultRow > .pick {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+
+  .goods .rowShipping small {
+    display: none;
+  }
+
+  .goods .facetGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .goods .facets {
+    padding: 13px;
+  }
+
+  .goods .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .route .compactSearch {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .route .routeIntro {
+    padding: 17px;
+  }
+
+  .route .routeIntro h1 {
+    margin-bottom: 14px;
+  }
+
+  .route .routeCols {
+    display: block;
+    padding: 18px 15px;
+  }
+
+  .goods .scopeLine {
+    margin: 8px 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goods .gb {
+    transition:
+      background 0.12s,
+      border-color 0.12s;
+  }
+}
+
+.goods .quickShips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 15px;
+}
+
+.goods .gb.chip,
+.goods .gb.shipMore {
+  min-height: 31px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 625;
+}
+
+.goods .gb.chip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.goods .gb.chip[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--ink);
+}
+
+.goods .shipMore .ic,
+.goods .chip .ic {
+  width: 13px;
+  height: 13px;
+}
+
+.goods .shipFilter {
+  display: grid;
+  gap: 5px;
+}
+
+.goods .shipFilter .field + .field > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.goods .routeList .rowShipping small,
+.goods .rowShipping small {
+  display: block;
+  color: var(--muted);
+}
+
+.goods .facets .facetGrid {
+  align-items: start;
+}
+
+.goods .quickShips .shipMore {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.goods .applied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.goods .applied .chip {
+  background: var(--soft);
+  border-color: var(--ink);
+}
+
+.goods .applied .ic {
+  width: 12px;
+  height: 12px;
+}
+
+@container (max-width:385px) {
+  .goods .mastName,
+  .goods .mastLine {
+    display: none;
+  }
+
+  .goods .mast {
+    padding-inline: 13px;
+  }
+
+  .goods .gb.primary {
+    white-space: normal;
+  }
+}
+
+.route select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #486365 50%),
+    linear-gradient(135deg, #486365 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 52%,
+    calc(100% - 13px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.route .mast .quiet .pickedTotal {
+  background: var(--accent);
+  color: white;
+  min-width: 25px;
+  padding: 4px 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.route .routeCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.route .routeCols[data-expanded="true"] {
+  grid-template-columns: minmax(0, 1fr) clamp(278px, 29%, 348px);
+}
+
+.route .routeList {
+  container: supplier-list / inline-size;
+}
+
+.route .filterRail {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.route .filterRail[hidden] {
+  display: none;
+}
+
+.route .filterRail .facets {
+  margin: 0;
+  border: 0;
+  padding: 16px;
+  background: transparent;
+}
+
+.route .filterRail .facetGrid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+}
+
+.route .filterRail .facets > header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.route .filterRail .facets > footer {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.route .filterRail select {
+  font-size: 13px;
+}
+
+.route .routeList .resultRow.supplierRow {
+  grid-template-columns: minmax(155px, 1.35fr) minmax(140px, 1fr) minmax(
+      188px,
+      215px
+    );
+  grid-template-areas: "who ship actions" "meta meta actions";
+  column-gap: 17px;
+  row-gap: 9px;
+  padding: 16px 0;
+}
+
+.route .rowInfo > .identity {
+  grid-area: who;
+  align-self: start;
+}
+
+.route .routeList .rowInfo > .rowShipping {
+  grid-area: ship;
+  padding: 0;
+  align-items: start;
+  align-self: center;
+}
+
+.route .rowInfo {
+  display: contents;
+}
+
+.route .rowActions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  min-width: 0;
+}
+
+.route .rowActions > .pick {
+  flex: none;
+}
+
+.route .rowActions > .contactField {
+  position: relative;
+  flex: 1;
+  max-width: 164px;
+}
+
+.route .rowActions > .contactField > span {
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: 0;
+}
+
+.route .rowActions .contactField select {
+  height: 37px;
+}
+
+.route .rowMeta {
+  grid-area: meta;
+  display: flex;
+  align-items: baseline;
+  gap: 4px 15px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.route .supplierRow > .rowMeta {
+  padding-left: 52px;
+}
+
+.route .rowMeta .source,
+.route .rowMeta .textBtn {
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.route .rowMeta .textBtn {
+  padding: 0;
+  min-height: 24px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.route .originLink,
+.route .lastSync {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.route .rowMeta .source {
+  display: inline;
+}
+
+.route .rowMeta .ic {
+  width: 12px;
+  height: 12px;
+}
+
+.route .lastSync time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.route .contactField {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.route .contactField > span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.route .contactField select {
+  padding-block: 5px;
+  border-radius: 8px;
+  min-height: 34px;
+  font-size: 13px;
+  color: var(--ink);
+  background-color: var(--surface);
+}
+
+.route .contactField [data-stage="ready"] {
+  background-color: #def5ed;
+  border-color: #7db2a4;
+}
+
+.route .contactField [data-stage="declined"] {
+  background-color: #fff1ed;
+  border-color: #bb948b;
+}
+
+.route .contactField [data-stage="noReply"] {
+  background-color: #fff4db;
+  border-color: #b3a17a;
+}
+
+.route .contactField [data-stage="contacted"] {
+  background-color: #eaf1fa;
+  border-color: #92a7c3;
+}
+
+.route .pick[data-help] {
+  position: relative;
+}
+
+.route .pick[data-help]:is(:hover, :focus-visible)::after {
+  content: attr(data-help);
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: calc(100% + 6px);
+  width: max-content;
+  max-width: 175px;
+  padding: 6px 10px;
+  background: #172f31;
+  color: white;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.route .detailWork {
+  display: flex;
+  align-items: end;
+  gap: 17px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.route .detailWork .contactField {
+  min-width: 160px;
+}
+
+.route .commentsBlock {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 22px;
+}
+
+.route .commentsBlock h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 21px;
+}
+
+.route .commentsBlock ul {
+  padding: 0;
+  list-style: none;
+}
+
+.route .commentsBlock li {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.route .commentsBlock textarea {
+  scroll-margin: 20px;
+}
+
+@container supplier-list (max-width:730px) {
+  .route .routeList .resultRow.supplierRow {
+    grid-template-columns: minmax(0, 1fr) 190px;
+    grid-template-areas: "who actions" "ship actions" "meta actions";
+    gap: 7px 12px;
+  }
+
+  .route .routeList .rowInfo > .rowShipping {
+    padding-left: 52px;
+  }
+}
+
+@container supplier-list (max-width:470px) {
+  .route .routeList .resultRow.supplierRow {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto 1fr;
+    grid-template-areas: "info" "actions" "meta";
+    gap: 9px;
+  }
+
+  .route .supplierRow .rowInfo {
+    grid-area: info;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .route .supplierRow .identity {
+    align-items: flex-start;
+  }
+
+  .route .routeList .rowInfo > .rowShipping,
+  .route .supplierRow > .rowMeta {
+    padding-left: 0;
+    align-self: start;
+  }
+
+  .route .supplierRow .rowActions {
+    justify-content: space-between;
+  }
+
+  .route .rowActions > .contactField {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    max-width: none;
+    flex: 1;
+  }
+
+  .route .rowActions > .contactField span {
+    flex: none;
+  }
+
+  .route .rowActions > .contactField > span {
+    position: static;
+  }
+
+  .route .rowActions > .contactField select {
+    width: 0;
+    min-width: 0;
+    flex: 1;
+    max-width: 164px;
+  }
+}
+
+@container (max-width:670px) {
+  .route .routeCols[data-expanded="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .route .routeCols[data-expanded="true"] .routeList {
+    display: none;
+  }
+
+  .route .filterRail {
+    width: min(100%, 450px);
+    justify-self: end;
+  }
+}
+
+@media (forced-colors: active) {
+  .route select {
+    appearance: auto;
+  }
+}
+
+.route .entryPage {
+  width: min(100%, 680px);
+  margin-inline: auto;
+}
+
+.route .entryPage h1 {
+  font-size: clamp(29px, 4cqw, 44px);
+  margin: 18px 0 24px;
+}
+
+.route .entryPage form {
+  display: grid;
+  gap: 15px;
+}
+
+.route .entryPage form footer {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.route .entryPage .field small {
+  font-weight: 450;
+  margin-inline-start: 5px;
+}
+
+.route .entryError:empty {
+  display: none;
+}
+
+.route .entryError {
+  color: #923d29;
+}
+
+.route .communityActions {
+  display: contents;
+}
+
+.route .facts dd,
+.route .compareTable td {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.route .nameBtn,
+.route .identity small,
+.route .detailHero h1,
+.route .detailHero p,
+.route .detailWork > span {
+  overflow-wrap: anywhere;
+}
+
+@container supplier-list (max-width:730px) {
+  .route .listHead {
+    flex-wrap: wrap;
+  }
+}
+
+@container supplier-list (max-width:470px) {
+  .route .routeList .rowShipping small {
+    display: block;
+  }
+}
+
+.goods .deliverySection h2 {
+  font-size: 22px;
+  margin-top: 24px;
+}
+
+.route .scopeLine > span,
+.route .detailHero small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.route .detailHero > div {
+  min-width: 0;
+}
+
+.route .freeEntry > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.route .freeEntry legend {
+  font-size: 13px;
+  font-weight: 685;
+  color: var(--ink);
+}
+
+.route .categoryDialog {
+  box-sizing: border-box;
+  width: min(410px, calc(100% - 32px));
+  margin: auto;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  box-shadow: 0 12px 50px #17372e24;
+}
+
+.route .categoryDialog::backdrop {
+  background: rgb(17 43 39 / 38%);
+}
+
+.route .categoryDialog form {
+  display: grid;
+  gap: 18px;
+}
+
+.route .categoryDialog header,
+.route .categoryDialog footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.route .categoryDialog header {
+  justify-content: space-between;
+}
+
+.route .categoryDialog h2 {
+  font-size: 22px;
+}
+
+.route .categoryDialog footer {
+  justify-content: flex-end;
+}
+
+.route .categoryDialog .primary {
+  min-height: 40px;
+  padding-block: 9px;
+}
+
+@container supplier-list (max-width:470px) {
+  .route .listTools {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .route .listTools .gb {
+    padding-inline: 7px;
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+
+.route .entryDelivery {
+  border-block: 1px solid var(--line);
+  padding-block: 14px;
+}
+
+.route .entryDelivery summary {
+  cursor: pointer;
+  font-weight: 685;
+  color: var(--ink);
+}
+
+.route .entryDelivery summary small {
+  font-weight: 450;
+  margin-left: 4px;
+}
+
+.route .deliveryInputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.route .deliveryInputs label:has(input:disabled) {
+  display: none;
+}
+
+.route .freeEntry legend {
+  margin-bottom: 7px;
+}
+
+.route .freeEntry select {
+  max-width: 68px;
+}
+
+.route .shipLink {
+  padding: 3px 0;
+  min-height: 28px;
+  justify-content: flex-start;
+  gap: 1px;
+  text-align: left;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.route .shipLink .deliveryTag {
+  font-weight: 640;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.route .shipLink > .ic {
+  width: 13px;
+  height: 13px;
+}
+
+.route .deliveryPreview {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: min(330px, calc(100vw - 12px));
+  max-height: calc(100vh - 12px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px 15px;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 13px/1.45 var(--font);
+  box-shadow: 0 6px 22px #172f3120;
+}
+
+.route .deliveryPreview strong {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.route .deliveryPreview .facts {
+  display: block;
+  margin: 6px 0 0;
+}
+
+.route .deliveryPreview .facts div {
+  display: block;
+  margin: 0;
+  padding: 6px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.route .deliveryPreview .facts dt,
+.route .deliveryPreview .facts dd {
+  font: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+.route .deliveryPreview .facts dt {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.route .deliveryPreview p {
+  margin: 6px 0 0;
+}
+
+.route .detailHero .rowActions {
+  min-width: min(100%, 200px);
+  padding-top: 18px;
+}
+
+.route [data-delivery-title] {
+  scroll-margin-top: 12px;
+}
+
+@container (max-width:580px) {
+  .route .deliveryInputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .route .detailHero {
+    flex-wrap: wrap;
+  }
+}
+
+.route .shipLink {
+  display: grid;
+  grid-template-columns: auto 13px;
+  gap: 2px;
+  justify-self: start;
+}
+
+.route .shipLink > small {
+  grid-column: 1 / -1;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: start;
+}
+
+.route .compareTable th small {
+  display: block;
+  font-weight: 450;
+}
+
+@supports not selector(:popover-open) {
+  .route .deliveryPreview {
+    display: none;
+  }
+}
+
+@container (max-width: 385px) {
+  .route .mast .mastAccount {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .route .mastAccount .mastName {
+    display: block;
+    max-width: 70px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

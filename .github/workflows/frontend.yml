@@ -1,0 +1,61 @@
+name: Frontend and browser acceptance
+
+on:
+  push:
+    paths:
+      - 'frontend/**'
+      - 'e2e/**'
+      - 'backend/**'
+      - 'contracts/**'
+      - '.github/workflows/frontend.yml'
+  pull_request:
+    paths:
+      - 'frontend/**'
+      - 'e2e/**'
+      - 'backend/**'
+      - 'contracts/**'
+      - '.github/workflows/frontend.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: frontend/.node-version
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm install --global npm@11.20.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.11.16'
+          enable-cache: true
+          cache-dependency-glob: |
+            backend/uv.lock
+            e2e/uv.lock
+      - name: Check and build Nuxt
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run api:check
+          npm run typecheck
+          npm run test:unit
+          npm run generate
+      - name: Install PostgreSQL and Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-16
+          uv sync --locked --project e2e
+          uv run --locked --project e2e python -m playwright install --with-deps chromium
+      - name: Run E01–E12 against FastAPI and PostgreSQL
+        run: |
+          export PATH="/usr/lib/postgresql/16/bin:$PATH"
+          GOULASH_DEMO_ANNA_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')"
+          GOULASH_DEMO_BORIS_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')"
+          export GOULASH_DEMO_ANNA_PASSWORD GOULASH_DEMO_BORIS_PASSWORD
+          uv run --locked --project e2e python -m pytest -ra e2e --browser chromium --tracing retain-on-failure

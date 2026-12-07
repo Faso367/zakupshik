@@ -64,6 +64,22 @@
         "title": "Author",
         "type": "object"
       },
+      "Availability": {
+        "enum": [
+          "confirmed",
+          "unknown"
+        ],
+        "title": "Availability",
+        "type": "string"
+      },
+      "Basis": {
+        "enum": [
+          "catalog",
+          "quoted"
+        ],
+        "title": "Basis",
+        "type": "string"
+      },
       "BuyerResponse": {
         "properties": {
           "display_name": {
@@ -81,6 +97,22 @@
           "display_name"
         ],
         "title": "BuyerResponse",
+        "type": "object"
+      },
+      "CalculatePurchaseOrder": {
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "revision"
+        ],
+        "title": "CalculatePurchaseOrder",
         "type": "object"
       },
       "CandidateResponse": {
@@ -282,6 +314,47 @@
           "count"
         ],
         "title": "CommentsResponse",
+        "type": "object"
+      },
+      "ConfirmPurchaseOrder": {
+        "additionalProperties": false,
+        "properties": {
+          "accept_surplus": {
+            "title": "Accept Surplus",
+            "type": "boolean"
+          },
+          "calculation_id": {
+            "format": "uuid",
+            "title": "Calculation Id",
+            "type": "string"
+          },
+          "request_key": {
+            "maxLength": 160,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "title": "Request Key",
+            "type": "string"
+          },
+          "revision": {
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "variant_id": {
+            "format": "uuid",
+            "title": "Variant Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "revision",
+          "request_key",
+          "calculation_id",
+          "variant_id",
+          "accept_surplus"
+        ],
+        "title": "ConfirmPurchaseOrder",
         "type": "object"
       },
       "ContactInput": {
@@ -741,6 +814,73 @@
         "title": "DeliveryResult",
         "type": "string"
       },
+      "DestinationInput": {
+        "additionalProperties": false,
+        "properties": {
+          "address": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "pattern": "^[^\\x00]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "territory_code": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "minLength": 1,
+                "pattern": "^[^\\x00]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Territory Code"
+          }
+        },
+        "title": "DestinationInput",
+        "type": "object"
+      },
+      "DestinationResponse": {
+        "properties": {
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "territory_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Territory Code"
+          }
+        },
+        "required": [
+          "territory_code",
+          "address"
+        ],
+        "title": "DestinationResponse",
+        "type": "object"
+      },
       "DisputedFactResponse": {
         "properties": {
           "claims": {
@@ -841,6 +981,15 @@
         ],
         "title": "DocumentsResponse",
         "type": "object"
+      },
+      "Eligibility": {
+        "enum": [
+          "match",
+          "clarify",
+          "excluded"
+        ],
+        "title": "Eligibility",
+        "type": "string"
       },
       "ErrorDetails": {
         "properties": {
@@ -1115,6 +1264,60 @@
         "title": "HTTPValidationError",
         "type": "object"
       },
+      "ItemQuotePrice": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "pattern": "^[0-9]{1,12}(\\.[0-9]{1,6})?$",
+            "title": "Amount",
+            "type": "string"
+          },
+          "currency": {
+            "const": "RUB",
+            "title": "Currency",
+            "type": "string"
+          },
+          "unit": {
+            "enum": [
+              "g",
+              "kg",
+              "t",
+              "ml",
+              "l",
+              "piece",
+              "bag",
+              "pack",
+              "box",
+              "pallet"
+            ],
+            "title": "Unit",
+            "type": "string"
+          },
+          "vat": {
+            "$ref": "#/components/schemas/Vat"
+          },
+          "vat_rate": {
+            "anyOf": [
+              {
+                "pattern": "^([0-9]{1,2}(\\.[0-9]{1,6})?|100(\\.0{1,6})?)$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vat Rate"
+          }
+        },
+        "required": [
+          "amount",
+          "currency",
+          "vat",
+          "unit"
+        ],
+        "title": "ItemQuotePrice",
+        "type": "object"
+      },
       "JobState": {
         "enum": [
           "queued",
@@ -1366,6 +1569,15 @@
         "title": "ManualEvidence",
         "type": "object"
       },
+      "Method": {
+        "enum": [
+          "supplier",
+          "pickup",
+          "external"
+        ],
+        "title": "Method",
+        "type": "string"
+      },
       "MinimumOrderResponse": {
         "properties": {
           "evidence": {
@@ -1527,6 +1739,15 @@
         ],
         "title": "OfferResponse",
         "type": "object"
+      },
+      "OrderStatus": {
+        "enum": [
+          "draft",
+          "awaiting_delivery",
+          "received"
+        ],
+        "title": "OrderStatus",
+        "type": "string"
       },
       "PickupResponse": {
         "properties": {
@@ -1720,6 +1941,2080 @@
         "title": "ProductResponse",
         "type": "object"
       },
+      "PurchaseAllocation": {
+        "properties": {
+          "availability": {
+            "$ref": "#/components/schemas/Availability"
+          },
+          "cost": {
+            "$ref": "#/components/schemas/PurchaseCost"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "item_id": {
+            "format": "uuid",
+            "title": "Item Id",
+            "type": "string"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/PurchaseOfferLabels"
+          },
+          "line_total": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PurchaseMoney"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "offer_id": {
+            "format": "uuid",
+            "title": "Offer Id",
+            "type": "string"
+          },
+          "offer_quote_target_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Offer Quote Target Id"
+          },
+          "packages": {
+            "items": {
+              "$ref": "#/components/schemas/PurchasePackage"
+            },
+            "title": "Packages",
+            "type": "array"
+          },
+          "product_id": {
+            "format": "uuid",
+            "title": "Product Id",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "string"
+          },
+          "quote_saved": {
+            "title": "Quote Saved",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "sales_quantity": {
+            "$ref": "#/components/schemas/PurchaseQuantity"
+          },
+          "shipment_id": {
+            "format": "uuid",
+            "title": "Shipment Id",
+            "type": "string"
+          },
+          "supplier_id": {
+            "format": "uuid",
+            "title": "Supplier Id",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "unit_price": {
+            "$ref": "#/components/schemas/PurchasePrice"
+          }
+        },
+        "required": [
+          "id",
+          "item_id",
+          "supplier_id",
+          "product_id",
+          "offer_id",
+          "shipment_id",
+          "labels",
+          "quantity",
+          "unit",
+          "sales_quantity",
+          "packages",
+          "unit_price",
+          "line_total",
+          "cost",
+          "availability",
+          "reasons",
+          "quote_saved",
+          "offer_quote_target_id"
+        ],
+        "title": "PurchaseAllocation",
+        "type": "object"
+      },
+      "PurchaseCalculation": {
+        "properties": {
+          "best_variant_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Variant Id"
+          },
+          "calculated_at": {
+            "format": "date-time",
+            "title": "Calculated At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "item_issues": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseItemIssue"
+            },
+            "title": "Item Issues",
+            "type": "array"
+          },
+          "order_id": {
+            "format": "uuid",
+            "title": "Order Id",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "search_complete": {
+            "title": "Search Complete",
+            "type": "boolean"
+          },
+          "states_visited": {
+            "title": "States Visited",
+            "type": "integer"
+          },
+          "uncovered_items": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseItemCoverage"
+            },
+            "title": "Uncovered Items",
+            "type": "array"
+          },
+          "unmatched_quote_target_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Unmatched Quote Target Ids",
+            "type": "array"
+          },
+          "variants": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseVariant"
+            },
+            "title": "Variants",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "order_id",
+          "revision",
+          "calculated_at",
+          "search_complete",
+          "states_visited",
+          "best_variant_id",
+          "variants",
+          "uncovered_items",
+          "item_issues",
+          "unmatched_quote_target_ids"
+        ],
+        "title": "PurchaseCalculation",
+        "type": "object"
+      },
+      "PurchaseConfirmation": {
+        "properties": {
+          "calculation_id": {
+            "format": "uuid",
+            "title": "Calculation Id",
+            "type": "string"
+          },
+          "confirmed_at": {
+            "format": "date-time",
+            "title": "Confirmed At",
+            "type": "string"
+          },
+          "deal_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set once the order has been received.",
+            "title": "Deal Id"
+          },
+          "variant": {
+            "$ref": "#/components/schemas/PurchaseVariant"
+          }
+        },
+        "required": [
+          "calculation_id",
+          "confirmed_at",
+          "variant"
+        ],
+        "title": "PurchaseConfirmation",
+        "type": "object"
+      },
+      "PurchaseContact": {
+        "properties": {
+          "href": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Href"
+          },
+          "kind": {
+            "enum": [
+              "phone",
+              "email"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "value",
+          "href",
+          "source_url"
+        ],
+        "title": "PurchaseContact",
+        "type": "object"
+      },
+      "PurchaseCost": {
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          },
+          "currency": {
+            "const": "RUB",
+            "default": "RUB",
+            "title": "Currency",
+            "type": "string"
+          },
+          "estimate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate"
+          },
+          "lower": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lower"
+          },
+          "upper": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upper"
+          }
+        },
+        "required": [
+          "amount",
+          "lower",
+          "upper",
+          "estimate"
+        ],
+        "title": "PurchaseCost",
+        "type": "object"
+      },
+      "PurchaseDeal": {
+        "properties": {
+          "allocations": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseDealAllocation"
+            },
+            "title": "Allocations",
+            "type": "array"
+          },
+          "confirmed_at": {
+            "format": "date-time",
+            "title": "Confirmed At",
+            "type": "string"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/DestinationResponse"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "order_id": {
+            "format": "uuid",
+            "title": "Order Id",
+            "type": "string"
+          },
+          "received_on": {
+            "format": "date",
+            "title": "Received On",
+            "type": "string"
+          },
+          "shipments": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseDealShipment"
+            },
+            "title": "Shipments",
+            "type": "array"
+          },
+          "total": {
+            "$ref": "#/components/schemas/PurchaseMoney"
+          }
+        },
+        "required": [
+          "id",
+          "order_id",
+          "received_on",
+          "confirmed_at",
+          "destination",
+          "allocations",
+          "shipments",
+          "total"
+        ],
+        "title": "PurchaseDeal",
+        "type": "object"
+      },
+      "PurchaseDealAllocation": {
+        "properties": {
+          "allocation_id": {
+            "format": "uuid",
+            "title": "Allocation Id",
+            "type": "string"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/PurchaseOfferLabels"
+          },
+          "line_total": {
+            "$ref": "#/components/schemas/PurchaseMoney"
+          },
+          "price_unit": {
+            "title": "Price Unit",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "unit_price": {
+            "title": "Unit Price",
+            "type": "string"
+          }
+        },
+        "required": [
+          "allocation_id",
+          "labels",
+          "quantity",
+          "unit",
+          "unit_price",
+          "price_unit",
+          "line_total"
+        ],
+        "title": "PurchaseDealAllocation",
+        "type": "object"
+      },
+      "PurchaseDealList": {
+        "properties": {
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseDeal"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "offset",
+          "limit",
+          "has_more"
+        ],
+        "title": "PurchaseDealList",
+        "type": "object"
+      },
+      "PurchaseDealShipment": {
+        "properties": {
+          "cost": {
+            "$ref": "#/components/schemas/PurchaseMoney"
+          },
+          "shipment_id": {
+            "format": "uuid",
+            "title": "Shipment Id",
+            "type": "string"
+          },
+          "supplier_name": {
+            "title": "Supplier Name",
+            "type": "string"
+          },
+          "warehouse": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warehouse"
+          }
+        },
+        "required": [
+          "shipment_id",
+          "supplier_name",
+          "warehouse",
+          "cost"
+        ],
+        "title": "PurchaseDealShipment",
+        "type": "object"
+      },
+      "PurchaseItemCoverage": {
+        "properties": {
+          "item_id": {
+            "format": "uuid",
+            "title": "Item Id",
+            "type": "string"
+          },
+          "purchased": {
+            "$ref": "#/components/schemas/PurchaseQuantity"
+          },
+          "requested": {
+            "$ref": "#/components/schemas/PurchaseQuantity"
+          },
+          "surplus": {
+            "$ref": "#/components/schemas/PurchaseQuantity"
+          }
+        },
+        "required": [
+          "item_id",
+          "requested",
+          "purchased",
+          "surplus"
+        ],
+        "title": "PurchaseItemCoverage",
+        "type": "object"
+      },
+      "PurchaseItemCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "category_id": {
+            "format": "uuid",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "pattern": "^[^\\x00]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id"
+          },
+          "quantity": {
+            "description": "Positive decimal string with at most six fractional digits.",
+            "pattern": "^[0-9]{1,12}(\\.[0-9]{1,6})?$",
+            "title": "Quantity",
+            "type": "string"
+          },
+          "unit": {
+            "maxLength": 24,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category_id",
+          "quantity",
+          "unit"
+        ],
+        "title": "PurchaseItemCreate",
+        "type": "object"
+      },
+      "PurchaseItemIssue": {
+        "properties": {
+          "contacts": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseContact"
+            },
+            "title": "Contacts",
+            "type": "array"
+          },
+          "item_id": {
+            "format": "uuid",
+            "title": "Item Id",
+            "type": "string"
+          },
+          "labels": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PurchaseOfferLabels"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PurchaseQuantity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "offer_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Offer Id"
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id"
+          },
+          "quote_saved": {
+            "title": "Quote Saved",
+            "type": "boolean"
+          },
+          "quote_target_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Target of a supplier answer before allocation, when supported.",
+            "title": "Quote Target Id"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Reason"
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id"
+          }
+        },
+        "required": [
+          "item_id",
+          "reason",
+          "limit",
+          "offer_id",
+          "supplier_id",
+          "product_id",
+          "labels",
+          "contacts",
+          "quote_target_id",
+          "quote_saved"
+        ],
+        "title": "PurchaseItemIssue",
+        "type": "object"
+      },
+      "PurchaseItemQuoteInput": {
+        "additionalProperties": false,
+        "properties": {
+          "answered_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answered On"
+          },
+          "availability_confirmed": {
+            "anyOf": [
+              {
+                "const": true,
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Availability Confirmed"
+          },
+          "calculation_id": {
+            "format": "uuid",
+            "title": "Calculation Id",
+            "type": "string"
+          },
+          "kind": {
+            "const": "item",
+            "title": "Kind",
+            "type": "string"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ItemQuotePrice"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "variant_id": {
+            "format": "uuid",
+            "title": "Variant Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "revision",
+          "calculation_id",
+          "kind",
+          "variant_id"
+        ],
+        "title": "PurchaseItemQuoteInput",
+        "type": "object"
+      },
+      "PurchaseItemSuggestionResponse": {
+        "properties": {
+          "category_id": {
+            "format": "uuid",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "category",
+              "product"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id"
+          },
+          "supplier_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Published supplier name for a product, or null for a category.",
+            "title": "Supplier Name"
+          }
+        },
+        "required": [
+          "kind",
+          "category_id",
+          "product_id",
+          "label",
+          "category_name",
+          "supplier_name"
+        ],
+        "title": "PurchaseItemSuggestionResponse",
+        "type": "object"
+      },
+      "PurchaseItemSuggestions": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseItemSuggestionResponse"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "PurchaseItemSuggestions",
+        "type": "object"
+      },
+      "PurchaseItemUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "category_id": {
+            "format": "uuid",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "pattern": "^[^\\x00]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ID of an existing row in this order. Omit for a new row.",
+            "title": "Id"
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id"
+          },
+          "quantity": {
+            "description": "Positive decimal string with at most six fractional digits.",
+            "pattern": "^[0-9]{1,12}(\\.[0-9]{1,6})?$",
+            "title": "Quantity",
+            "type": "string"
+          },
+          "unit": {
+            "maxLength": 24,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category_id",
+          "quantity",
+          "unit"
+        ],
+        "title": "PurchaseItemUpdate",
+        "type": "object"
+      },
+      "PurchaseMoney": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "currency": {
+            "const": "RUB",
+            "default": "RUB",
+            "title": "Currency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount"
+        ],
+        "title": "PurchaseMoney",
+        "type": "object"
+      },
+      "PurchaseOfferLabels": {
+        "properties": {
+          "product_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Name"
+          },
+          "supplier_name": {
+            "title": "Supplier Name",
+            "type": "string"
+          },
+          "warehouse": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warehouse"
+          }
+        },
+        "required": [
+          "supplier_name",
+          "product_name",
+          "warehouse"
+        ],
+        "title": "PurchaseOfferLabels",
+        "type": "object"
+      },
+      "PurchaseOfferQuoteInput": {
+        "additionalProperties": false,
+        "properties": {
+          "answered_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answered On"
+          },
+          "calculation_id": {
+            "format": "uuid",
+            "title": "Calculation Id",
+            "type": "string"
+          },
+          "kind": {
+            "const": "offer",
+            "title": "Kind",
+            "type": "string"
+          },
+          "minimum": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{1,12}(\\.[0-9]{1,6})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum"
+          },
+          "packages": {
+            "items": {
+              "$ref": "#/components/schemas/QuotedPackage"
+            },
+            "maxItems": 4,
+            "title": "Packages",
+            "type": "array"
+          },
+          "revision": {
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "sale_step": {
+            "anyOf": [
+              {
+                "description": "Positive decimal string with at most six fractional digits.",
+                "pattern": "^[0-9]{1,12}(\\.[0-9]{1,6})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sale Step"
+          },
+          "sale_unit": {
+            "enum": [
+              "g",
+              "kg",
+              "t",
+              "ml",
+              "l",
+              "piece",
+              "bag",
+              "pack",
+              "box",
+              "pallet"
+            ],
+            "title": "Sale Unit",
+            "type": "string"
+          },
+          "stock": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{1,12}(\\.[0-9]{1,6})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock"
+          }
+        },
+        "required": [
+          "revision",
+          "calculation_id",
+          "kind",
+          "sale_unit"
+        ],
+        "title": "PurchaseOfferQuoteInput",
+        "type": "object"
+      },
+      "PurchaseOrder": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/DestinationResponse"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "item_count": {
+            "title": "Item Count",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseOrderItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "needed_by": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Needed By"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "revision",
+          "created_at",
+          "updated_at",
+          "needed_by",
+          "item_count",
+          "destination",
+          "items"
+        ],
+        "title": "PurchaseOrder",
+        "type": "object"
+      },
+      "PurchaseOrderCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "destination": {
+            "$ref": "#/components/schemas/DestinationInput"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseItemCreate"
+            },
+            "maxItems": 100,
+            "title": "Items",
+            "type": "array"
+          },
+          "needed_by": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Needed By"
+          },
+          "request_key": {
+            "maxLength": 160,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "title": "Request Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "destination",
+          "request_key",
+          "items"
+        ],
+        "title": "PurchaseOrderCreate",
+        "type": "object"
+      },
+      "PurchaseOrderItem": {
+        "properties": {
+          "category_id": {
+            "format": "uuid",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "needs_reselection": {
+            "title": "Needs Reselection",
+            "type": "boolean"
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "category_id",
+          "product_id",
+          "description",
+          "quantity",
+          "unit",
+          "needs_reselection"
+        ],
+        "title": "PurchaseOrderItem",
+        "type": "object"
+      },
+      "PurchaseOrderList": {
+        "properties": {
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseOrderSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "offset",
+          "limit",
+          "has_more"
+        ],
+        "title": "PurchaseOrderList",
+        "type": "object"
+      },
+      "PurchaseOrderSummary": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "item_count": {
+            "title": "Item Count",
+            "type": "integer"
+          },
+          "needed_by": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Needed By"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "revision",
+          "created_at",
+          "updated_at",
+          "needed_by",
+          "item_count"
+        ],
+        "title": "PurchaseOrderSummary",
+        "type": "object"
+      },
+      "PurchaseOrderUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "destination": {
+            "$ref": "#/components/schemas/DestinationInput"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseItemUpdate"
+            },
+            "maxItems": 100,
+            "title": "Items",
+            "type": "array"
+          },
+          "needed_by": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Needed By"
+          },
+          "revision": {
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "destination",
+          "revision",
+          "items"
+        ],
+        "title": "PurchaseOrderUpdate",
+        "type": "object"
+      },
+      "PurchasePackage": {
+        "properties": {
+          "content": {
+            "$ref": "#/components/schemas/PurchaseQuantity"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "unit",
+          "content"
+        ],
+        "title": "PurchasePackage",
+        "type": "object"
+      },
+      "PurchasePrice": {
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          },
+          "amount_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount To"
+          },
+          "basis": {
+            "$ref": "#/components/schemas/Basis"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PriceKind"
+          },
+          "observed_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed On"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "vat": {
+            "$ref": "#/components/schemas/Vat"
+          },
+          "vat_rate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vat Rate"
+          }
+        },
+        "required": [
+          "kind",
+          "basis",
+          "amount",
+          "amount_to",
+          "currency",
+          "unit",
+          "vat",
+          "vat_rate",
+          "evidence",
+          "observed_on"
+        ],
+        "title": "PurchasePrice",
+        "type": "object"
+      },
+      "PurchaseQuantity": {
+        "properties": {
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ],
+        "title": "PurchaseQuantity",
+        "type": "object"
+      },
+      "PurchaseShipment": {
+        "properties": {
+          "arrives_by": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Arrives By"
+          },
+          "contacts": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseContact"
+            },
+            "title": "Contacts",
+            "type": "array"
+          },
+          "cost": {
+            "$ref": "#/components/schemas/PurchaseCost"
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/Eligibility"
+          },
+          "free_delivery_applied": {
+            "title": "Free Delivery Applied",
+            "type": "boolean"
+          },
+          "free_from": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PurchaseQuantity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "method": {
+            "$ref": "#/components/schemas/Method"
+          },
+          "minimum_order": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PurchaseQuantity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quote_saved": {
+            "title": "Quote Saved",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "supplier_id": {
+            "format": "uuid",
+            "title": "Supplier Id",
+            "type": "string"
+          },
+          "supplier_name": {
+            "title": "Supplier Name",
+            "type": "string"
+          },
+          "tariff": {
+            "$ref": "#/components/schemas/PurchasePrice"
+          },
+          "warehouse": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warehouse"
+          },
+          "warehouse_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warehouse Id"
+          }
+        },
+        "required": [
+          "id",
+          "supplier_id",
+          "supplier_name",
+          "warehouse_id",
+          "warehouse",
+          "method",
+          "coverage",
+          "contacts",
+          "tariff",
+          "cost",
+          "arrives_by",
+          "minimum_order",
+          "free_from",
+          "free_delivery_applied",
+          "reasons",
+          "quote_saved"
+        ],
+        "title": "PurchaseShipment",
+        "type": "object"
+      },
+      "PurchaseShipmentQuoteInput": {
+        "additionalProperties": false,
+        "properties": {
+          "answered_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answered On"
+          },
+          "arrives_by": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Arrives By"
+          },
+          "calculation_id": {
+            "format": "uuid",
+            "title": "Calculation Id",
+            "type": "string"
+          },
+          "coverage_confirmed": {
+            "anyOf": [
+              {
+                "const": true,
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coverage Confirmed"
+          },
+          "kind": {
+            "const": "shipment",
+            "title": "Kind",
+            "type": "string"
+          },
+          "method": {
+            "anyOf": [
+              {
+                "const": "external",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Method"
+          },
+          "revision": {
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "tariff": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ShipmentQuoteTariff"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "variant_id": {
+            "format": "uuid",
+            "title": "Variant Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "revision",
+          "calculation_id",
+          "kind",
+          "variant_id"
+        ],
+        "title": "PurchaseShipmentQuoteInput",
+        "type": "object"
+      },
+      "PurchaseUnitResponse": {
+        "properties": {
+          "base_unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Unit"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "decimal_places": {
+            "title": "Decimal Places",
+            "type": "integer"
+          },
+          "dimension": {
+            "$ref": "#/components/schemas/UnitDimension"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "scale_to_base": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scale To Base"
+          }
+        },
+        "required": [
+          "code",
+          "label",
+          "dimension",
+          "decimal_places",
+          "base_unit",
+          "scale_to_base"
+        ],
+        "title": "PurchaseUnitResponse",
+        "type": "object"
+      },
+      "PurchaseUnits": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseUnitResponse"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "PurchaseUnits",
+        "type": "object"
+      },
+      "PurchaseVariant": {
+        "properties": {
+          "allocations": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseAllocation"
+            },
+            "title": "Allocations",
+            "type": "array"
+          },
+          "coverage": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseItemCoverage"
+            },
+            "title": "Coverage",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "known_total": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PurchaseMoney"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lower_total": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PurchaseMoney"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "shipments": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseShipment"
+            },
+            "title": "Shipments",
+            "type": "array"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "surplus": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseItemCoverage"
+            },
+            "title": "Surplus",
+            "type": "array"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PurchaseMoney"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "upper_total": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PurchaseMoney"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "allocations",
+          "shipments",
+          "coverage",
+          "known_total",
+          "total",
+          "lower_total",
+          "upper_total",
+          "surplus",
+          "reasons"
+        ],
+        "title": "PurchaseVariant",
+        "type": "object"
+      },
+      "QuotedContents": {
+        "additionalProperties": false,
+        "properties": {
+          "unit": {
+            "enum": [
+              "g",
+              "kg",
+              "t",
+              "ml",
+              "l",
+              "piece"
+            ],
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "description": "Positive decimal string with at most six fractional digits.",
+            "pattern": "^[0-9]{1,12}(\\.[0-9]{1,6})?$",
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ],
+        "title": "QuotedContents",
+        "type": "object"
+      },
+      "QuotedPackage": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "$ref": "#/components/schemas/QuotedContents"
+          },
+          "unit": {
+            "enum": [
+              "bag",
+              "pack",
+              "box",
+              "pallet"
+            ],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "unit",
+          "content"
+        ],
+        "title": "QuotedPackage",
+        "type": "object"
+      },
+      "Reason": {
+        "enum": [
+          "no_offer",
+          "quantity_uncovered",
+          "sale_unit_unknown",
+          "unit_incompatible",
+          "package_unknown",
+          "minimum_unknown",
+          "min_order",
+          "insufficient_stock",
+          "availability_unknown",
+          "price_unknown",
+          "price_on_request",
+          "price_not_fixed",
+          "price_unit_unknown",
+          "currency_unsupported",
+          "vat_unknown",
+          "delivery_unknown",
+          "delivery_on_request",
+          "delivery_not_fixed",
+          "delivery_unit_unknown",
+          "zone_unknown",
+          "zone_excluded",
+          "warehouse_unknown",
+          "threshold_unknown",
+          "deadline_unknown",
+          "deadline_missed",
+          "overage_confirmation_required"
+        ],
+        "title": "Reason",
+        "type": "string"
+      },
+      "ReceivePurchaseOrder": {
+        "additionalProperties": false,
+        "properties": {
+          "allocations": {
+            "items": {
+              "$ref": "#/components/schemas/ReceivedPurchaseAllocation"
+            },
+            "title": "Allocations",
+            "type": "array"
+          },
+          "received_on": {
+            "format": "date",
+            "title": "Received On",
+            "type": "string"
+          },
+          "request_key": {
+            "maxLength": 160,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "title": "Request Key",
+            "type": "string"
+          },
+          "revision": {
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "shipments": {
+            "items": {
+              "$ref": "#/components/schemas/ReceivedPurchaseShipment"
+            },
+            "title": "Shipments",
+            "type": "array"
+          }
+        },
+        "required": [
+          "revision",
+          "request_key",
+          "received_on",
+          "allocations",
+          "shipments"
+        ],
+        "title": "ReceivePurchaseOrder",
+        "type": "object"
+      },
+      "ReceivedPurchaseAllocation": {
+        "additionalProperties": false,
+        "properties": {
+          "allocation_id": {
+            "format": "uuid",
+            "title": "Allocation Id",
+            "type": "string"
+          },
+          "quantity": {
+            "description": "Actual quantity in the frozen allocation unit. Zero records a shortfall.",
+            "pattern": "^[0-9]{1,12}(\\.[0-9]{1,6})?$",
+            "title": "Quantity",
+            "type": "string"
+          },
+          "unit_price": {
+            "description": "RUB including applicable VAT per original price unit in the frozen allocation.",
+            "pattern": "^[0-9]{1,13}(\\.[0-9]{1,14})?$",
+            "title": "Unit Price",
+            "type": "string"
+          }
+        },
+        "required": [
+          "allocation_id",
+          "quantity",
+          "unit_price"
+        ],
+        "title": "ReceivedPurchaseAllocation",
+        "type": "object"
+      },
+      "ReceivedPurchaseShipment": {
+        "additionalProperties": false,
+        "properties": {
+          "cost": {
+            "description": "Actual RUB including applicable VAT for the whole shipment, to the kopeck.",
+            "pattern": "^[0-9]{1,30}(\\.[0-9]{1,2})?$",
+            "title": "Cost",
+            "type": "string"
+          },
+          "shipment_id": {
+            "format": "uuid",
+            "title": "Shipment Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "shipment_id",
+          "cost"
+        ],
+        "title": "ReceivedPurchaseShipment",
+        "type": "object"
+      },
       "RefreshJobResponse": {
         "properties": {
           "fact_outcomes": {
@@ -1827,6 +4122,23 @@
           "last_success_at"
         ],
         "title": "RefreshSourceResponse",
+        "type": "object"
+      },
+      "RepeatPurchaseDeal": {
+        "additionalProperties": false,
+        "properties": {
+          "request_key": {
+            "maxLength": 160,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "title": "Request Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_key"
+        ],
+        "title": "RepeatPurchaseDeal",
         "type": "object"
       },
       "Result": {
@@ -2132,6 +4444,49 @@
         "title": "SessionResponse",
         "type": "object"
       },
+      "ShipmentQuoteTariff": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "pattern": "^[0-9]{1,12}(\\.[0-9]{1,6})?$",
+            "title": "Amount",
+            "type": "string"
+          },
+          "currency": {
+            "const": "RUB",
+            "title": "Currency",
+            "type": "string"
+          },
+          "unit": {
+            "const": "trip",
+            "title": "Unit",
+            "type": "string"
+          },
+          "vat": {
+            "$ref": "#/components/schemas/Vat"
+          },
+          "vat_rate": {
+            "anyOf": [
+              {
+                "pattern": "^([0-9]{1,2}(\\.[0-9]{1,6})?|100(\\.0{1,6})?)$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vat Rate"
+          }
+        },
+        "required": [
+          "amount",
+          "currency",
+          "vat",
+          "unit"
+        ],
+        "title": "ShipmentQuoteTariff",
+        "type": "object"
+      },
       "SignIn": {
         "additionalProperties": false,
         "properties": {
@@ -2209,6 +4564,14 @@
         ],
         "title": "SourceErrorResponse",
         "type": "object"
+      },
+      "Status": {
+        "enum": [
+          "complete",
+          "partial"
+        ],
+        "title": "Status",
+        "type": "string"
       },
       "SupplierCardResponse": {
         "properties": {
@@ -2412,6 +4775,16 @@
         "title": "Unit",
         "type": "string"
       },
+      "UnitDimension": {
+        "enum": [
+          "mass",
+          "volume",
+          "count",
+          "package"
+        ],
+        "title": "UnitDimension",
+        "type": "string"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -2451,6 +4824,16 @@
         ],
         "title": "ValidationError",
         "type": "object"
+      },
+      "Vat": {
+        "enum": [
+          "unknown",
+          "included",
+          "excluded",
+          "exempt"
+        ],
+        "title": "Vat",
+        "type": "string"
       }
     }
   },
@@ -2948,6 +5331,2380 @@
         "summary": "Health",
         "tags": [
           "operations"
+        ]
+      }
+    },
+    "/api/me/purchase-deals": {
+      "get": {
+        "operationId": "list_purchase_deals",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 2147483647,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseDealList"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "buyer_required",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List Deals",
+        "tags": [
+          "purchase"
+        ]
+      }
+    },
+    "/api/me/purchase-deals/{id}": {
+      "get": {
+        "operationId": "get_purchase_deal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseDeal"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "buyer_required",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Order not found",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get Deal",
+        "tags": [
+          "purchase"
+        ]
+      }
+    },
+    "/api/me/purchase-deals/{id}/repeat": {
+      "post": {
+        "description": "Copy the deal's original demand and destination into a new draft with the delivery deadline unset.",
+        "operationId": "repeat_purchase_deal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Token from /api/session",
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token from /api/session",
+              "title": "X-Csrf-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RepeatPurchaseDeal"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseOrder"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "buyer_required",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "invalid_csrf",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Order not found",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "idempotency_key_conflict",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Repeat Deal",
+        "tags": [
+          "purchase"
+        ]
+      }
+    },
+    "/api/me/purchase-orders": {
+      "get": {
+        "operationId": "list_purchase_orders",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/OrderStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 2147483647,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseOrderList"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "buyer_required",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List Orders",
+        "tags": [
+          "purchase"
+        ]
+      },
+      "post": {
+        "description": "Save a draft. A replay of the same request returns the current state of the same order.",
+        "operationId": "create_purchase_order",
+        "parameters": [
+          {
+            "description": "Token from /api/session",
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token from /api/session",
+              "title": "X-Csrf-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PurchaseOrderCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseOrder"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "buyer_required",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "invalid_csrf",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "idempotency_key_conflict",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create Order",
+        "tags": [
+          "purchase"
+        ]
+      }
+    },
+    "/api/me/purchase-orders/{id}": {
+      "get": {
+        "operationId": "get_purchase_order",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseOrder"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "buyer_required",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Order not found",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get Order",
+        "tags": [
+          "purchase"
+        ]
+      },
+      "put": {
+        "description": "Replace the draft at the specified revision. Omitted rows are removed.",
+        "operationId": "update_purchase_order",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Token from /api/session",
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token from /api/session",
+              "title": "X-Csrf-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PurchaseOrderUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseOrder"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "buyer_required",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "invalid_csrf",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Order not found",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "order_revision_conflict or order_status_conflict",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Update Order",
+        "tags": [
+          "purchase"
+        ]
+      }
+    },
+    "/api/me/purchase-orders/{id}/calculate": {
+      "post": {
+        "description": "Calculate and save the latest estimate for the specified draft revision.",
+        "operationId": "calculate_purchase_order",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Token from /api/session",
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token from /api/session",
+              "title": "X-Csrf-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalculatePurchaseOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseCalculation"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "buyer_required",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "invalid_csrf",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Order not found",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "order_revision_conflict, calculation_stale or order_status_conflict",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Calculate Order",
+        "tags": [
+          "purchase"
+        ]
+      }
+    },
+    "/api/me/purchase-orders/{id}/calculation": {
+      "get": {
+        "description": "Read the latest estimate, without recalculating it.",
+        "operationId": "get_purchase_calculation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseCalculation"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "buyer_required",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Order or saved calculation not found",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "calculation_stale",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get Calculation",
+        "tags": [
+          "purchase"
+        ]
+      }
+    },
+    "/api/me/purchase-orders/{id}/confirm": {
+      "post": {
+        "description": "Freeze a complete variant from the latest calculation. Replaying a successful request returns its original order revision.",
+        "operationId": "confirm_purchase_order",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Token from /api/session",
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token from /api/session",
+              "title": "X-Csrf-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmPurchaseOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseOrder"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "buyer_required",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "invalid_csrf",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Order not found",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "order_revision_conflict, order_status_conflict or idempotency_key_conflict, calculation_stale, purchase_variant_incomplete, purchase_surplus_confirmation_required, purchase_deadline_expired or purchase_shipment_date_expired",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Confirm Order",
+        "tags": [
+          "purchase"
+        ]
+      }
+    },
+    "/api/me/purchase-orders/{id}/confirmation": {
+      "get": {
+        "description": "Read the frozen plan and, after reception, the ID of the saved deal.",
+        "operationId": "get_purchase_confirmation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseConfirmation"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "buyer_required",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Order not found",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get Confirmation",
+        "tags": [
+          "purchase"
+        ]
+      }
+    },
+    "/api/me/purchase-orders/{id}/quotes/{target_id}": {
+      "delete": {
+        "description": "Remove a saved answer at the current order revision, including answers that no longer apply.",
+        "operationId": "delete_purchase_quote",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "target_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Target Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "revision",
+            "required": true,
+            "schema": {
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "title": "Revision",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Token from /api/session",
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token from /api/session",
+              "title": "X-Csrf-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseOrder"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "buyer_required",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "invalid_csrf",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Order or saved answer not found",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "order_revision_conflict, calculation_stale or order_status_conflict",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Delete Quote",
+        "tags": [
+          "purchase"
+        ]
+      },
+      "put": {
+        "description": "Replace the answer for a target in the current calculation. Returns a new order revision.",
+        "operationId": "put_purchase_quote",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "target_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Target Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Token from /api/session",
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token from /api/session",
+              "title": "X-Csrf-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "discriminator": {
+                  "mapping": {
+                    "item": "#/components/schemas/PurchaseItemQuoteInput",
+                    "offer": "#/components/schemas/PurchaseOfferQuoteInput",
+                    "shipment": "#/components/schemas/PurchaseShipmentQuoteInput"
+                  },
+                  "propertyName": "kind"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/PurchaseItemQuoteInput"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PurchaseShipmentQuoteInput"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PurchaseOfferQuoteInput"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseOrder"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "buyer_required",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "invalid_csrf",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Order not found",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "order_revision_conflict, calculation_stale or order_status_conflict",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Put Quote",
+        "tags": [
+          "purchase"
+        ]
+      }
+    },
+    "/api/me/purchase-orders/{id}/receive": {
+      "post": {
+        "description": "Record one actual receipt. Supply every frozen allocation and shipment exactly once.",
+        "operationId": "receive_purchase_order",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Token from /api/session",
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token from /api/session",
+              "title": "X-Csrf-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReceivePurchaseOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseDeal"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "buyer_required",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "invalid_csrf",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Order not found",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "order_revision_conflict, order_status_conflict or idempotency_key_conflict",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Receive Order",
+        "tags": [
+          "purchase"
         ]
       }
     },
@@ -4693,6 +9450,194 @@
         "summary": "Put Selection Item",
         "tags": [
           "selection"
+        ]
+      }
+    },
+    "/api/purchase-items": {
+      "get": {
+        "operationId": "list_purchase_items",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[^\\x00]+$",
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseItemSuggestions"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List Purchase Items",
+        "tags": [
+          "purchase"
+        ]
+      }
+    },
+    "/api/purchase-units": {
+      "get": {
+        "operationId": "list_purchase_units",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 80,
+              "pattern": "^[^\\x00]*$",
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseUnits"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Проверьте параметры запроса.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            },
+            "description": "Не удалось обратиться к базе данных. Повторите запрос.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Ответ не сохраняется в кэше.",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List Units",
+        "tags": [
+          "purchase"
         ]
       }
     },
