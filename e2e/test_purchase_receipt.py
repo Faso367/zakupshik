@@ -31,7 +31,7 @@ def test_purchase_receipt_from_offer_to_history(page: Page, stand: Stand, browse
     actual_total = int(Decimal(98) / bag_weight * price_per_bag + received_shipment_cost)
     page.set_viewport_size({"width": width, "height": 900})
     page.goto("/")
-    page.get_by_role("navigation", name="Закупки").get_by_role("link", name="Заказ", exact=True).click()
+    page.get_by_role("navigation", name="Закупки").get_by_role("link", name="Заказы", exact=True).click()
     expect(page.get_by_role("heading", name="Вход для закупщика")).to_be_visible()
     sign_in(page, stand, buyer)
     order_path = create_order(page)

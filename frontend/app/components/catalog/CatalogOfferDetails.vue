@@ -20,9 +20,10 @@ const props = defineProps<{
   contactStatus: Schema['ContactStatus'] | null
   categoryName?: string
   territories: readonly CatalogTerritory[]
+  compact: boolean
   expanded: boolean
 }>()
-const emit = defineEmits<{ 'update:expanded': [expanded: boolean] }>()
+const emit = defineEmits<{ 'update:expanded': [expanded: boolean]; collapseProduct: [] }>()
 defineSlots<{
   actions?(props: {
     supplier: Schema['SupplierResponse']; product: Schema['ProductResponse']; offer: Schema['OfferResponse']
@@ -46,18 +47,22 @@ const evaluation = computed(() => catalogAssessment(props.assessment))
 </script>
 
 <template>
-  <section :aria-label="title" class="offerDetails">
-    <header class="offerHeader">
-      <h3 :id="offerAnchor" tabindex="-1" data-focus>
-        <button type="button" class="offerToggle" :aria-expanded="expanded" :aria-controls="`${offerAnchor}-details`"
-          :aria-labelledby="`${offerAnchor}-label`"
-          :aria-describedby="offer.minimum_order ? `${offerAnchor}-minimum` : undefined"
-          @click="emit('update:expanded', !expanded)">
-          <span class="ic ic-chevron-right" aria-hidden="true" />
-          <span :id="`${offerAnchor}-label`">{{ offerTitle }}</span>
-          <small v-if="offer.minimum_order" :id="`${offerAnchor}-minimum`">от {{ catalogMinimum(offer.minimum_order) }}</small>
-        </button>
-      </h3>
+  <section :aria-label="title" class="offerDetails" :class="{ compact }">
+    <header :class="compact ? 'offerHeader' : 'detailHero'">
+      <div>
+        <h3 :id="offerAnchor" tabindex="-1" data-focus>
+          <button v-if="compact" type="button" class="offerToggle" :aria-expanded="expanded" :aria-controls="`${offerAnchor}-details`"
+            :aria-labelledby="`${offerAnchor}-label`"
+            :aria-describedby="offer.minimum_order ? `${offerAnchor}-minimum` : undefined"
+            @click="emit('update:expanded', !expanded)">
+            <span class="ic ic-chevron-right" aria-hidden="true" />
+            <span :id="`${offerAnchor}-label`">{{ offerTitle }}</span>
+            <small v-if="offer.minimum_order" :id="`${offerAnchor}-minimum`">от {{ catalogMinimum(offer.minimum_order) }}</small>
+          </button>
+          <template v-else>{{ title }}</template>
+        </h3>
+        <p v-if="!compact && evaluation">{{ evaluation }}</p>
+      </div>
       <div class="rowActions">
         <slot name="actions" :supplier="supplier" :product="product" :offer="offer"
           :selected="selected" :contactStatus="contactStatus">
@@ -67,8 +72,8 @@ const evaluation = computed(() => catalogAssessment(props.assessment))
         </slot>
       </div>
     </header>
-    <div v-show="expanded" :id="`${offerAnchor}-details`" class="offerBody">
-      <p v-if="evaluation">{{ evaluation }}</p>
+    <div v-show="!compact || expanded" :id="`${offerAnchor}-details`" class="offerBody">
+      <p v-if="compact && evaluation">{{ evaluation }}</p>
       <dl class="facts">
         <div v-if="categoryName"><dt>Категория товара</dt><dd>{{ categoryName }}</dd></div>
         <div>
@@ -95,7 +100,11 @@ const evaluation = computed(() => catalogAssessment(props.assessment))
         </div>
       </dl>
       <section class="deliverySection" :aria-labelledby="catalogDeliveryAnchor(offer.id)">
-        <h4 class="deliveryHeading" :id="catalogDeliveryAnchor(offer.id)" tabindex="-1" data-focus data-delivery-title>{{ deliveryTitle }}</h4>
+        <div class="deliveryHeader">
+          <h4 class="deliveryHeading" :id="catalogDeliveryAnchor(offer.id)" tabindex="-1" data-focus data-delivery-title>{{ deliveryTitle }}</h4>
+          <button type="button" class="gb textBtn" :aria-label="`Свернуть товар «${productTitle}»`"
+            @click="emit('collapseProduct')">Свернуть товар</button>
+        </div>
         <DeliveryTerms :offer="offer" :assessment="assessment" :territories="territories" />
       </section>
       <CatalogFactDisputes v-if="offer.disputed?.length" :disputes="offer.disputed" :territories="territories" />
@@ -104,7 +113,8 @@ const evaluation = computed(() => catalogAssessment(props.assessment))
 </template>
 
 <style scoped>
-.offerDetails {
+.offerDetails { margin-block: .75em 1.5em; }
+.offerDetails.compact {
   margin-block: 0.6em;
   padding: 10px 12px;
   border: 1px solid var(--line);
@@ -119,13 +129,13 @@ const evaluation = computed(() => catalogAssessment(props.assessment))
   gap: 6px 16px;
 }
 
-.offerHeader h3 {
+.offerHeader > div:first-child {
   flex: 1 1 17rem;
   min-width: 0;
   scroll-margin-top: 12px;
 }
 
-.offerHeader .rowActions {
+.offerHeader .rowActions, .detailHero .rowActions {
   margin-inline-start: auto;
   max-width: 100%;
 }
@@ -163,12 +173,19 @@ const evaluation = computed(() => catalogAssessment(props.assessment))
   font-weight: 650;
 }
 
-.offerBody {
+.compact .offerBody {
   margin-top: 12px;
 }
 
+.deliveryHeader {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 24px;
+}
 .deliveryHeading {
-  margin: 24px 0 0;
+  margin: 0;
   color: var(--ink);
   font-size: 22px;
   font-weight: 725;

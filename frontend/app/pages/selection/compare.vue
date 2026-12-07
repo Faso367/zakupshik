@@ -25,6 +25,13 @@ const { data: dictionaries } = useCatalogRead(() => 'compare-dictionaries', asyn
   }
 })
 
+watch([data, () => route.hash], () => {
+  if (!data.value || !route.hash) return
+  const origin = document.getElementById(route.hash.slice(1))
+  origin?.focus({ preventScroll: true })
+  origin?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+}, { flush: 'post' })
+
 watch(() => error.value?.status, (status) => {
   if (status === 401) session.expireSession(session.generation.value)
 })

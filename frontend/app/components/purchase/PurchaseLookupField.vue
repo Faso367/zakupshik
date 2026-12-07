@@ -10,10 +10,15 @@ const props = defineProps<{
   error?: string
   search?: PurchaseSearch<T>
   allowEmptyQuery?: boolean
+  searchText?: string
+  selectedKey?: string
+  disabled?: boolean
+  placeholder?: string
 }>()
 const emit = defineEmits<{
   edit: [text: string]
   choose: [value: T]
+  cancel: []
 }>()
 
 const instanceId = useId()
@@ -22,7 +27,7 @@ const listId = `purchase-options-${instanceId}`
 const open = ref(false)
 const activeIndex = ref(-1)
 const query = computed(() => {
-  const text = props.text.trim()
+  const text = (props.searchText ?? props.text).trim()
   if (open.value && props.search && (text || props.allowEmptyQuery)) return text
 })
 const expanded = computed(() => query.value !== undefined)
@@ -47,6 +52,7 @@ function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape' && expanded.value) {
     event.preventDefault()
     open.value = false
+    emit('cancel')
   } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
     open.value = true
     if (!expanded.value) return
@@ -59,19 +65,24 @@ function onKeydown(event: KeyboardEvent) {
       : (activeIndex.value <= 0 ? last : activeIndex.value - 1)
     document.getElementById(optionId(activeIndex.value))?.scrollIntoView({ block: 'nearest' })
   } else if (event.key === 'Enter' && expanded.value) {
-    event.preventDefault()
     const option = options.value[activeIndex.value]
-    if (option) choose(option)
+      ?? (props.searchText !== undefined && options.value.length === 1 ? options.value[0] : undefined)
+    if (option) {
+      event.preventDefault()
+      choose(option)
+    } else if (props.searchText === undefined) {
+      event.preventDefault()
+    }
   }
 }
 </script>
 
 <template>
   <div class="field lookup">
-    <label v-if="!labelledBy" :for="inputId">{{ label }}</label>
+    <label v-if="!labelledBy" :for="inputId"><slot name="label">{{ label }}</slot></label>
     <input
       :id="inputId" :name="label" :value="text" autocomplete="off"
-      :aria-labelledby="labelledBy"
+      :aria-labelledby="labelledBy" :disabled="disabled" :placeholder="placeholder"
       :role="search ? 'combobox' : undefined"
       :aria-autocomplete="search ? 'list' : undefined"
       :aria-expanded="search ? expanded : undefined"
@@ -80,17 +91,18 @@ function onKeydown(event: KeyboardEvent) {
       :aria-invalid="error ? true : undefined"
       :aria-describedby="error ? `${inputId}-error` : undefined"
       maxlength="80"
-      @focus="open = true" @blur="open = false" @input="onInput" @keydown="onKeydown"
+      @focus="open = true" @click="open = true" @blur="open = false" @input="onInput" @keydown="onKeydown"
     >
     <small v-if="error" :id="`${inputId}-error`" role="status">{{ error }}</small>
     <div v-if="expanded" class="suggestions">
       <ul :id="listId" role="listbox" :aria-label="label" :aria-busy="state.status === 'pending'">
         <li
           v-for="(option, index) in options" :id="optionId(index)" :key="option.key"
-          role="option" :aria-selected="index === activeIndex"
+          role="option" :aria-selected="index === activeIndex" :data-chosen="selectedKey === option.key || undefined"
           @pointerdown.prevent @click="choose(option)"
         >
           <span>{{ option.label }}</span>
+          <span v-if="selectedKey === option.key" aria-hidden="true">✓</span>
           <small v-if="option.detail">{{ option.detail }}</small>
         </li>
       </ul>
@@ -119,7 +131,9 @@ function onKeydown(event: KeyboardEvent) {
   max-height: 15rem;
   overflow: auto;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 14px;
+  padding: 5px;
+  box-shadow: 0 8px 28px #173f3924;
   background: var(--surface);
 }
 
@@ -138,7 +152,9 @@ function onKeydown(event: KeyboardEvent) {
 .suggestions li {
   display: grid;
   cursor: pointer;
+  border-radius: 8px;
 }
+.suggestions li[data-chosen] { background: var(--soft); grid-template-columns: 1fr auto; }
 
 .suggestions li:is(:hover, [aria-selected="true"]) {
   background: var(--soft);

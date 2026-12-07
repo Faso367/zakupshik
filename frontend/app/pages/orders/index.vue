@@ -5,7 +5,7 @@ import { purchaseError, purchaseOrderStatus, usePurchaseApi, type PurchaseOrderS
 import { usePurchaseScope } from '../../composables/usePurchaseScope'
 
 definePageMeta({ middleware: 'auth' })
-useHead({ title: 'Заказ — Goulash.tech' })
+useHead({ title: 'Заказы — Goulash.tech' })
 
 const api = usePurchaseApi()
 const { scope, capture } = usePurchaseScope()
@@ -77,7 +77,7 @@ async function create() {
 <template>
   <section class="inside orderPage" aria-labelledby="orders-title">
     <div class="orderHeading">
-      <h1 id="orders-title">Заказ</h1>
+      <h1 id="orders-title">Заказы</h1>
       <button v-if="scope" type="button" class="gb primary" :disabled="creating" @click="create">
         {{ creating ? 'Создаём…' : 'Новый заказ' }}
       </button>

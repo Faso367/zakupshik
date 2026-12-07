@@ -5,7 +5,7 @@ import type { CatalogCategory, CatalogTerritory } from '~/composables/useCatalog
 import CatalogEvidence from '~/components/catalog/CatalogEvidence.vue'
 import DeliveryTerms from '~/components/delivery/DeliveryTerms.vue'
 import { catalogAssessment, catalogLink, catalogMinimum, catalogPrice } from '~/utils/catalogDisplay'
-import { catalogOfferAnchor, catalogSupplierLink } from '~/utils/catalogRoute'
+import { catalogOfferAnchor, catalogOriginId, catalogSupplierLink } from '~/utils/catalogRoute'
 
 type Schema = components['schemas']
 type Row = { name: string; offers: Map<string, Schema['SelectedOffer'][]> }
@@ -74,7 +74,7 @@ function documentText(documents: Schema['DocumentsResponse']) {
                 <strong v-if="field !== 'warehouse' && (row.offers.get(group.supplier.id)?.length ?? 0) > 1">
                   {{ item.offer.warehouse || 'Склад не указан' }}
                 </strong>
-                <NuxtLink v-if="field === 'warehouse'" class="gb textBtn" :to="toOffer(group.supplier.id, item.offer.id)">
+                <NuxtLink v-if="field === 'warehouse'" class="gb textBtn" :id="catalogOriginId(item.offer.id, 'card')" :to="toOffer(group.supplier.id, item.offer.id)">
                   {{ item.offer.warehouse || 'Уточнить склад' }}
                 </NuxtLink>
                 <template v-else-if="field === 'assessment'">

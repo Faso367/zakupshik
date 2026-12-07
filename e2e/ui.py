@@ -21,7 +21,9 @@ def sign_in(page: Page, stand: "Stand", username: str) -> None:
     page.get_by_label("Пароль", exact=True).fill(stand.passwords[username])
     page.get_by_role("button", name="Войти", exact=True).click()
     header = page.get_by_role("banner")
-    expect(header.get_by_text(stand.data["buyers"][username]["display_name"], exact=True)).to_be_visible()
+    logout = header.get_by_role("button", name="Выйти", exact=True)
+    expect(logout).to_be_visible()
+    expect(logout).to_have_accessible_description(stand.data["buyers"][username]["display_name"])
     expect(login_heading).to_be_hidden()
 
 
@@ -34,17 +36,15 @@ def sign_out(page: Page) -> None:
 def search(page: Page, category: str, *, territory: str = "Любая территория",
            quantity: int | None = None, unit: str = "кг") -> None:
     category_input = page.get_by_role("combobox", name="Категория товара", exact=True)
-    category_option = category_input.locator("option").filter(has_text=re.compile(rf"^\s*{re.escape(category)}(?:\s*·.*)?\s*$"))
-    expect(category_option).to_be_attached()
-    category_input.select_option(value=category_option.get_attribute("value"))
+    category_input.fill(category)
+    options = page.get_by_role("listbox", name="Категория товара", exact=True)
+    options.get_by_role("option", name=re.compile(rf"^{re.escape(category)}(?:\s*·.*)?$")).click()
     page.get_by_role("combobox", name="Город или регион доставки", exact=True).select_option(label=territory)
     amount = page.get_by_label("Количество", exact=True)
     if quantity is not None:
-        if not amount.is_visible():
-            page.get_by_text("Уточнить объём закупки", exact=True).click()
         amount.fill(str(quantity))
         page.get_by_role("combobox", name="Единица", exact=True).select_option(label=unit)
-    elif amount.is_visible():
+    else:
         amount.clear()
     page.get_by_role("button", name="Найти", exact=True).click()
 

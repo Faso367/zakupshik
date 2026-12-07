@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from '#app'
 import { useSession } from '../composables/useSession'
+import { catalogOrderReturn, catalogQueryValue } from '../utils/catalogRoute'
 import { sessionLoginLocation } from '../utils/sessionReturn'
 import { sessionErrorMessage } from '../utils/sessionState'
 
@@ -11,8 +12,16 @@ const { buyer, changing, ensureSession, logout } = useSession()
 const { totalCompanies } = useSelection()
 
 const pickedTotal = computed(() => buyer.value ? totalCompanies.value : 0)
-const inOrders = computed(() => route.path === '/orders' || route.path.startsWith('/orders/'))
-const inHistory = computed(() => route.path === '/purchases' || route.path.startsWith('/purchases/'))
+const section = computed(() => {
+  const path = route.path
+  if (path.startsWith('/suppliers/')) {
+    if (catalogOrderReturn(route.query)) return 'orders'
+    if (['compare', 'selection'].includes(catalogQueryValue(route.query, 'from') ?? '')) return 'selection'
+    return 'catalog'
+  }
+  if (path === '/' || path === '/candidates/new') return 'catalog'
+  return path.split('/')[1]
+})
 const loginLocation = computed(() => sessionLoginLocation(route.fullPath))
 const logoutError = ref('')
 
@@ -47,12 +56,14 @@ async function signOut() {
         goulash<span class="brandDot">.</span>
       </NuxtLink>
       <nav class="mastNav" aria-label="Закупки">
-        <NuxtLink to="/orders" class="gb soft" :class="{ activeTool: inOrders }">Заказ</NuxtLink>
-        <NuxtLink v-if="buyer" to="/purchases" class="gb soft" :class="{ activeTool: inHistory }">История</NuxtLink>
+        <NuxtLink to="/" class="gb soft" :class="{ activeTool: section === 'catalog' }">Поставщики</NuxtLink>
+        <NuxtLink to="/orders" class="gb soft" :class="{ activeTool: section === 'orders' }">Заказы</NuxtLink>
+        <NuxtLink v-if="buyer" to="/purchases" class="gb soft" :class="{ activeTool: section === 'purchases' }">История</NuxtLink>
       </nav>
       <NuxtLink
         to="/selection"
         class="gb quiet"
+        :class="{ activeTool: section === 'selection' }"
         :aria-label="`Подборка, выбрано: ${pickedTotal}`"
       >
         <span class="ic ic-bookmark" aria-hidden="true" />
@@ -60,8 +71,8 @@ async function signOut() {
       </NuxtLink>
       <div class="mastAccount">
         <template v-if="buyer">
-          <span class="mastName">{{ buyer.display_name }}</span>
-          <button type="button" class="gb textBtn" :disabled="changing" @click="signOut">
+          <span id="current-buyer" class="mastName">{{ buyer.display_name }}</span>
+          <button type="button" class="gb textBtn" aria-describedby="current-buyer" :disabled="changing" @click="signOut">
             {{ changing ? 'Выход…' : 'Выйти' }}
           </button>
         </template>
@@ -114,73 +125,25 @@ async function signOut() {
   margin-left: auto;
 }
 
-@container (max-width: 440px) {
-  .mast {
-    gap: 6px;
-    padding-inline: 10px;
-  }
-
-  .mastNav .gb {
-    padding-inline: 8px;
-  }
-
-  .mast > .quiet {
-    gap: 4px;
-    padding-inline: 0;
-  }
-
-  .mastAccount .gb {
-    min-width: max-content;
-  }
-
-  .mastAccount .mastName {
-    max-width: 45px;
-  }
-}
-
-@container (max-width: 370px) {
+@container (max-width: 730px) {
   .mast {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) max-content;
-    grid-template-areas: "brand orders" "selection account";
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand selection account" "nav nav nav";
+    gap: 4px 8px;
     height: auto;
-    padding-block: 6px;
+    padding: 6px 10px;
   }
-
-  .wordmark {
-    grid-area: brand;
-    justify-self: start;
-  }
-
-  .mastNav {
-    grid-area: orders;
-    justify-self: end;
-  }
-
-  .mast > .quiet {
-    grid-area: selection;
-    justify-self: start;
-    margin-left: 0;
-  }
-
-  .mastAccount {
-    grid-area: account;
-    justify-self: end;
-  }
-}
-
-@container (370px < width <= 475px) {
-  .mast:has(.mastNav > :nth-child(2)) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) max-content;
-    grid-template-areas: "brand orders" "selection account";
-    height: auto;
-    padding-block: 6px;
-  }
-
   .wordmark { grid-area: brand; justify-self: start; }
-  .mastNav { grid-area: orders; justify-self: end; }
-  .mast > .quiet { grid-area: selection; justify-self: start; margin-left: 0; }
-  .mastAccount { grid-area: account; justify-self: end; }
+  .mastNav { grid-area: nav; gap: 3px; }
+  .mastNav .gb { min-height: 38px; padding-inline: 10px; }
+  .mast > .quiet { grid-area: selection; padding-inline: 5px; gap: 4px; }
+  .mastAccount { grid-area: account; gap: 4px; }
+  .mastAccount .gb { padding-inline: 5px; }
+}
+@container (max-width: 410px) {
+  .mast { gap: 4px; grid-template-rows: minmax(43px, auto) auto; }
+  .mast .mastName { display: none; }
+  .mast > .quiet, .mastAccount .gb { min-height: 40px; }
 }
 </style>

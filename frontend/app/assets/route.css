@@ -1571,3 +1571,84 @@ body {
     white-space: nowrap;
   }
 }
+
+/* Keep platform picker behaviour and enhance its surface where supported. */
+.goods.route select:not([multiple]) {
+  border-radius: 11px;
+  box-shadow: 0 1px 2px #143f3c08;
+}
+.goods.route select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .goods.route select:not([multiple]),
+  .goods.route select:not([multiple])::picker(select) {
+    appearance: base-select;
+  }
+  .goods.route select:not([multiple]) {
+    background-image: none;
+    align-items: center;
+    padding-inline: 12px;
+  }
+  .goods.route select::picker-icon {
+    content: '';
+    width: 7px;
+    height: 7px;
+    flex: none;
+    align-self: center;
+    margin: -3px 3px 0 auto;
+    border: solid var(--muted);
+    border-width: 0 1.6px 1.6px 0;
+    transform: rotate(45deg);
+  }
+  .goods.route select:open::picker-icon { transform: rotate(225deg); }
+  .goods.route select::picker(select) {
+    box-sizing: border-box;
+    min-inline-size: anchor-size(width);
+    max-inline-size: min(36rem, calc(100vw - 20px));
+    max-block-size: min(52dvh, 23rem);
+    margin-block: 5px;
+    padding: 5px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 8px 28px #173f3924, 0 2px 6px #173f390c;
+  }
+  .goods.route select option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 37px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font: inherit;
+    color: var(--ink);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .goods.route select option:checked { background: var(--soft); font-weight: 650; }
+  .goods.route select option::checkmark { content: '✓'; order: 1; margin-inline-start: auto; }
+  .goods.route select option:disabled { color: var(--muted); }
+  .goods.route select option:is(:hover, :focus-visible):not(:disabled) {
+    background: var(--soft);
+    outline: 1.5px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .goods.route select optgroup {
+    margin-top: 3px;
+    padding-top: 5px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 650;
+  }
+  .goods.route select optgroup::before { display: block; padding: 3px 10px 4px; }
+  .goods.route select optgroup option { font-size: 14px; font-weight: 400; }
+  @media (pointer: coarse) {
+    .goods.route select option { min-height: 44px; }
+  }
+}

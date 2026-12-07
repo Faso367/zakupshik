@@ -49,13 +49,13 @@ def choose(row: Locator, name: str, query: str, result: str, *, keyboard: bool =
 def test_fz02_edits_and_reopens_order(page: Page, stand: Stand, username: str, width: int):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto("/")
-    page.get_by_role("navigation", name="Закупки").get_by_role("link", name="Заказ", exact=True).click()
+    page.get_by_role("navigation", name="Закупки").get_by_role("link", name="Заказы", exact=True).click()
     expect(page.get_by_role("heading", name="Вход для закупщика")).to_be_visible()
     assert parse_qs(urlsplit(page.url).query)["returnTo"] == ["/orders"]
 
     sign_in(page, stand, username)
     expect(page).to_have_url(re.compile(r"/orders$"))
-    expect(page.get_by_role("link", name="Заказ", exact=True)).to_have_attribute("aria-current", "page")
+    expect(page.get_by_role("link", name="Заказы", exact=True)).to_have_attribute("aria-current", "page")
     expect(page.get_by_text("Пока нет заказов.")).to_be_visible()
     order_path = create_order(page)
 
@@ -212,7 +212,7 @@ def test_fz02_keeps_input_when_revision_conflicts(page: Page, stand: Stand):
 
 def test_fz02_retries_creation_with_the_same_key_after_lost_reply(page: Page, stand: Stand):
     page.goto("/")
-    page.get_by_role("link", name="Заказ", exact=True).click()
+    page.get_by_role("link", name="Заказы", exact=True).click()
     expect(page.get_by_role("heading", name="Вход для закупщика")).to_be_visible()
     sign_in(page, stand, "anna")
     expect(page.get_by_text("Пока нет заказов.")).to_be_visible()

@@ -72,7 +72,7 @@ def test_fz03_split_quote_and_supplier_return(page: Page, stand: Stand, buyer: s
     page.set_default_timeout(10000)
     page.set_viewport_size({"width": width, "height": 860})
     page.goto("/")
-    page.get_by_role("navigation", name="Закупки").get_by_role("link", name="Заказ", exact=True).click()
+    page.get_by_role("navigation", name="Закупки").get_by_role("link", name="Заказы", exact=True).click()
     expect(page.get_by_role("heading", name="Вход для закупщика")).to_be_visible()
     sign_in(page, stand, buyer)
     order_path = create_order(page)

@@ -203,7 +203,9 @@ def test_e12_weekly_catalog_keeps_buyer_work(
     search(guest, "Мука")
     categories = guest.get_by_role("combobox", name="Категория товара", exact=True)
     author = demo_data["buyers"]["anna"]["display_name"]
-    expect(categories.get_by_role("option", name=f"{category_name} · {author}", exact=True)).to_have_count(1)
+    categories.click()
+    expect(guest.get_by_role("option", name=f"{category_name} · {author}", exact=True)).to_be_visible()
+    categories.press("Escape")
     discovered = supplier_row(guest, NEW_NAME)
     expect(discovered).to_have_count(1)
     new_id = summary["new_company_ids"][0]

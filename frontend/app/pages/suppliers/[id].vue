@@ -58,7 +58,7 @@ const originPath = computed(() => {
 const back = computed(() => orderBack.value ?? ({
   path: originPath.value,
   query: catalogSearchParams(route.query),
-  hash: originPath.value !== '/selection/compare' && offerId.value
+  hash: offerId.value
     ? `#${catalogOriginId(offerId.value, originAction.value === 'delivery' || originAction.value === 'comments' ? originAction.value : 'card')}`
     : '',
 }))
@@ -91,7 +91,7 @@ const initialOffer = computed(() => targetOffer.value ?? initialProduct.value?.o
 const orderedProducts = computed(() => {
   const entry = targetProduct.value
   const item = entry?.offers.find(({ offer }) => offer.id === targetOffer.value)
-  if (!entry || !item) return products.value
+  if (!orderBack.value || !entry || !item) return products.value
 
   return [
     { ...entry, offers: [item, ...entry.offers.filter(offer => offer !== item)] },
@@ -99,11 +99,25 @@ const orderedProducts = computed(() => {
   ]
 })
 
-const expansion = reactive(new Map<string, boolean>())
-watch(() => route.fullPath, () => expansion.clear(), { flush: 'sync' })
+const expandedProducts = reactive(new Map<string, boolean>())
+const expandedOffers = reactive(new Map<string, boolean>())
+watch(() => route.fullPath, () => {
+  expandedProducts.clear()
+  expandedOffers.clear()
+}, { flush: 'sync' })
 
-function isExpanded(id: string) {
-  return expansion.get(id) ?? id === initialOffer.value
+function productOpen(id: string) {
+  return expandedProducts.get(id) ?? (!orderBack.value || id === initialProduct.value?.product.id)
+}
+
+function offerOpen(offerId: string, entry: (typeof products.value)[number]) {
+  const preferred = entry.product.id === initialProduct.value?.product.id ? initialOffer.value : entry.offers[0]?.offer.id
+  return expandedOffers.get(offerId) ?? offerId === preferred
+}
+
+function collapseProduct(id: string) {
+  expandedProducts.set(id, false)
+  document.getElementById(`toggle-product-${id}`)?.focus()
 }
 
 useHead(() => ({ title: card.value ? `${card.value.supplier.name} · Goulash.tech` : 'Поставщик · Goulash.tech' }))
@@ -181,13 +195,24 @@ function backToList(event: MouseEvent) {
         <CatalogFactDisputes v-if="card.disputed?.length" :disputes="card.disputed" :territories="dictionaries?.territories ?? []" />
         <p v-if="!products.length">Сведения о предложениях пока отсутствуют.</p>
         <section v-for="entry in orderedProducts" :key="entry.product.id" :aria-labelledby="`product-${entry.product.id}`">
-          <h2 :id="`product-${entry.product.id}`" tabindex="-1" data-focus>{{ entry.product.name || category(entry.product.category_id) || 'Товар' }}</h2>
-          <p v-if="!entry.offers.length">Предложения пока отсутствуют.</p>
-          <CatalogOfferDetails v-for="item in entry.offers" :key="item.offer.id"
-            :supplier="card.supplier" :product="entry.product" :offer="item.offer"
-            :assessment="item.assessment" :selected="item.selected" :contact-status="entry.contact_status"
-            :category-name="category(entry.product.category_id)" :territories="dictionaries?.territories ?? []"
-            :expanded="isExpanded(item.offer.id)" @update:expanded="expansion.set(item.offer.id, $event)" />
+          <h2 :id="`product-${entry.product.id}`" tabindex="-1" data-focus>
+            <button type="button" class="productToggle" :id="`toggle-product-${entry.product.id}`"
+              :aria-controls="`product-offers-${entry.product.id}`" :aria-expanded="productOpen(entry.product.id)"
+              @click="expandedProducts.set(entry.product.id, !productOpen(entry.product.id))">
+              {{ entry.product.name || category(entry.product.category_id) || 'Товар' }}
+              <span class="ic ic-chevron-right" aria-hidden="true" />
+            </button>
+          </h2>
+          <div :id="`product-offers-${entry.product.id}`" v-show="productOpen(entry.product.id)">
+            <p v-if="!entry.offers.length">Предложения пока отсутствуют.</p>
+            <CatalogOfferDetails v-for="item in entry.offers" :key="item.offer.id"
+              :supplier="card.supplier" :product="entry.product" :offer="item.offer"
+              :assessment="item.assessment" :selected="item.selected" :contact-status="entry.contact_status"
+              :category-name="category(entry.product.category_id)" :territories="dictionaries?.territories ?? []"
+              :compact="Boolean(orderBack)"
+              :expanded="offerOpen(item.offer.id, entry)"
+              @update:expanded="expandedOffers.set(item.offer.id, $event)" @collapse-product="collapseProduct(entry.product.id)" />
+          </div>
         </section>
         <RefreshPanel :supplier-id="card.supplier.id" :refresh-available="card.supplier.refresh_available"
           :last-refresh="card.last_refresh" :offer-labels="offerLabels" @completed="reload" />
@@ -205,3 +230,23 @@ function backToList(event: MouseEvent) {
     <SupplierComments v-if="commentsSupplier" :supplier-id="commentsSupplier" />
   </div>
 </template>
+
+<style scoped>
+.productToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: start;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.productToggle .ic { flex: none; width: .5em; height: .5em; color: var(--muted); }
+.productToggle[aria-expanded="true"] .ic { transform: rotate(90deg); }
+</style>

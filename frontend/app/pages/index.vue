@@ -84,7 +84,7 @@ const categoryName = computed(() => categories.value.find(item => item.id === qu
 const scopeTerritory = computed(() => catalogTerritoryLabel(query.value?.territory_code ?? 'any', territories.value))
 const order = computed(() => query.value?.quantity && query.value.quantity_unit
   ? catalogQuantity(Number(query.value.quantity), query.value.quantity_unit) : '')
-const submitted = ref(false)
+let searchOrigin: Element | null = null
 
 async function selectCategory(category: { id: string }) {
   await Promise.all([
@@ -102,7 +102,7 @@ function applyFilters(next: CatalogFilters) {
 }
 
 async function search(values: CatalogSearchInput) {
-  submitted.value = true
+  searchOrigin = document.activeElement
   lastOrigin.value = null
   const target = { path: '/', query: catalogWithSearch(catalogRouteQuery.value, values) }
   const resolved = router.resolve(target)
@@ -120,14 +120,14 @@ watch([items, error, () => route.hash], () => {
   const remembered = lastOrigin.value
   const origin = remembered?.search === route.fullPath.split('#')[0] ? remembered?.id : undefined
   const targetId = route.hash.slice(1) || origin
-  if (targetId || submitted.value) {
+  if (targetId || (searchOrigin && document.activeElement === searchOrigin)) {
     const target = targetId ? document.getElementById(targetId) : null
     const focus = target ?? heading.value
     focus?.focus({ preventScroll: true })
     focus?.scrollIntoView({ block: 'nearest' })
     lastOrigin.value = null
-    submitted.value = false
   }
+  searchOrigin = null
 }, { flush: 'post' })
 </script>
 
@@ -136,7 +136,8 @@ watch([items, error, () => route.hash], () => {
     <div class="routeIntro">
       <h1>Подбор поставщиков</h1>
       <CatalogSearchForm :categories="categories" :territories="territories" :query="activeQuery"
-        :disabled="dictionariesPending || !dictionaries" @search="search" />
+        :disabled="dictionariesPending || !dictionaries" @search="search"
+        @pointerdown="searchOrigin = null" @keydown="searchOrigin = null" />
       <p v-if="dictionariesPending" role="status">Загружаем категории и территории…</p>
       <div v-if="dictionariesError" class="zero">
         <p role="alert">Не удалось загрузить категории и территории.</p>
