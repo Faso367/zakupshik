@@ -183,18 +183,6 @@ onScopeDispose(() => submission?.abort())
   pointer-events: none;
 }
 .quantityFields { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 6px; }
-@media (forced-colors: none) {
-  #catalog-quantity::-webkit-inner-spin-button {
-    appearance: none;
-    width: 26px;
-    height: 32px;
-    margin-inline-end: -6px;
-    border-radius: 6px;
-    background: var(--soft) url('~/assets/quantity-arrows.svg') center / 24px 32px no-repeat;
-    opacity: 1;
-    cursor: pointer;
-  }
-}
 #catalog-quantity-error { grid-column: 1 / -1; }
 @container (max-width: 850px) {
   .compactSearch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
