@@ -4363,7 +4363,7 @@ export interface operations {
                      *         "code": "validation_error",
                      *         "fields": [
                      *           {
-                     *             "code": "positive_required",
+                     *             "code": "nonnegative_required",
                      *             "field": "quantity"
                      *           }
                      *         ],
@@ -4461,7 +4461,7 @@ export interface operations {
                      *         "code": "validation_error",
                      *         "fields": [
                      *           {
-                     *             "code": "positive_required",
+                     *             "code": "nonnegative_required",
                      *             "field": "quantity"
                      *           }
                      *         ],

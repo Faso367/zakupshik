@@ -63,6 +63,8 @@ const activeQuery = computed(() => {
       ? 'ekaterinburg' : 'any'),
   }
 })
+const searchFormQuery = computed(() => route.query.category_id
+  ? activeQuery.value : { quantity: '1', ...activeQuery.value })
 const query = computed(() => catalogSearchQuery(activeQuery.value))
 const { filters, filterCount, expanded, filterTrigger, toggleFilters, closeFilters, setFilters, resetFilters, quickDelivery } =
   useFilters('catalog', () => activeQuery.value)
@@ -135,7 +137,7 @@ watch([items, error, () => route.hash], () => {
   <div>
     <div class="routeIntro">
       <h1>Подбор поставщиков</h1>
-      <CatalogSearchForm :categories="categories" :territories="territories" :query="activeQuery"
+      <CatalogSearchForm :categories="categories" :territories="territories" :query="searchFormQuery"
         :disabled="dictionariesPending || !dictionaries" @search="search"
         @pointerdown="searchOrigin = null" @keydown="searchOrigin = null" />
       <p v-if="dictionariesPending" role="status">Загружаем категории и территории…</p>

@@ -19,7 +19,6 @@ const categoryId = computed(() => pickedCategory.value?.id ?? routeCategoryId.va
 const territory = ref('any')
 const quantity = ref('')
 const unit = ref<QuantityUnit>('kg')
-const quantityError = ref('')
 const draftName = ref<string | null>(null)
 const categoryError = ref('')
 const resolving = ref(false)
@@ -52,8 +51,13 @@ watch([
   const requestedUnit = catalogQueryValue(query, 'quantity_unit') as QuantityUnit | undefined
   unit.value = requestedUnit && Object.hasOwn(quantityUnits, requestedUnit) ? requestedUnit : 'kg'
   editName(null)
-  quantityError.value = ''
 }, { immediate: true })
+
+function editQuantity(event: Event) {
+  const field = event.target as HTMLInputElement
+  if (field.valueAsNumber < 0) field.value = '0'
+  quantity.value = field.value
+}
 
 const regions = computed(() => props.territories.filter(item => item.kind === 'region'))
 const ungrouped = computed(() => props.territories.filter(item =>
@@ -106,11 +110,6 @@ async function submit() {
     }
   }
   const amount = quantity.value.trim()
-  quantityError.value = amount && !(Number(amount) > 0) ? 'Введите количество больше нуля.' : ''
-  if (quantityError.value) {
-    document.getElementById('catalog-quantity')?.focus()
-    return
-  }
   emit('search', { categoryId: categoryId.value, territory: territory.value, quantity: amount || undefined, unit: amount ? unit.value : undefined })
 }
 
@@ -143,9 +142,8 @@ onScopeDispose(() => submission?.abort())
     <div class="quantityFields">
       <label class="field">
         <span>Количество</span>
-        <input id="catalog-quantity" :value="quantity" name="quantity" type="number" step="any"
-          :aria-invalid="quantityError ? true : undefined" :aria-describedby="quantityError ? 'catalog-quantity-error' : undefined"
-          @input="quantity = ($event.target as HTMLInputElement).value; quantityError = ''">
+        <input id="catalog-quantity" :value="quantity" name="quantity" type="number" min="0" step="any"
+          @input="editQuantity">
       </label>
       <label class="field">
         <span id="catalog-unit-label">Единица</span>
@@ -157,7 +155,6 @@ onScopeDispose(() => submission?.abort())
     <button class="gb primary" type="submit" :disabled="disabled || resolving">
       Найти <span class="ic ic-arrow-right" aria-hidden="true" />
     </button>
-    <p v-if="quantityError" id="catalog-quantity-error" role="alert">{{ quantityError }}</p>
   </form>
 </template>
 
@@ -183,7 +180,6 @@ onScopeDispose(() => submission?.abort())
   pointer-events: none;
 }
 .quantityFields { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 6px; }
-#catalog-quantity-error { grid-column: 1 / -1; }
 @container (max-width: 850px) {
   .compactSearch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .compactSearch .primary { justify-self: end; }

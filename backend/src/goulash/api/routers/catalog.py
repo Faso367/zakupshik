@@ -88,7 +88,7 @@ router = APIRouter(
     },
 )
 VALIDATION = _error_example(
-    VALIDATION_MESSAGE, "validation_error", [{"field": "quantity", "code": "positive_required"}],
+    VALIDATION_MESSAGE, "validation_error", [{"field": "quantity", "code": "nonnegative_required"}],
 )
 
 DB = Annotated[Session, Depends(get_db)]

@@ -7739,7 +7739,7 @@
             "schema": {
               "anyOf": [
                 {
-                  "exclusiveMinimum": 0.0,
+                  "minimum": 0.0,
                   "type": "number"
                 },
                 {
@@ -8146,7 +8146,7 @@
             "schema": {
               "anyOf": [
                 {
-                  "exclusiveMinimum": 0.0,
+                  "minimum": 0.0,
                   "type": "number"
                 },
                 {
@@ -8563,7 +8563,7 @@
             "schema": {
               "anyOf": [
                 {
-                  "exclusiveMinimum": 0.0,
+                  "minimum": 0.0,
                   "type": "number"
                 },
                 {
@@ -9017,7 +9017,7 @@
             "schema": {
               "anyOf": [
                 {
-                  "exclusiveMinimum": 0.0,
+                  "minimum": 0.0,
                   "type": "number"
                 },
                 {
@@ -10288,7 +10288,7 @@
             "schema": {
               "anyOf": [
                 {
-                  "exclusiveMinimum": 0.0,
+                  "minimum": 0.0,
                   "type": "number"
                 },
                 {
@@ -10630,7 +10630,7 @@
                     "code": "validation_error",
                     "fields": [
                       {
-                        "code": "positive_required",
+                        "code": "nonnegative_required",
                         "field": "quantity"
                       }
                     ],
@@ -10730,7 +10730,7 @@
             "schema": {
               "anyOf": [
                 {
-                  "exclusiveMinimum": 0.0,
+                  "minimum": 0.0,
                   "type": "number"
                 },
                 {
@@ -10822,7 +10822,7 @@
                     "code": "validation_error",
                     "fields": [
                       {
-                        "code": "positive_required",
+                        "code": "nonnegative_required",
                         "field": "quantity"
                       }
                     ],

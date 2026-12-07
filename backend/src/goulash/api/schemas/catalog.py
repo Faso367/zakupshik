@@ -15,7 +15,6 @@ from goulash.domain.contact_status import ContactStatus
 from goulash.domain.eligibility import Clarification, Eligibility
 from goulash.domain.offers import Price, PriceKind, Quantity, Unit
 
-Positive = Annotated[Decimal, Field(gt=0, allow_inf_nan=False)]
 Nonnegative = Annotated[Decimal, Field(ge=0, allow_inf_nan=False)]
 TerritoryCode = Annotated[str, Field(min_length=1, max_length=80)]
 UtcDateTime = Annotated[datetime, AfterValidator(lambda value: value.astimezone(UTC))]
@@ -27,7 +26,7 @@ class OfferContext(BaseModel):
     territory_code: TerritoryCode | None = Field(
         default=None, description="Territory code from the catalog. Omit or send any for any territory.",
     )
-    quantity: Positive | None = None
+    quantity: Nonnegative | None = None
     quantity_unit: Literal["kg", "t", "bag", "piece"] | None = None
 
     @model_validator(mode="after")

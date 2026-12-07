@@ -319,6 +319,7 @@ def test_quick_search_combines_categories_prefixes_and_synonyms(page: Page, widt
     category.press("ArrowDown")
     category.press("Enter")
     expect(category).to_have_value("Сахар")
+    form.get_by_label("Количество", exact=True).fill("500")
     category.fill("пшеничная мука")
     form.get_by_role("button", name="Найти", exact=True).click()
     expect(category).to_have_value("Мука")
@@ -335,6 +336,7 @@ def test_slow_catalog_search_keeps_reopened_category_focused(page: Page):
     category = page.get_by_role("combobox", name="Категория товара")
     category.fill("Сахар")
     page.get_by_role("option", name="Сахар", exact=True).click()
+    page.get_by_label("Количество", exact=True).fill("500")
     held = []
     page.route("**/api/suppliers?*", lambda route: held.append(route))
     with page.expect_request("**/api/suppliers?*"):

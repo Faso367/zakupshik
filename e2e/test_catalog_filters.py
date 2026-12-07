@@ -1,4 +1,4 @@
-"""Regressions for the buyer's contact-status filter in the public catalog."""
+"""Buyer-facing search and filter regressions in the public catalog."""
 
 import re
 from urllib.parse import parse_qs, urlencode, urlsplit
@@ -11,6 +11,37 @@ from e2e.ui import search, sign_in, sign_out, supplier_row
 
 def catalog_response(response: Response) -> bool:
     return response.request.method == "GET" and urlsplit(response.url).path == "/api/suppliers"
+
+
+def test_catalog_quantity_default_and_lower_bound(page: Page):
+    with page.expect_response(catalog_response) as initial:
+        page.goto("/")
+    assert initial.value.ok
+    assert "quantity" not in parse_qs(urlsplit(initial.value.url).query)
+    amount = page.get_by_role("spinbutton", name="Количество", exact=True)
+    find = page.get_by_role("button", name="Найти", exact=True)
+    expect(amount).to_have_value("1")
+    with page.expect_response(catalog_response) as default_search:
+        find.click()
+    assert default_search.value.ok
+    assert parse_qs(urlsplit(default_search.value.url).query)["quantity"] == ["1"]
+    amount.press("ArrowDown")
+    expect(amount).to_have_value("0")
+    amount.press("ArrowDown")
+    expect(amount).to_have_value("0")
+    amount.fill("-2.5")
+    expect(amount).to_have_value("0")
+    for value in ("0", "1.5", ""):
+        amount.fill(value)
+        with page.expect_response(catalog_response) as applied:
+            find.click()
+        assert applied.value.ok
+        params = parse_qs(urlsplit(applied.value.url).query)
+        assert params.get("quantity") == ([value] if value else None)
+        assert params.get("quantity_unit") == (["kg"] if value else None)
+        page.reload()
+        expect(find).to_be_enabled()
+        expect(amount).to_have_value(value)
 
 
 def contact_filtered_response(response: Response) -> bool:
