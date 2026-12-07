@@ -34,7 +34,7 @@ def expect_visible_focus(target: Locator) -> None:
 def flour_search(page: Page, stand: Stand, demo_data: dict, base_url: str) -> tuple[str, str]:
     a, b = (demo_data["suppliers"][key]["name"] for key in ("a", "b"))
     page.goto(base_url)
-    expect(supplier_row(page, a)).to_be_visible()
+    expect(page.get_by_label("Количество", exact=True)).to_have_value("1")
     sign_in(page, stand, "anna")
     search(page, demo_data["categories"]["flour"]["name"], territory="Екатеринбург", quantity=500)
     expect(supplier_row(page, a)).to_be_visible()
@@ -321,7 +321,7 @@ def test_quick_search_combines_categories_prefixes_and_synonyms(page: Page, widt
     expect(category).to_have_value("Сахар")
     form.get_by_label("Количество", exact=True).fill("500")
     category.fill("пшеничная мука")
-    form.get_by_role("button", name="Найти", exact=True).click()
+    category.press("Enter")
     expect(category).to_have_value("Мука")
     expect(supplier_row(page, "Поставщик А")).to_be_visible()
     category.fill("Нет такой категории")
@@ -331,16 +331,17 @@ def test_quick_search_combines_categories_prefixes_and_synonyms(page: Page, widt
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
 
 
-def test_slow_catalog_search_keeps_reopened_category_focused(page: Page):
+def test_slow_catalog_search_keeps_reopened_category_focused(page: Page, demo_data: dict):
     page.goto("/")
     category = page.get_by_role("combobox", name="Категория товара")
     category.fill("Сахар")
-    page.get_by_role("option", name="Сахар", exact=True).click()
-    page.get_by_label("Количество", exact=True).fill("500")
+    sugar = demo_data["categories"]["sugar"]["id"]
+    with page.expect_response(lambda r: "/api/suppliers?" in r.url and sugar in r.url):
+        page.get_by_role("option", name="Сахар", exact=True).click()
     held = []
     page.route("**/api/suppliers?*", lambda route: held.append(route))
     with page.expect_request("**/api/suppliers?*"):
-        page.get_by_role("button", name="Найти", exact=True).click()
+        page.get_by_label("Количество", exact=True).fill("500")
     category.click()
     expect(page.get_by_role("option", name="Мука", exact=True)).to_be_visible()
     assert len(held) == 1

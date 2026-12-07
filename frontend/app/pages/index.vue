@@ -55,16 +55,15 @@ const activeQuery = computed(() => {
   const params = catalogRouteQuery.value
   if (params.category_id) return params
   const flour = categories.value.find(item => item.name === 'Мука')
-  if (!flour) return params
   return {
+    quantity: '1',
+    quantity_unit: 'kg',
     ...params,
-    category_id: flour.id,
+    category_id: flour?.id ?? null,
     territory_code: params.territory_code ?? (territories.value.some(item => item.code === 'ekaterinburg')
       ? 'ekaterinburg' : 'any'),
   }
 })
-const searchFormQuery = computed(() => route.query.category_id
-  ? activeQuery.value : { quantity: '1', ...activeQuery.value })
 const query = computed(() => catalogSearchQuery(activeQuery.value))
 const { filters, filterCount, expanded, filterTrigger, toggleFilters, closeFilters, setFilters, resetFilters, quickDelivery } =
   useFilters('catalog', () => activeQuery.value)
@@ -86,7 +85,6 @@ const categoryName = computed(() => categories.value.find(item => item.id === qu
 const scopeTerritory = computed(() => catalogTerritoryLabel(query.value?.territory_code ?? 'any', territories.value))
 const order = computed(() => query.value?.quantity && query.value.quantity_unit
   ? catalogQuantity(Number(query.value.quantity), query.value.quantity_unit) : '')
-let searchOrigin: Element | null = null
 
 async function selectCategory(category: { id: string }) {
   await Promise.all([
@@ -104,13 +102,10 @@ function applyFilters(next: CatalogFilters) {
 }
 
 async function search(values: CatalogSearchInput) {
-  searchOrigin = document.activeElement
   lastOrigin.value = null
   const target = { path: '/', query: catalogWithSearch(catalogRouteQuery.value, values) }
   const resolved = router.resolve(target)
-  const sameRequest = JSON.stringify(catalogSearchQuery(resolved.query)) === JSON.stringify(query.value)
   if (resolved.fullPath !== route.fullPath) await router.push(target)
-  if (sameRequest) await reload()
 }
 
 function remember(offerId: string, action: CatalogAction) {
@@ -122,14 +117,13 @@ watch([items, error, () => route.hash], () => {
   const remembered = lastOrigin.value
   const origin = remembered?.search === route.fullPath.split('#')[0] ? remembered?.id : undefined
   const targetId = route.hash.slice(1) || origin
-  if (targetId || (searchOrigin && document.activeElement === searchOrigin)) {
-    const target = targetId ? document.getElementById(targetId) : null
+  if (targetId) {
+    const target = document.getElementById(targetId)
     const focus = target ?? heading.value
     focus?.focus({ preventScroll: true })
     focus?.scrollIntoView({ block: 'nearest' })
     lastOrigin.value = null
   }
-  searchOrigin = null
 }, { flush: 'post' })
 </script>
 
@@ -137,9 +131,8 @@ watch([items, error, () => route.hash], () => {
   <div>
     <div class="routeIntro">
       <h1>Подбор поставщиков</h1>
-      <CatalogSearchForm :categories="categories" :territories="territories" :query="searchFormQuery"
-        :disabled="dictionariesPending || !dictionaries" @search="search"
-        @pointerdown="searchOrigin = null" @keydown="searchOrigin = null" />
+      <CatalogSearchForm :categories="categories" :territories="territories" :query="activeQuery"
+        :disabled="dictionariesPending || !dictionaries" @search="search" />
       <p v-if="dictionariesPending" role="status">Загружаем категории и территории…</p>
       <div v-if="dictionariesError" class="zero">
         <p role="alert">Не удалось загрузить категории и территории.</p>

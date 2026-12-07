@@ -2,7 +2,7 @@
 
 import re
 from typing import TYPE_CHECKING
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import Locator, Page, expect
 
@@ -14,7 +14,7 @@ def sign_in(page: Page, stand: "Stand", username: str) -> None:
     login_heading = page.get_by_role("heading", name="Вход для закупщика")
     if not login_heading.is_visible():
         if urlsplit(page.url).path == "/":
-            expect(page.get_by_role("button", name="Найти", exact=True)).to_be_enabled()
+            expect(page.get_by_role("combobox", name="Категория товара", exact=True)).to_be_enabled()
         page.get_by_role("link", name="Войти", exact=True).click()
     expect(login_heading).to_be_visible()
     page.get_by_label("Логин", exact=True).fill(username)
@@ -39,14 +39,22 @@ def search(page: Page, category: str, *, territory: str = "Любая терри
     category_input.fill(category)
     options = page.get_by_role("listbox", name="Категория товара", exact=True)
     options.get_by_role("option", name=re.compile(rf"^{re.escape(category)}(?:\s*·.*)?$")).click()
-    page.get_by_role("combobox", name="Город или регион доставки", exact=True).select_option(label=territory)
+    territory_code = page.get_by_role("combobox", name="Город или регион доставки", exact=True).select_option(label=territory)
     amount = page.get_by_label("Количество", exact=True)
     if quantity is not None:
         amount.fill(str(quantity))
         page.get_by_role("combobox", name="Единица", exact=True).select_option(label=unit)
     else:
         amount.clear()
-    page.get_by_role("button", name="Найти", exact=True).click()
+
+    def applied(url: str) -> bool:
+        query = parse_qs(urlsplit(url).query)
+        return (query.get("territory_code") == territory_code
+                and query.get("quantity") == ([str(quantity)] if quantity is not None else None))
+
+    page.wait_for_url(applied)
+    expect(page.locator(".scopeLine")).to_contain_text(category)
+    expect(page.locator(".routeList > [aria-busy]")).to_have_attribute("aria-busy", "false")
 
 
 def supplier_row(page: Page, name: str) -> Locator:

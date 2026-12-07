@@ -17,31 +17,57 @@ def test_catalog_quantity_default_and_lower_bound(page: Page):
     with page.expect_response(catalog_response) as initial:
         page.goto("/")
     assert initial.value.ok
-    assert "quantity" not in parse_qs(urlsplit(initial.value.url).query)
+    assert parse_qs(urlsplit(initial.value.url).query)["quantity"] == ["1"]
     amount = page.get_by_role("spinbutton", name="Количество", exact=True)
-    find = page.get_by_role("button", name="Найти", exact=True)
+    expect(page.get_by_role("button", name="Найти", exact=True)).to_have_count(0)
     expect(amount).to_have_value("1")
-    with page.expect_response(catalog_response) as default_search:
-        find.click()
-    assert default_search.value.ok
-    assert parse_qs(urlsplit(default_search.value.url).query)["quantity"] == ["1"]
-    amount.press("ArrowDown")
+    with page.expect_response(catalog_response) as zero:
+        amount.press("ArrowDown")
+        amount.press("ArrowDown")
+        amount.fill("-2.5")
+    assert zero.value.ok
+    assert parse_qs(urlsplit(zero.value.url).query)["quantity"] == ["0"]
     expect(amount).to_have_value("0")
-    amount.press("ArrowDown")
-    expect(amount).to_have_value("0")
-    amount.fill("-2.5")
-    expect(amount).to_have_value("0")
-    for value in ("0", "1.5", ""):
-        amount.fill(value)
+    expect(amount).to_be_focused()
+
+    requests = []
+    page.on("request", lambda r: requests.append(r.url) if urlsplit(r.url).path == "/api/suppliers" else None)
+    with page.expect_response(catalog_response) as typed:
+        amount.fill("")
+        amount.press_sequentially("500", delay=20)
+    assert typed.value.ok
+    assert [parse_qs(urlsplit(url).query)["quantity"] for url in requests] == [["500"]]
+    expect(amount).to_be_focused()
+
+    for value in ("1.5", ""):
         with page.expect_response(catalog_response) as applied:
-            find.click()
+            amount.fill(value)
         assert applied.value.ok
         params = parse_qs(urlsplit(applied.value.url).query)
         assert params.get("quantity") == ([value] if value else None)
         assert params.get("quantity_unit") == (["kg"] if value else None)
         page.reload()
-        expect(find).to_be_enabled()
+        expect(amount).to_be_enabled()
         expect(amount).to_have_value(value)
+
+
+def test_quick_search_region_then_quantity_and_unit(page: Page):
+    page.goto("/")
+    region = page.get_by_role("combobox", name="Город или регион доставки")
+    amount = page.get_by_role("spinbutton", name="Количество")
+    unit = page.get_by_role("combobox", name="Единица")
+    region.select_option("any")
+    with page.expect_response(lambda r: catalog_response(r) and "quantity=500" in r.url) as edited:
+        amount.fill("500")
+    assert edited.value.ok
+    assert parse_qs(urlsplit(edited.value.url).query)["territory_code"] == ["any"]
+    with page.expect_response(catalog_response) as changed:
+        unit.select_option("t")
+    assert parse_qs(urlsplit(changed.value.url).query)["quantity_unit"] == ["t"]
+    page.go_back()
+    expect(unit).to_have_value("kg")
+    expect(amount).to_have_value("500")
+    expect(region).to_have_value("any")
 
 
 def contact_filtered_response(response: Response) -> bool:

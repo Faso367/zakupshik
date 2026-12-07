@@ -379,11 +379,6 @@ body {
   max-width: 900px;
 }
 
-.route .compactSearch .primary {
-  min-height: 40px;
-  padding-block: 10px;
-}
-
 .route .routeCols {
   display: flex;
   align-items: start;

@@ -21,14 +21,14 @@ const quantity = ref('')
 const unit = ref<QuantityUnit>('kg')
 const draftName = ref<string | null>(null)
 const categoryError = ref('')
-const resolving = ref(false)
 const selected = computed(() => pickedCategory.value ?? props.categories.find(row => row.id === routeCategoryId.value))
 const categoryText = computed(() => draftName.value ?? selected.value?.name ?? (categoryId.value ? 'Категория недоступна' : ''))
-let submission: AbortController | undefined
+let submitted: CatalogSearchInput | undefined
+let categoryRequest: AbortController | undefined
+let quantityTimer: ReturnType<typeof setTimeout> | undefined
 
 function editName(name: string | null) {
-  submission?.abort()
-  resolving.value = false
+  categoryRequest?.abort()
   draftName.value = name
   categoryError.value = ''
 }
@@ -36,27 +36,36 @@ function editName(name: string | null) {
 function chooseCategory(category: CatalogCategory) {
   pickedCategory.value = category
   editName(null)
+  applySearch()
 }
 
 watch([
-  () => props.query.category_id,
-  () => props.query.territory_code,
-  () => props.query.quantity,
-  () => props.query.quantity_unit,
-], () => {
-  const { query } = props
-  if (pickedCategory.value?.id !== routeCategoryId.value) pickedCategory.value = undefined
-  territory.value = catalogQueryValue(query, 'territory_code') ?? 'any'
-  quantity.value = catalogQueryValue(query, 'quantity') ?? ''
-  const requestedUnit = catalogQueryValue(query, 'quantity_unit') as QuantityUnit | undefined
-  unit.value = requestedUnit && Object.hasOwn(quantityUnits, requestedUnit) ? requestedUnit : 'kg'
+  routeCategoryId,
+  () => catalogQueryValue(props.query, 'territory_code') ?? 'any',
+  () => catalogQueryValue(props.query, 'quantity'),
+  () => catalogQueryValue(props.query, 'quantity_unit') as QuantityUnit | undefined,
+], ([category, region, amount, requestedUnit]) => {
+  // A route change from this form may arrive after the buyer has started the next edit.
+  if (submitted && submitted.categoryId === category && submitted.territory === region
+    && submitted.quantity === amount && submitted.unit === requestedUnit) {
+    submitted = undefined
+    return
+  }
+  submitted = undefined
+  clearTimeout(quantityTimer)
+  if (pickedCategory.value?.id !== category) pickedCategory.value = undefined
   editName(null)
+  territory.value = region
+  quantity.value = amount ?? ''
+  unit.value = requestedUnit && Object.hasOwn(quantityUnits, requestedUnit) ? requestedUnit : 'kg'
 }, { immediate: true })
 
 function editQuantity(event: Event) {
   const field = event.target as HTMLInputElement
   if (field.valueAsNumber < 0) field.value = '0'
   quantity.value = field.value
+  clearTimeout(quantityTimer)
+  if (field.validity.valid) quantityTimer = setTimeout(applySearch, 300)
 }
 
 const regions = computed(() => props.territories.filter(item => item.kind === 'region'))
@@ -80,54 +89,56 @@ async function suggestions(text: string, signal: AbortSignal) {
   }))
 }
 
-async function submit() {
-  if (draftName.value !== null || !selected.value) {
-    const term = categoryText.value.trim()
-    if (!term || (draftName.value === null && !selected.value)) {
-      categoryError.value = 'Выберите категорию товара.'
-    } else {
-      submission?.abort()
-      const request = new AbortController()
-      submission = request
-      resolving.value = true
-      try {
-        const matches = await matchingCategories(term, request.signal)
-        if (request.signal.aborted) return
-        const match = matches.find(row => row.name.toLocaleLowerCase('ru') === term.toLocaleLowerCase('ru'))
-          ?? (matches.length === 1 ? matches[0] : undefined)
-        if (match) chooseCategory(match)
-        else categoryError.value = matches.length ? 'Выберите категорию из списка.' : 'Категория не найдена. Проверьте название.'
-      } catch {
-        if (request.signal.aborted) return
-        categoryError.value = 'Не удалось найти категорию. Повторите поиск.'
-      } finally {
-        if (submission === request) resolving.value = false
-      }
-    }
-    if (categoryError.value) {
-      document.getElementById('catalog-category')?.focus()
-      return
-    }
+async function confirmCategory(event: KeyboardEvent) {
+  if (event.defaultPrevented || event.isComposing || draftName.value === null) return
+  event.preventDefault()
+  const term = draftName.value.trim()
+  if (!term) {
+    editName(null)
+    return
   }
-  const amount = quantity.value.trim()
-  emit('search', { categoryId: categoryId.value, territory: territory.value, quantity: amount || undefined, unit: amount ? unit.value : undefined })
+  categoryRequest?.abort()
+  const request = new AbortController()
+  categoryRequest = request
+  try {
+    const matches = await matchingCategories(term, request.signal)
+    if (request.signal.aborted) return
+    const match = matches.find(row => row.name.toLocaleLowerCase('ru') === term.toLocaleLowerCase('ru'))
+      ?? (matches.length === 1 ? matches[0] : undefined)
+    if (match) chooseCategory(match)
+    else categoryError.value = matches.length ? 'Выберите категорию из списка.' : 'Категория не найдена. Проверьте название.'
+  } catch {
+    if (!request.signal.aborted) categoryError.value = 'Не удалось найти категорию. Повторите поиск.'
+  }
 }
 
-onScopeDispose(() => submission?.abort())
+function applySearch() {
+  clearTimeout(quantityTimer)
+  if (props.disabled || !categoryId.value) return
+  const amount = quantity.value.trim()
+  submitted = { categoryId: categoryId.value, territory: territory.value, quantity: amount || undefined, unit: amount ? unit.value : undefined }
+  emit('search', submitted)
+}
+
+onScopeDispose(() => {
+  clearTimeout(quantityTimer)
+  categoryRequest?.abort()
+})
 </script>
 
 <template>
-  <form class="compactSearch" @submit.prevent="submit">
+  <form class="compactSearch" role="search" aria-label="Быстрый поиск" @submit.prevent>
     <h2>Быстрый поиск</h2>
     <PurchaseLookupField id="catalog-category" class="categoryLookup" label="Категория товара"
       :text="categoryText" :search-text="draftName ?? ''" :selected-key="categoryId" :disabled="disabled"
       :search="suggestions" allow-empty-query placeholder="Выберите или введите категорию" :error="categoryError"
-      @edit="editName" @choose="chooseCategory" @cancel="editName(null)">
+      @edit="editName" @choose="chooseCategory" @cancel="editName(null)"
+      @keydown.enter="confirmCategory" @focusout="editName(null)">
       <template #label><span class="ic ic-layers" aria-hidden="true" /> Категория товара</template>
     </PurchaseLookupField>
     <label class="field location">
       <span id="catalog-territory-label"><span class="ic ic-map-pin" aria-hidden="true" /> Город или регион доставки</span>
-      <select v-model="territory" aria-labelledby="catalog-territory-label" name="territory_code" :disabled="disabled">
+      <select v-model="territory" aria-labelledby="catalog-territory-label" name="territory_code" :disabled="disabled" @change="applySearch">
         <option value="any">Любая территория</option>
         <option v-if="territory !== 'any' && !territories.some(item => item.code === territory)" :value="territory">
           {{ territory }}
@@ -142,26 +153,23 @@ onScopeDispose(() => submission?.abort())
     <div class="quantityFields">
       <label class="field">
         <span>Количество</span>
-        <input id="catalog-quantity" :value="quantity" name="quantity" type="number" min="0" step="any"
+        <input id="catalog-quantity" :value="quantity" name="quantity" type="number" min="0" step="any" :disabled="disabled"
           @input="editQuantity">
       </label>
       <label class="field">
         <span id="catalog-unit-label">Единица</span>
-        <select v-model="unit" aria-labelledby="catalog-unit-label" name="quantity_unit">
+        <select v-model="unit" aria-labelledby="catalog-unit-label" name="quantity_unit" :disabled="disabled" @change="applySearch">
           <option v-for="(label, value) in quantityUnits" :key="value" :value="value">{{ label }}</option>
         </select>
       </label>
     </div>
-    <button class="gb primary" type="submit" :disabled="disabled || resolving">
-      Найти <span class="ic ic-arrow-right" aria-hidden="true" />
-    </button>
   </form>
 </template>
 
 <style scoped>
 .compactSearch {
   max-width: 1120px;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.28fr) minmax(0, .92fr) auto;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.28fr) minmax(0, .92fr);
   gap: 10px 14px;
 }
 .compactSearch h2 { grid-column: 1 / -1; margin: 0; font-size: 18px; letter-spacing: -.02em; }
@@ -182,10 +190,9 @@ onScopeDispose(() => submission?.abort())
 .quantityFields { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 6px; }
 @container (max-width: 850px) {
   .compactSearch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .compactSearch .primary { justify-self: end; }
+  .quantityFields { grid-column: 1 / -1; }
 }
 @container (max-width: 520px) {
   .compactSearch { grid-template-columns: minmax(0, 1fr); }
-  .compactSearch .primary { justify-self: stretch; }
 }
 </style>
