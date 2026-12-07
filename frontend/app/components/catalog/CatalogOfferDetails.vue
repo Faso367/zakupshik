@@ -23,7 +23,7 @@ const props = defineProps<{
   compact: boolean
   expanded: boolean
 }>()
-const emit = defineEmits<{ 'update:expanded': [expanded: boolean]; collapseProduct: [] }>()
+const emit = defineEmits<{ 'update:expanded': [expanded: boolean] }>()
 defineSlots<{
   actions?(props: {
     supplier: Schema['SupplierResponse']; product: Schema['ProductResponse']; offer: Schema['OfferResponse']
@@ -100,11 +100,7 @@ const evaluation = computed(() => catalogAssessment(props.assessment))
         </div>
       </dl>
       <section class="deliverySection" :aria-labelledby="catalogDeliveryAnchor(offer.id)">
-        <div class="deliveryHeader">
-          <h4 class="deliveryHeading" :id="catalogDeliveryAnchor(offer.id)" tabindex="-1" data-focus data-delivery-title>{{ deliveryTitle }}</h4>
-          <button type="button" class="gb textBtn" :aria-label="`Свернуть товар «${productTitle}»`"
-            @click="emit('collapseProduct')">Свернуть товар</button>
-        </div>
+        <h4 class="deliveryHeading" :id="catalogDeliveryAnchor(offer.id)" tabindex="-1" data-focus data-delivery-title>{{ deliveryTitle }}</h4>
         <DeliveryTerms :offer="offer" :assessment="assessment" :territories="territories" />
       </section>
       <CatalogFactDisputes v-if="offer.disputed?.length" :disputes="offer.disputed" :territories="territories" />
@@ -177,15 +173,8 @@ const evaluation = computed(() => catalogAssessment(props.assessment))
   margin-top: 12px;
 }
 
-.deliveryHeader {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  margin-top: 24px;
-}
 .deliveryHeading {
-  margin: 0;
+  margin: 24px 0 0;
   color: var(--ink);
   font-size: 22px;
   font-weight: 725;

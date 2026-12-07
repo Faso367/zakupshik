@@ -115,11 +115,6 @@ function offerOpen(offerId: string, entry: (typeof products.value)[number]) {
   return expandedOffers.get(offerId) ?? offerId === preferred
 }
 
-function collapseProduct(id: string) {
-  expandedProducts.set(id, false)
-  document.getElementById(`toggle-product-${id}`)?.focus()
-}
-
 useHead(() => ({ title: card.value ? `${card.value.supplier.name} · Goulash.tech` : 'Поставщик · Goulash.tech' }))
 
 watch([() => card.value?.supplier.id, supplierId], ([canonical, current]) => {
@@ -211,7 +206,7 @@ function backToList(event: MouseEvent) {
               :category-name="category(entry.product.category_id)" :territories="dictionaries?.territories ?? []"
               :compact="Boolean(orderBack)"
               :expanded="offerOpen(item.offer.id, entry)"
-              @update:expanded="expandedOffers.set(item.offer.id, $event)" @collapse-product="collapseProduct(entry.product.id)" />
+              @update:expanded="expandedOffers.set(item.offer.id, $event)" />
           </div>
         </section>
         <RefreshPanel :supplier-id="card.supplier.id" :refresh-available="card.supplier.refresh_available"

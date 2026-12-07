@@ -160,10 +160,8 @@ def test_e10_responsive_pick_filter_delivery_and_compare(
     expect(west_delivery).to_be_visible()
     expect(sugar_delivery).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth === document.documentElement.clientWidth")
-    collapse = page.get_by_role("button", name=f"Свернуть товар «{flour}»").first
-    tab_to(page, collapse)
-    expect_visible_focus(collapse)
-    page.keyboard.press("Enter")
+    expect(page.get_by_role("button", name=re.compile(r"^Свернуть товар"))).to_have_count(0)
+    flour_toggle.press("Enter")
     expect_visible_focus(flour_toggle)
     expect(flour_toggle).to_have_attribute("aria-expanded", "false")
     expect(delivery_heading).to_be_hidden()
