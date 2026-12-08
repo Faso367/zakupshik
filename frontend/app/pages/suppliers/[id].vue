@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SupplierContacts from '~/components/catalog/SupplierContacts.vue'
 import CatalogEvidence from '~/components/catalog/CatalogEvidence.vue'
 import CatalogFactDisputes from '~/components/catalog/CatalogFactDisputes.vue'
 import CatalogOfferDetails from '~/components/catalog/CatalogOfferDetails.vue'
@@ -42,7 +43,6 @@ watch(card, (value) => {
 const commentsSupplier = computed(() => commentsScope.value?.routeId === supplierId.value && error.value?.status !== 404
   ? commentsScope.value.supplierId : undefined)
 
-const contact = computed(() => catalogLink(card.value?.contact?.href, 'contact'))
 const contactSource = computed(() => catalogLink(card.value?.contact?.source_url))
 const source = computed(() => catalogLink(card.value?.supplier.source_url))
 const offerId = computed(() => catalogQueryValue(route.query, 'offer_id'))
@@ -175,10 +175,7 @@ function backToList(event: MouseEvent) {
           </div>
         </header>
         <div class="detailWork">
-          <a v-if="contact" class="source" :href="contact" :target="contact.startsWith('http') ? '_blank' : undefined"
-            rel="noopener noreferrer">Открыть контакт поставщика · {{ card.contact?.value }} <span class="ic ic-arrow-up-right" aria-hidden="true" /></a>
-          <span v-else-if="card.contact">Контакт · {{ card.contact.value }}</span>
-          <span v-else>Контакт не указан</span>
+          <SupplierContacts :contacts="card.supplier.direct_contacts" :contact="card.contact" :source-url="card.supplier.source_url" />
         </div>
         <div class="rowMeta"><CatalogProvenance :supplier="card.supplier" /></div>
         <dl v-if="card.office_address" class="facts">

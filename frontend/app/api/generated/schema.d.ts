@@ -2006,6 +2006,11 @@ export interface components {
         SupplierResponse: {
             author: components["schemas"]["Author"] | null;
             /**
+             * Direct Contacts
+             * @description Published phone numbers and email addresses.
+             */
+            direct_contacts?: components["schemas"]["ContactResponse"][];
+            /**
              * Id
              * Format: uuid
              */
@@ -3520,18 +3525,18 @@ export interface operations {
                 territory_code?: string | null;
                 quantity?: number | string | null;
                 quantity_unit?: ("kg" | "t" | "bag" | "piece") | null;
-                category_id?: string | null;
                 max_minimum?: number | string | null;
                 minimum_unit?: components["schemas"]["Unit"] | null;
+                confirmed_delivery?: boolean | null;
+                delivery?: components["schemas"]["DeliveryFilter"] | null;
+                /** @description Maximum free delivery threshold in RUB. */
+                max_free_delivery?: number | string | null;
+                category_id?: string | null;
                 /** @description Maximum published price in RUB/kg. */
                 max_price?: number | string | null;
                 price_known?: boolean | null;
                 price_kind?: components["schemas"]["PriceKind"] | null;
                 documents?: components["schemas"]["DocumentsFilter"] | null;
-                confirmed_delivery?: boolean | null;
-                delivery?: components["schemas"]["DeliveryFilter"] | null;
-                /** @description Maximum free delivery threshold in RUB. */
-                max_free_delivery?: number | string | null;
                 work_area_code?: string | null;
                 work_area_known?: boolean | null;
                 has_comments?: boolean | null;
@@ -3595,18 +3600,18 @@ export interface operations {
                 territory_code?: string | null;
                 quantity?: number | string | null;
                 quantity_unit?: ("kg" | "t" | "bag" | "piece") | null;
-                category_id?: string | null;
                 max_minimum?: number | string | null;
                 minimum_unit?: components["schemas"]["Unit"] | null;
+                confirmed_delivery?: boolean | null;
+                delivery?: components["schemas"]["DeliveryFilter"] | null;
+                /** @description Maximum free delivery threshold in RUB. */
+                max_free_delivery?: number | string | null;
+                category_id?: string | null;
                 /** @description Maximum published price in RUB/kg. */
                 max_price?: number | string | null;
                 price_known?: boolean | null;
                 price_kind?: components["schemas"]["PriceKind"] | null;
                 documents?: components["schemas"]["DocumentsFilter"] | null;
-                confirmed_delivery?: boolean | null;
-                delivery?: components["schemas"]["DeliveryFilter"] | null;
-                /** @description Maximum free delivery threshold in RUB. */
-                max_free_delivery?: number | string | null;
                 work_area_code?: string | null;
                 work_area_known?: boolean | null;
                 has_comments?: boolean | null;
@@ -3670,18 +3675,18 @@ export interface operations {
                 territory_code?: string | null;
                 quantity?: number | string | null;
                 quantity_unit?: ("kg" | "t" | "bag" | "piece") | null;
-                category_id?: string | null;
                 max_minimum?: number | string | null;
                 minimum_unit?: components["schemas"]["Unit"] | null;
+                confirmed_delivery?: boolean | null;
+                delivery?: components["schemas"]["DeliveryFilter"] | null;
+                /** @description Maximum free delivery threshold in RUB. */
+                max_free_delivery?: number | string | null;
+                category_id?: string | null;
                 /** @description Maximum published price in RUB/kg. */
                 max_price?: number | string | null;
                 price_known?: boolean | null;
                 price_kind?: components["schemas"]["PriceKind"] | null;
                 documents?: components["schemas"]["DocumentsFilter"] | null;
-                confirmed_delivery?: boolean | null;
-                delivery?: components["schemas"]["DeliveryFilter"] | null;
-                /** @description Maximum free delivery threshold in RUB. */
-                max_free_delivery?: number | string | null;
                 work_area_code?: string | null;
                 work_area_known?: boolean | null;
                 has_comments?: boolean | null;
@@ -3772,18 +3777,18 @@ export interface operations {
                 territory_code?: string | null;
                 quantity?: number | string | null;
                 quantity_unit?: ("kg" | "t" | "bag" | "piece") | null;
-                category_id?: string | null;
                 max_minimum?: number | string | null;
                 minimum_unit?: components["schemas"]["Unit"] | null;
+                confirmed_delivery?: boolean | null;
+                delivery?: components["schemas"]["DeliveryFilter"] | null;
+                /** @description Maximum free delivery threshold in RUB. */
+                max_free_delivery?: number | string | null;
+                category_id?: string | null;
                 /** @description Maximum published price in RUB/kg. */
                 max_price?: number | string | null;
                 price_known?: boolean | null;
                 price_kind?: components["schemas"]["PriceKind"] | null;
                 documents?: components["schemas"]["DocumentsFilter"] | null;
-                confirmed_delivery?: boolean | null;
-                delivery?: components["schemas"]["DeliveryFilter"] | null;
-                /** @description Maximum free delivery threshold in RUB. */
-                max_free_delivery?: number | string | null;
                 work_area_code?: string | null;
                 work_area_known?: boolean | null;
                 has_comments?: boolean | null;
@@ -4297,18 +4302,18 @@ export interface operations {
                 territory_code?: string | null;
                 quantity?: number | string | null;
                 quantity_unit?: ("kg" | "t" | "bag" | "piece") | null;
-                category_id: string;
                 max_minimum?: number | string | null;
                 minimum_unit?: components["schemas"]["Unit"] | null;
+                confirmed_delivery?: boolean | null;
+                delivery?: components["schemas"]["DeliveryFilter"] | null;
+                /** @description Maximum free delivery threshold in RUB. */
+                max_free_delivery?: number | string | null;
+                category_id: string;
                 /** @description Maximum published price in RUB/kg. */
                 max_price?: number | string | null;
                 price_known?: boolean | null;
                 price_kind?: components["schemas"]["PriceKind"] | null;
                 documents?: components["schemas"]["DocumentsFilter"] | null;
-                confirmed_delivery?: boolean | null;
-                delivery?: components["schemas"]["DeliveryFilter"] | null;
-                /** @description Maximum free delivery threshold in RUB. */
-                max_free_delivery?: number | string | null;
                 work_area_code?: string | null;
                 work_area_known?: boolean | null;
                 has_comments?: boolean | null;
@@ -4402,6 +4407,12 @@ export interface operations {
                 territory_code?: string | null;
                 quantity?: number | string | null;
                 quantity_unit?: ("kg" | "t" | "bag" | "piece") | null;
+                max_minimum?: number | string | null;
+                minimum_unit?: components["schemas"]["Unit"] | null;
+                confirmed_delivery?: boolean | null;
+                delivery?: components["schemas"]["DeliveryFilter"] | null;
+                /** @description Maximum free delivery threshold in RUB. */
+                max_free_delivery?: number | string | null;
             };
             header?: never;
             path: {

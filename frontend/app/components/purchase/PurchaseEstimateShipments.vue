@@ -4,7 +4,7 @@ import { catalogDate } from '../../utils/catalogDisplay'
 import {
   estimateCost, estimateMethods, estimatePrice, estimateQuantity, estimateReasons, priceQuote,
 } from '../../composables/usePurchaseEstimateDisplay'
-import PurchaseContacts from './PurchaseContacts.vue'
+import SupplierContacts from '../catalog/SupplierContacts.vue'
 import PurchaseQuoteEditor, { type QuoteValues } from './PurchaseQuoteEditor.vue'
 
 type Shipment = components['schemas']['PurchaseShipment']
@@ -37,7 +37,7 @@ function initialQuote(shipment: Shipment): QuoteValues | undefined {
       <p v-if="shipment.minimum_order">Минимум для отгрузки · {{ estimateQuantity(shipment.minimum_order.value, shipment.minimum_order.unit) }}</p>
       <p v-if="shipment.tariff.basis === 'quoted'">Ответ поставщика</p>
       <p v-for="reason in shipment.reasons" :key="reason">{{ estimateReasons[reason] }}</p>
-      <PurchaseContacts :contacts="shipment.contacts" />
+      <SupplierContacts :contacts="shipment.contacts" />
       <PurchaseQuoteEditor shipment unit="trip" :label="`Уточнить доставку · ${shipment.supplier_name}${shipment.warehouse ? ` · ${shipment.warehouse}` : ''}`"
         :initial="initialQuote(shipment)" :quote-saved="shipment.quote_saved" :busy="busy"
         @submit="values => emit('quote', shipment, values)" @remove="emit('remove', shipment.id)"

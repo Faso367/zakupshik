@@ -468,7 +468,13 @@
           },
           "source_url": "https://candidate.example/sales",
           "updated_at": null,
-          "refresh_available": false
+          "refresh_available": false,
+          "direct_contacts": [{
+            "kind": "email",
+            "value": "sales@candidate.example",
+            "href": "mailto:sales@candidate.example",
+            "source_url": null
+          }]
         },
         "product": {
           "id": "40000000-0000-4000-8000-000000000005",

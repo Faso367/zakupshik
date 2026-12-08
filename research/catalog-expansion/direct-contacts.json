@@ -1,0 +1,140 @@
+{
+  "records": [
+    {
+      "key": "rps",
+      "company": "РПС",
+      "contacts": [],
+      "identity": "Исходное предложение относится к витрине «РПС» https://napolke.ru/catalog?suppliers%5B0%5D=11-00000000000000000922. Витрина «РПС ОПТ» https://napolke.ru/catalog?suppliers%5B0%5D=11-00000000000000004698 имеет отдельный ID. Страницы повторно проверены 2026-12-08T06:08:25+00:00.",
+      "reason": "В открытой витрине «РПС» нет прямого телефона, почты или реквизитов, связывающих её с ООО «РПС ОПТ». Страница https://rpsmsk.ru/contacts/ публикует контакты только от имени ООО «РПС ОПТ». У витрин разные ID и минимумы заказа: 10 000 ₽ у «РПС» и 40 000 ₽ у «РПС ОПТ».",
+      "note": "Предполагаемая связь основана на сходстве названий, одинаковом числе товаров (1753) и наличии одного артикула Teos 2%, 140 г. Московский адрес был выбран на площадке для закупки и не подтверждает адрес или юрлицо продавца."
+    },
+    {
+      "key": "meshcherskie-rosy",
+      "company": "Мещерские Росы ТД",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+79265366472",
+          "source_url": "https://yopt.org/postavshiki/37789",
+          "observed_at": "2026-12-08T06:01:13+00:00"
+        },
+        {
+          "kind": "email",
+          "value": "alievaalisa01@gmail.com",
+          "source_url": "https://yopt.org/postavshiki/37789",
+          "observed_at": "2026-12-08T06:01:13+00:00"
+        }
+      ],
+      "identity": "Витрина https://napolke.ru/catalog?suppliers%5B0%5D=11-00000000000001767 показывает торговый дом с совпадающим отличительным названием и оптовым молочным ассортиментом в московской выдаче. Профиль поставок указывает ООО «ТД „Мещерские Росы“», ИНН 5029155750, ОГРН 1115029009050 и публикует оба значения в блоке «Контакты поставщика». ИНН, оптовая торговля молочной продукцией и подразделение на Садовой, стр. 19, Мытищи совпадают с https://saby.ru/profile/5029155750. Номера старой точки на Олимпийском проспекте не использованы."
+    },
+    {
+      "key": "kalina",
+      "company": "Калина ООО",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+74956415116",
+          "source_url": "https://milkoptom.ru/contact",
+          "observed_at": "2026-12-08T05:56:54+00:00"
+        },
+        {
+          "kind": "email",
+          "value": "info@milkoptom.ru",
+          "source_url": "https://milkoptom.ru/contact",
+          "observed_at": "2026-12-08T05:56:54+00:00"
+        }
+      ],
+      "identity": "У московской молочной витрины «Калина ООО» https://napolke.ru/catalog?suppliers%5B0%5D=11-00000000000003369 и сайта оптовика https://milkoptom.ru/ совпадают имя, профиль, география и минимум заказа 3 000 ₽. На странице контактов блок ООО «Калина», ул. Ижорская, 7, содержит оба контакта и ИНН 7733729830, ОГРН 1107746251799. Реквизиты приведены под ООО, отдельно от соседнего блока ИП."
+    },
+    {
+      "key": "global-group",
+      "company": "ГЛОБАЛ ГРУПП",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+74955454435",
+          "source_url": "https://globalgroup24.ru/contacts/",
+          "observed_at": "2026-12-08T05:56:55+00:00"
+        },
+        {
+          "kind": "email",
+          "value": "info@globalgroup24.ru",
+          "source_url": "https://globalgroup24.ru/contacts/",
+          "observed_at": "2026-12-08T05:56:55+00:00"
+        }
+      ],
+      "identity": "В московской витрине https://napolke.ru/catalog?suppliers%5B0%5D=11-00000000000003536 и на сайте поставщика совпадают название «ГЛОБАЛ ГРУПП» и профиль оптовых поставок продуктов для HoReCa, включая молочную продукцию. Поиск по точному ИНН 7730709280 показывает этот ИНН во фрагменте https://napolke.ru/suppliers рядом с названием «ГЛОБАЛ ГРУПП». В открытой строке витрины реквизиты не отображались. ИНН и почта совпадают на двух сайтах самого поставщика: https://globalgroup24.ru/contacts/ и https://globalgroup.ru.com/. Телефон взят из блока «Офис в Москве» в первом из них."
+    },
+    {
+      "key": "alfa-okolo",
+      "company": "Альфа ООО",
+      "contacts": [],
+      "identity": "8 декабря 2026 г. проверены витрина https://okolo.market/catalog/distr-alfa-ooo/ и исходный товар https://okolo.market/product/yogurt-savushkin-teos-grecheskiy-2-140-g/. Обе страницы показывают продавца «Альфа ООО» в московском каталоге.",
+      "reason": "Карточка поставщика публикует условия заказа и название без ИНН, юридического адреса и прямого контакта. По названию и маркам из ассортимента не удалось однозначно отличить продавца от одноимённых оптовиков. Телефон и почта на странице относятся к ОКОЛО Маркет."
+    },
+    {
+      "key": "td-vesna",
+      "company": "ТД «Весна»",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+79219035652",
+          "source_url": "https://vesna-spb.ru/kontakty",
+          "observed_at": "2026-12-08T05:56:55+00:00"
+        },
+        {
+          "kind": "email",
+          "value": "9219035652@mail.ru",
+          "source_url": "https://vesna-spb.ru/kontakty",
+          "observed_at": "2026-12-08T05:56:55+00:00"
+        }
+      ],
+      "identity": "Профиль поставщика https://alligator.market/ru/counterparty/ooo-td-vesna-1674 и реквизиты на https://vesna-spb.ru/component/sppagebuilder/87-soglasie-na-obrabotku-personalnykh-dannykh подтверждают одно ООО «Торговый дом „Весна“» по ИНН 7802627590 и ОГРН 1177847252626. Оба значения взяты со страницы «Контакты» того же домена."
+    },
+    {
+      "key": "nilan",
+      "company": "ССПСПК НИЛАН",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+79205440892",
+          "source_url": "https://lipeck.tradedir.ru/good/p990480-muka_pshenichnaya_vysshij_sort.htm",
+          "observed_at": "2026-12-08T06:04:55Z"
+        }
+      ],
+      "identity": "Номер открыт кнопкой «Показать телефон» в блоке «Контакты продавца» исходного предложения. Из него ведёт ссылка на профиль https://lipeck.tradedir.ru/comp/c644241-sspspk_nilan.htm, где ССПСПК НИЛАН назван мукомольным предприятием и указан ИНН 4813027542."
+    },
+    {
+      "key": "shuvakin",
+      "company": "ИП Шувакин С. А., глава КФХ",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+79376391686",
+          "source_url": "https://saratov.tradedir.ru/good/p984896-muka_pshenichnaya_vysshego_pervogo_sorta.htm",
+          "observed_at": "2026-12-08T06:05:14Z"
+        }
+      ],
+      "identity": "Номер открыт кнопкой «Показать телефон» в блоке «Контакты продавца» исходного объявления. Связанный профиль https://saratov.tradedir.ru/comp/c643885-ipshuvakin_saglava_kfh.htm повторяет имя И.П.Шувакин С.А.Глава КФХ, производство муки и адрес с. Красный Яр, ул. Комсомольская."
+    },
+    {
+      "key": "dinastia",
+      "company": "Гастроном «Династия»",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+73433517315",
+          "source_url": "https://dinastia96.ru/poryadok-dostavki",
+          "observed_at": "2026-12-08T05:50:59+00:00"
+        },
+        {
+          "kind": "email",
+          "value": "sales@dinastia96.ru",
+          "source_url": "https://dinastia96.ru/poryadok-dostavki",
+          "observed_at": "2026-12-08T05:50:59+00:00"
+        }
+      ],
+      "identity": "Телефон и почта опубликованы вместе в блоке «Наши контакты» на сайте магазина, рядом с адресом Екатеринбург, ул. Дарьинская, 7а. Карточка исходного товара на том же домене https://dinastia96.ru/produkty-pitaniya/yogurt-grecheskiy-teos-140gr."
+    }
+  ]
+}

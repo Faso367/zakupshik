@@ -148,6 +148,25 @@ def test_b01_catalog_http(name, b01_catalog, client):
     assert response.json() == example["response"]["body"]
 
 
+def test_direct_contacts_in_search_and_supplier_card(b01_catalog, test_engine, client):
+    supplier_id = B01["suppliers"]["a"]["id"]
+    with Session(test_engine) as session, session.begin():
+        for number in ("+7 (343) 000-00-01", "+7 343 000 00 01"):
+            session.add(db.Contact(company_id=UUID(supplier_id), kind="phone", value=number))
+
+    search = client.get("/api/suppliers", params={"category_id": B01["categories"]["flour"]["id"]})
+    search.raise_for_status()
+    item = next(row for row in search.json()["items"] if row["supplier"]["id"] == supplier_id)
+    response = client.get(f"/api/suppliers/{supplier_id}")
+    response.raise_for_status()
+    card = response.json()
+    assert item["supplier"]["direct_contacts"] == card["supplier"]["direct_contacts"]
+    assert [entry["href"] for entry in card["supplier"]["direct_contacts"]] == [
+        B01["contact_a"]["href"], "tel:+73430000001",
+    ]
+    assert card["contact"] == item["contact"] == B01["contact_a"]
+
+
 def test_catalog_read_exception_has_a_distinct_contract(b01_catalog, test_engine, client):
     def fail_read(*args):
         raise OperationalError("SELECT", {}, Exception("simulated database failure"))

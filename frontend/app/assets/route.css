@@ -958,9 +958,10 @@ body {
       188px,
       215px
     );
-  grid-template-areas: "who ship actions" "meta meta actions";
+  grid-template-areas: "who ship actions" "meta ship actions";
+  grid-template-rows: max-content 1fr;
   column-gap: 17px;
-  row-gap: 9px;
+  row-gap: 4px;
   padding: 16px 0;
 }
 
@@ -973,7 +974,7 @@ body {
   grid-area: ship;
   padding: 0;
   align-items: start;
-  align-self: center;
+  align-self: start;
 }
 
 .route .rowInfo {
@@ -1021,6 +1022,7 @@ body {
 }
 
 .route .supplierRow > .rowMeta {
+  align-self: start;
   padding-left: 52px;
 }
 
@@ -1165,6 +1167,7 @@ body {
   .route .routeList .resultRow.supplierRow {
     grid-template-columns: minmax(0, 1fr) 190px;
     grid-template-areas: "who actions" "ship actions" "meta actions";
+    grid-template-rows: auto auto auto;
     gap: 7px 12px;
   }
 

@@ -1,5 +1,6 @@
 """I02: source observation, persisted facts and network-free public reads."""
 
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from uuid import UUID
@@ -115,6 +116,24 @@ def test_i02_imported_pilot_card_and_contact_without_source_access(client, test_
     assert empty.json() == {"items": []}
     assert len(pages.requests) == 4
     assert online_requests == []
+
+
+def test_primary_reimport_moves_offer_to_new_category(client, test_engine):
+    pages = CapturedPages()
+    first, *_ = _import_pilot(test_engine, pages)
+    pages.observed_at += timedelta(days=1)
+    for index, (spec, binding) in enumerate(PILOT_BINDINGS[:2]):
+        snapshot = prepare_import(binding, pages, PILOT_ADAPTERS[spec.adapter])
+        with Session(test_engine) as session, session.begin():
+            updated = SourceStore(session, spec).persist(replace(snapshot, category_name=("Крупы", "Сахар")[index]))
+            assert updated.offer_id == first.offer_id
+            if index == 0:
+                assert updated.company_changed
+    categories = {c["name"]: c["id"] for c in client.get("/api/categories").json()["items"]}
+    for name in ("Мука", "Крупы"):
+        result = client.get("/api/suppliers", params={"category_id": categories[name]})
+        assert result.status_code == 200
+        assert (str(first.offer_id) in {row["offer"]["id"] for row in result.json()["items"]}) == (name == "Крупы")
 
 
 def test_selection_loads_only_requested_offer_rows(test_engine):

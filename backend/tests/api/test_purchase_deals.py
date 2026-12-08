@@ -12,7 +12,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from goulash.api.purchase_calculation import PURCHASE_ZONE
-from goulash.infrastructure.postgres.catalog_models import Company, Fact, Offer
+from goulash.infrastructure.postgres.catalog_models import Company, DeliveryRule, Fact, Offer
 from goulash.infrastructure.postgres.purchase_models import PurchaseConfirmationRow, PurchaseDealRow
 from test_purchase_calculations import _calculate, _put, catalog_records
 from test_purchase_orders import ORDERS, _assert_error, _body, _login, _update, records
@@ -33,7 +33,7 @@ def _save(response, status=200):
     return response.json()
 
 
-def _estimate(client, headers, records, *, quantity="100", needed_by=None, arrives_on=None, key="order"):
+def _estimate(client, headers, records, *, quantity="100", needed_by=None, arrives_on=None, key="order", method="external", tariff="31.25"):
     order = _save(client.post(ORDERS, headers=headers, json=_body(
         records, request_key=key, needed_by=needed_by,
         items=[{"category_id": records["flour"], "product_id": records["product"], "quantity": quantity, "unit": "kg"}],
@@ -56,8 +56,8 @@ def _estimate(client, headers, records, *, quantity="100", needed_by=None, arriv
     variant = partial["variants"][0]
     _save(_put(
         client, path, headers, partial, variant["shipments"][0]["id"], kind="shipment", variant_id=variant["id"],
-        tariff={"amount": "31.25", "unit": "trip", "currency": "RUB", "vat": "included"},
-        coverage_confirmed=True, method="external", arrives_by=arrives_on,
+        tariff={"amount": tariff, "unit": "trip", "currency": "RUB", "vat": "included"},
+        coverage_confirmed=True, method=method, arrives_by=arrives_on,
     ))
     estimate = _calculate(client, path, headers, 4)
     variant = next(variant for variant in estimate["variants"] if variant["status"] == "complete")
@@ -77,6 +77,23 @@ def _receipt_body(confirmed, variant, **changes):
         "shipments": [{"shipment_id": shipment["id"], "cost": "35.25"} for shipment in variant["shipments"]],
         **changes,
     }
+
+
+def test_buyer_can_confirm_pickup_from_named_warehouse(app, catalog_records, test_engine):
+    with Session(test_engine) as db, db.begin():
+        rule = DeliveryRule(offer_id=UUID(catalog_records["offer"]), method="pickup")
+        db.add(rule)
+        db.flush()
+        db.add(Fact(offer_id=rule.offer_id, delivery_rule_id=rule.id, kind="pickup_address", value="Восточный"))
+    with TestClient(app) as client:
+        headers = _login(client, catalog_records, "anna")
+        day = _today().isoformat()
+        path, _, _, estimate, variant = _estimate(client, headers, catalog_records, method=None, tariff="0",
+                                                  needed_by=day, arrives_on=day)
+        shipment = variant["shipments"][0]
+        assert shipment["method"] == "pickup" and shipment["cost"]["amount"] == "0"
+        confirmed = _save(client.post(path + "/confirm", headers=headers, json=_confirm_body(estimate, variant)))
+        assert confirmed["status"] == "awaiting_delivery"
 
 
 def test_buyers_confirm_receive_view_and_repeat_their_own_deals(app, catalog_records, test_engine):

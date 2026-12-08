@@ -87,10 +87,11 @@ const order = computed(() => query.value?.quantity && query.value.quantity_unit
   ? catalogQuantity(Number(query.value.quantity), query.value.quantity_unit) : '')
 
 async function selectCategory(category: { id: string }) {
-  await Promise.all([
-    reloadDictionaries(),
-    router.replace({ path: '/', query: { ...catalogRouteQuery.value, category_id: category.id } }),
-  ])
+  // On return from login, the first territory lookup can still be in flight.
+  await reloadDictionaries()
+  if (route.path === '/') {
+    await router.replace({ path: '/', query: { ...activeQuery.value, category_id: category.id } })
+  }
 }
 
 function applyFilters(next: CatalogFilters) {

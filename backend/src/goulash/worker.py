@@ -194,8 +194,8 @@ class Worker:
                 raise SourceError("discovery_not_supported", "The configured adapter has no discovery operation")
             client = DiscoveryPages(self.client_factory(source), lambda: self._renew(lease))
             seeds = (source.discovery_url,)
-            if source.code == PRODUCTCENTER_SPEC.code:
-                seeds = tuple(dict.fromkeys((*seeds, *self.productcenter_seeds)))
+            if source.code == PRODUCTCENTER_SPEC.code and self.productcenter_seeds:
+                seeds = tuple(dict.fromkeys(self.productcenter_seeds))
             if len(seeds) > MAX_DISCOVERY_SEEDS:
                 raise SourceError("discovery_limit", "Discovery exceeded its seed budget")
             seen = set()
@@ -294,7 +294,7 @@ class Worker:
             known = session.get(SourceBindingKey, (source.id, external_key))
             if known is not None:
                 # The weekly company job is responsible for known pages.
-                results.append(SourceResult(source.id, url=snapshot.page_url))
+                results.append(SourceResult(source.id, discovery_key=external_key, url=snapshot.page_url))
                 continue
             review = session.get(DedupReview, (source.id, external_key))
             confirmed = None
@@ -304,7 +304,7 @@ class Worker:
                 reason = review.reason if review is not None else matches.reason(snapshot)
                 if reason is not None:
                     record_review(session, source.id, external_key, reason)
-                    results.append(SourceResult(source.id, review_count=1, url=snapshot.page_url))
+                    results.append(SourceResult(source.id, review_count=1, discovery_key=external_key, url=snapshot.page_url))
                     continue
             try:
                 with session.begin_nested():
@@ -312,13 +312,13 @@ class Worker:
             except SourceError as exc:
                 if confirmed is None and exc.code == "identity_mismatch":
                     record_review(session, source.id, external_key, exc.code)
-                    results.append(SourceResult(source.id, review_count=1, url=snapshot.page_url))
+                    results.append(SourceResult(source.id, review_count=1, discovery_key=external_key, url=snapshot.page_url))
                 else:
                     failures.append(_failure(exc, snapshot.page_url))
                 continue
             matches.remember(imported.company_id, snapshot)
             results.append(SourceResult(
-                source.id, changed=imported.company_changed, url=snapshot.page_url,
+                source.id, changed=imported.company_changed, discovery_key=external_key, url=snapshot.page_url,
                 last_success_at=snapshot.observed_at,
                 new_company_ids=(imported.company_id,) if imported.company_created else (),
                 merged_company_ids=(imported.company_id,) if not imported.company_created and imported.binding_created else (),
@@ -328,6 +328,7 @@ class Worker:
                 retries.append(failure.retry_after)
             results.append(SourceResult(
                 source.id, failure.code, url=failure.url or source.discovery_url, http_status=failure.http_status,
+                retry_after=failure.retry_after,
             ))
         if not results:
             results.append(SourceResult(source.id, url=source.discovery_url))

@@ -6,7 +6,7 @@ from dataclasses import asdict, dataclass
 from decimal import Decimal
 from hashlib import sha256
 from typing import Protocol
-from uuid import UUID
+from uuid import UUID, uuid5
 
 from goulash.application import catalog
 from goulash.domain.eligibility import Eligibility, Territory, assess_zone
@@ -204,13 +204,14 @@ def _candidate(row: catalog.OfferRow, deliveries: tuple[Delivery, ...]) -> Candi
     packages = ()
     if weight is not None and weight.is_finite() and weight > 0:
         packages = (Package("bag", Quantity(weight, "kg")),)
-    # The catalog supplies a display label for the warehouse and a billing unit for the price.
+    # Published warehouse labels are local to an offer; equal labels cannot join shipments.
+    warehouse = (offer.warehouse or "").strip()
     return Candidate(
         offer_id=offer.id,
         supplier_id=row.supplier.id,
         product_id=row.product.id,
         category_id=row.product.category_id,
-        warehouse_id=None,
+        warehouse_id=str(uuid5(offer.id, warehouse)) if warehouse else None,
         sale_unit=None,
         packages=packages,
         minimum=_quantity(offer.minimum_order, _ITEM_UNITS),

@@ -21,7 +21,7 @@ from goulash.api.schemas.catalog import (
     CategoriesResponse,
     ErrorDetails,
     ErrorField,
-    OfferContext,
+    RouteQuery,
     SearchItem,
     SearchQuery,
     SearchResponse,
@@ -183,7 +183,7 @@ def search(
     },
 )
 def supplier(
-    id: UUID, query: Annotated[OfferContext, Query()], service: CatalogService,
+    id: UUID, query: Annotated[RouteQuery, Query()], service: CatalogService,
     buyer: OptionalBuyer, db: DB, request: Request, response: Response,
 ) -> SupplierCardResponse | RedirectResponse:
     response.headers.update(NO_STORE)

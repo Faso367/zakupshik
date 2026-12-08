@@ -196,9 +196,6 @@ class CatalogStore:
     def list_territories(self) -> list[Territory]:
         return list(self.session.scalars(select(Territory).order_by(Territory.code)))
 
-    def get_territory(self, code: str) -> Territory | None:
-        return self.session.scalar(select(Territory).where(Territory.code == code))
-
     def get_company(self, company_id: UUID) -> Company | None:
         """Read a published card with its products, offers, and visible conditions."""
         statement = (

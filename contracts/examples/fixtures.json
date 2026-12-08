@@ -34,7 +34,8 @@
       "author": null,
       "source_url": "https://a.example/flour/east",
       "updated_at": "2026-12-03T08:00:00Z",
-      "refresh_available": true
+      "refresh_available": true,
+      "direct_contacts": [{ "$ref": "#/contact_a" }]
     },
     "b": {
       "id": "30000000-0000-4000-8000-000000000002",

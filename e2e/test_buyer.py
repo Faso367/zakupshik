@@ -32,14 +32,17 @@ def test_e01_flour_order_to_contact(page: Page, demo_data: dict):
     row = supplier_row(page, a["name"])
     expect(row.get_by_text(re.compile(r"Мин\. партия\s*·\s*500\s*кг"))).to_be_visible()
     expect(row.get_by_text("Екатеринбург", exact=False)).to_be_visible()
-    expect(supplier_row(page, b["name"])).to_be_visible()
+    contact = demo_data["contact_a"]
+    expect(row.get_by_role("link", name=contact["value"])).to_have_attribute("href", contact["href"])
+    no_contact = supplier_row(page, b["name"])
+    expect(no_contact.get_by_text("Телефон и почта не указаны.")).to_be_visible()
+    expect(no_contact.get_by_role("link", name="Страница в источнике")).to_have_attribute("href", b["source_url"])
 
     open_supplier(page, a["name"])
     expect(page).to_have_url(re.compile(rf"/suppliers/{a['id']}(?:[?#]|$)"))
     east = page.get_by_role("region", name="Восточный", exact=True)
     expect(east.get_by_text(re.compile(r"500\s*кг")).first).to_be_visible()
     expect(east.get_by_text("Екатеринбург", exact=False).first).to_be_visible()
-    contact = demo_data["contact_a"]
     expect(page.get_by_role("link", name=re.compile(re.escape(contact["value"]))).first).to_have_attribute(
         "href", contact["href"],
     )
@@ -125,6 +128,10 @@ def test_e03_two_products_filter_compare_and_remove(page: Page, stand: Stand, de
 
     open_selection(page)
     group_a = selection_group(page, a)
+    contact = demo_data["contact_a"]
+    expect(group_a.get_by_role("article")).to_have_count(2)
+    for row in group_a.get_by_role("article").all():
+        expect(row.get_by_role("link", name=contact["value"])).to_have_attribute("href", contact["href"])
     expect(group_a.get_by_text(sugar, exact=True)).to_be_visible()
     filters = catalog_filter(page)
     filters.get_by_role("combobox", name="Категория товара", exact=True).select_option(label="Мука")
@@ -374,6 +381,9 @@ def test_e07_public_category_and_candidate_with_manual_zone(page: Page, new_cont
         dialog.get_by_role("button", name="Добавить", exact=True).click()
     assert created.value.status == 201
     expect(dialog).to_be_hidden(timeout=15000)
+    expect(page.get_by_role("spinbutton", name="Количество")).to_have_value("1")
+    expect(page.get_by_role("combobox", name="Город или регион доставки")).to_have_value("ekaterinburg")
+    expect(page).to_have_url(re.compile(r"[?&]quantity_unit=kg(?:&|$)"))
 
     boris = new_context().new_page()
     boris.goto("/")

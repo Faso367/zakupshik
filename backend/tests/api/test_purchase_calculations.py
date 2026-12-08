@@ -1,7 +1,6 @@
 """BZ04 via FastAPI and PostgreSQL, including buyer isolation and concurrent edits."""
 
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import replace
 from threading import Barrier, Event
 from uuid import UUID, uuid4
 
@@ -158,7 +157,7 @@ def test_offer_to_item_and_shipment_quotes_then_delete(app, catalog_records, tes
         _assert_error(client.get(path + "/calculation"), 409, "calculation_stale")
         restored = _calculate(client, path, headers, 5)["variants"][0]["shipments"][0]
         assert restored["method"] == "supplier" and restored["cost"]["amount"] is None
-        assert "warehouse_unknown" in restored["reasons"]
+        assert "warehouse_unknown" not in restored["reasons"]
         assert restored["arrives_by"] is None and not restored["quote_saved"]
 
 
@@ -270,19 +269,7 @@ def test_calculation_does_not_hold_write_lock_and_cannot_save_after_an_edit(app,
         _assert_error(first.get(path + "/calculation"), 404, "not_found")
 
 
-def test_verified_warehouse_allows_full_estimate_with_confirmed_pack_rate(app, catalog_records, monkeypatch):
-    load = purchase.load_purchase_candidates
-
-    def with_verified_warehouse(*args, **kwargs):
-        source = load(*args, **kwargs)
-        return replace(source, candidates_by_item={
-            item_id: tuple(replace(candidate, warehouse_id="verified-test-east") for candidate in candidates)
-            for item_id, candidates in source.candidates_by_item.items()
-        })
-
-    # This fixture supplies a verified warehouse identity through the catalog
-    # boundary. The current published catalog only supplies a display label.
-    monkeypatch.setattr(purchase, "load_purchase_candidates", with_verified_warehouse)
+def test_catalog_warehouse_allows_full_estimate_with_confirmed_pack_rate(app, catalog_records, test_engine):
     with TestClient(app) as client:
         headers = _login(client, catalog_records, "anna")
         path, _ = _create(client, headers, catalog_records, one_item=True)
@@ -315,3 +302,20 @@ def test_verified_warehouse_allows_full_estimate_with_confirmed_pack_rate(app, c
         (finished,) = estimate["variants"]
         assert finished["status"] == "complete" and estimate["best_variant_id"] == finished["id"]
         assert finished["total"] == {"amount": "6670", "currency": "RUB"}
+        with Session(test_engine) as db:
+            db.get(Offer, UUID(catalog_records["offer"])).warehouse = "Западный"
+            db.commit()
+        moved = _calculate(client, path, headers, 4)
+        assert not moved["variants"]
+        assert {line["id"], variant["shipments"][0]["id"], target} == set(moved["unmatched_quote_target_ids"])
+        response = _put(
+            client, path, headers, moved, moved["item_issues"][0]["quote_target_id"],
+            kind="offer", sale_unit="bag", stock="4",
+            packages=[{"unit": "bag", "content": {"value": "25", "unit": "kg"}}],
+        )
+        assert response.status_code == 200
+        fresh = _calculate(client, path, headers, 5)
+        (new_variant,) = fresh["variants"]
+        assert not new_variant["allocations"][0]["quote_saved"]
+        assert not new_variant["shipments"][0]["quote_saved"]
+        assert new_variant["total"] is None and fresh["best_variant_id"] is None

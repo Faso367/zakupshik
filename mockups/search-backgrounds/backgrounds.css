@@ -1,0 +1,21 @@
+[data-background="wheat"] { --paper: 229 239 221; --picture: url("images/wheat.webp"); }
+[data-background="forest"] { --paper: 225 239 234; --picture: url("images/forest.webp"); }
+[data-background="oranges"] { --paper: 230 239 229; --picture: url("images/oranges.webp"); }
+[data-background="tomatoes"] { --paper: 243 231 225; --picture: url("images/tomatoes.webp"); }
+[data-background="fields"] { --paper: 246 235 214; --picture: url("images/fields.webp"); }
+
+[data-background] .goods.route .routeIntro {
+  background-color: rgb(var(--paper));
+  background-image: linear-gradient(0deg, rgb(var(--paper) / .86), rgb(var(--paper) / .82) 39%, rgb(var(--paper) / .04) 66%), var(--picture);
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 100% auto;
+  background-position: center, right 45%;
+}
+@container (max-width: 850px) {
+  [data-background] .goods.route .routeIntro {
+    background-image: linear-gradient(90deg, rgb(var(--paper) / .78), rgb(var(--paper) / .62) 55%, rgb(var(--paper) / .5) 100%),
+      linear-gradient(0deg, rgb(var(--paper)) 49%, rgb(var(--paper) / .12) 87%), var(--picture);
+    background-size: 100% 100%, 100% 100%, max(100%, 660px) auto;
+    background-position: center, center, 74% top;
+  }
+}

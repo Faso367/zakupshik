@@ -6,7 +6,6 @@ import { communityErrorMessage, communityFields } from '../../utils/communityFor
 import type { components } from '../../api/generated/schema'
 
 const props = defineProps<{ supplierId: string }>()
-const emit = defineEmits<{ 'count-change': [count: number]; posted: [count: number] }>()
 const community = useCommunity()
 const { authorKey, changing } = useSession()
 const id = useId()
@@ -43,7 +42,6 @@ async function load(supplierId: string) {
     if (request.signal.aborted) return
     comments.value = result.comments
     count.value = result.count
-    emit('count-change', result.count)
   } catch (failure) {
     if (!request.signal.aborted) readError.value = communityErrorMessage(failure, 'Не удалось загрузить комментарии.')
   } finally {
@@ -82,8 +80,6 @@ async function submit() {
     count.value = result.count
     text.value = ''
     announcement.value = 'Комментарий добавлен.'
-    emit('count-change', result.count)
-    emit('posted', result.count)
   } catch (failure) {
     if (signal.aborted) return
     postError.value = failure

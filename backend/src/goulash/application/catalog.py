@@ -1,7 +1,7 @@
 """Use the same offer facts for public search, cards, and private selections."""
 
 from collections.abc import Iterable, Mapping, Set
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from decimal import Decimal
 from enum import StrEnum
@@ -93,6 +93,7 @@ class Supplier:
     source_url: str | None
     updated_at: datetime | None
     refresh_available: bool
+    direct_contacts: tuple[Contact, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -363,7 +364,14 @@ def evaluate_offer(
     contact_status: ContactStatus | None = None,
     selected: bool | None = None,
 ) -> EvaluatedOffer:
-    return _evaluate_routes(row, filters, contact_status, selected)[0]
+    candidates = _evaluate_routes(row, filters, contact_status, selected)
+    for candidate in candidates:
+        if _matches_route(candidate, filters):
+            return candidate
+    # A full card also shows products outside the search, with their ordinary route.
+    if filters.delivery == DeliveryFilter.PICKUP:
+        return _evaluate_routes(row, replace(filters, delivery=None), contact_status, selected)[0]
+    return candidates[0]
 
 
 def _filtered_offer(

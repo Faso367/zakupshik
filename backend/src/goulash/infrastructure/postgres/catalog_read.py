@@ -206,22 +206,26 @@ def _company_summary(
     )
     primary = success or min(bindings, key=lambda binding: binding.current_url, default=None)
     candidate = next(iter(candidates), None)
+    records = sorted(
+        company.contacts,
+        key=lambda rec: (rec.kind not in ("email", "phone", "form"), rec.kind, rec.value,
+                         rec.source_url is None, rec.source_url or "", rec.id),
+    )
+    contacts = {}
+    for record in records:
+        if contact := catalog_contact(record):
+            contacts.setdefault((contact.kind, contact.href or contact.value), contact)
     supplier = catalog.Supplier(
         company.id, company.name, company.verification_status,
         authors.get(candidate.author_id) if candidate is not None else None,
         primary.current_url if primary else candidate.submitted_url if candidate is not None else None,
         success.last_success_at if success else None,
-        refresh_available,
+        refresh_available, tuple(c for c in contacts.values() if c.kind in ("phone", "email")),
     )
-    contacts = sorted(
-        company.contacts,
-        key=lambda contact: (contact.kind not in ("email", "phone", "form"), contact.kind, contact.value),
-    )
-    contact = next((item for record in contacts if (item := catalog_contact(record)) is not None), None)
     authors_by_offer = {}
     for entry in candidates:
         authors_by_offer.setdefault(entry.offer_id, authors.get(entry.author_id))
-    return CompanySummary(supplier, contact, count, authors_by_offer)
+    return CompanySummary(supplier, next(iter(contacts.values()), None), count, authors_by_offer)
 
 
 def catalog_contact(record: db.Contact) -> catalog.Contact | None:

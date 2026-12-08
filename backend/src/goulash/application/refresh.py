@@ -55,6 +55,7 @@ class SourceResult:
     http_status: int | None = None
     facts: tuple[FactOutcome, ...] = ()
     retry_after: timedelta | None = None
+    discovery_key: str | None = None
 
 
 @dataclass(frozen=True)

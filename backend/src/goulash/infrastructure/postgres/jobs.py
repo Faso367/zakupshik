@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from collections.abc import Iterable, Sequence
+from dataclasses import replace
 from datetime import datetime, timedelta
 from math import ceil
 from uuid import UUID, uuid4
@@ -51,6 +52,7 @@ def _source_target(source: Source, discovery_url: str | None = None) -> SourceTa
 def _result_json(result: SourceResult) -> dict:
     return {
         "target_id": str(result.target_id),
+        **({"discovery_key": result.discovery_key} if result.discovery_key is not None else {}),
         "error": result.error,
         "changed": result.changed,
         "new_company_ids": [str(company_id) for company_id in result.new_company_ids],
@@ -138,6 +140,7 @@ def _source_result(data: dict) -> SourceResult:
             for fact in data.get("facts", ())
         ),
         timedelta(seconds=retry_after) if retry_after is not None else None,
+        discovery_key=data.get("discovery_key"),
     )
 
 
@@ -229,12 +232,38 @@ class PostgresRefreshJobs:
         ).all()
         return self._combine_attempts(job, attempts)
 
+    @staticmethod
+    def _combine_discovery(
+        previous: tuple[SourceResult, ...], current: tuple[SourceResult, ...],
+    ) -> tuple[SourceResult, ...]:
+        # Each retry walks the current listing again. Keep committed discoveries
+        # and review counts, but report errors from the latest walk only.
+        if not previous:
+            return current
+        profiles = {row.discovery_key or row.url: row for row in previous if row.error is None}
+        errors = []
+        for row in current:
+            if row.error:
+                errors.append(row)
+                continue
+            key = row.discovery_key or row.url
+            older = profiles.get(key)
+            if older is not None:
+                row = replace(
+                    row, changed=older.changed or row.changed,
+                    new_company_ids=tuple(dict.fromkeys(older.new_company_ids + row.new_company_ids)),
+                    merged_company_ids=tuple(dict.fromkeys(older.merged_company_ids + row.merged_company_ids)),
+                    review_count=max(older.review_count, row.review_count),
+                    last_success_at=row.last_success_at or older.last_success_at,
+                )
+            profiles[key] = row
+        return (*profiles.values(), *errors)
+
     def _combine_attempts(self, job: RefreshJob, attempts: Sequence[list[dict]]) -> tuple[SourceResult, ...]:
-        if job.kind == JobKind.DISCOVERY:
-            return tuple(_source_result(row) for row in (attempts[-1] if attempts else []))
+        combine = self._combine_discovery if job.kind == JobKind.DISCOVERY else self._combine
         combined = ()
         for attempt in attempts:
-            combined = self._combine(combined, tuple(_source_result(row) for row in attempt))
+            combined = combine(combined, tuple(_source_result(row) for row in attempt))
         return combined
 
     def status(self, job: RefreshJob) -> JobStatus:
@@ -397,7 +426,8 @@ class PostgresRefreshJobs:
         error: str | None = None,
     ) -> JobState:
         now = self.now()
-        combined = self._combine(self._results(job), results) if job.kind == JobKind.REFRESH else results
+        combine = self._combine_discovery if job.kind == JobKind.DISCOVERY else self._combine
+        combined = combine(self._results(job), results)
         success_count = sum(result.error is None for result in combined)
         state = JobState.FAILED
         if combined and success_count == len(combined):
@@ -410,7 +440,7 @@ class PostgresRefreshJobs:
         job.active_token = job.lease_expires_at = None
         retryable = (
             any(result.retry_after is not None for result in results)
-            if job.kind == JobKind.REFRESH else state == JobState.FAILED
+            if job.kind == JobKind.REFRESH else (success_count == 0 or any(row.http_status == 429 for row in results))
         )
         if retryable and retry_delay is not None and job.attempt_count < self.max_attempts:
             attempt.state = "retry"

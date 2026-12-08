@@ -1,13 +1,16 @@
 """The production discovery adapter shares its bounded HTTP responses with the import."""
 
 from collections import Counter
+from datetime import UTC, datetime, timedelta
 from email.message import Message
 
 import sqlalchemy as sa
 
+from goulash.application.import_catalog import Page, SourceError
 from goulash.application.refresh import JobState
 from goulash.bootstrap import create_session_factory
 from goulash.infrastructure.postgres.catalog_models import Company, SourceBinding
+from goulash.infrastructure.postgres.jobs_models import RefreshJob, WeeklyDiscoverySource
 from goulash.infrastructure.postgres.weekly import PostgresWeeklyRuns, configure_discovery
 from goulash.infrastructure.sources.productcenter import HOST, SPEC
 from goulash.worker import Worker, _default_client
@@ -99,3 +102,49 @@ def test_productcenter_scans_more_than_100_profiles_with_default_bounded_client(
     assert hits["/robots.txt"] == 1
     assert hits["/producers/101/canonical"] == 0
     assert max(hits.values()) == 1
+
+
+def test_changed_seeds_and_partial_429_resume_without_losing_imports(test_engine):
+    sessions = create_session_factory(test_engine)
+    base = f"https://{HOST}"
+    seeds = tuple(f"{base}/producers/r-test-{i}/{FOOD}" for i in range(1, 7))
+    old = f"{base}/producers/r-old-9/{FOOD}"
+    calls = Counter()
+
+    class Pages:
+        def fetch(self, url):
+            calls[url] += 1
+            if url == seeds[1] and calls[url] == 1:
+                raise SourceError("http_status", "Rate limited", http_status=429, retry_after=timedelta(seconds=120))
+            if url in seeds:
+                body = _listing([101, 107] if url == seeds[0] else [101 + seeds.index(url)])
+            else:
+                producer = int(url.split("/")[-2])
+                body = _profile(producer, f"/producers/{producer}/canonical")
+                if producer == 107:
+                    body = body.replace("Поставщик 107", "Поставщик 101")
+            return Page(url, body.encode(), datetime.now(UTC))
+
+    with sessions.begin() as session:
+        configure_discovery(session, SPEC, old)
+        configure_discovery(session, SPEC, seeds[0])
+        assert session.scalar(sa.select(WeeklyDiscoverySource.url)) == seeds[0]
+        run_id = PostgresWeeklyRuns(session).start().id
+    worker = Worker(sessions, productcenter_seeds=seeds, client_factory=lambda _: Pages())
+    assert worker.run_once()
+    assert not worker.run_once()
+    assert calls[seeds[2]] == 0
+    with sessions.begin() as session:
+        job = session.scalars(sa.select(RefreshJob)).one()
+        assert job.state == JobState.QUEUED
+        assert job.available_at >= job.started_at + timedelta(seconds=120)
+        assert session.scalar(sa.select(sa.func.count()).select_from(Company)) == 1
+        job.available_at = sa.func.clock_timestamp()
+    assert worker.run_once()
+    with sessions() as session:
+        run = PostgresWeeklyRuns(session).get(run_id)
+        assert run.state == JobState.SUCCEEDED and run.summary["source_errors"] == []
+        assert run.summary["new_companies"] == len(seeds)
+        assert run.summary["review_count"] == 1
+        assert session.scalar(sa.select(sa.func.count()).select_from(Company)) == len(seeds)
+    assert calls[old] == 0

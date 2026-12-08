@@ -5,7 +5,7 @@ import {
   estimateCost, estimateMethods, estimateMoney, estimatePrice, estimateQuantity, estimateVat,
 } from '../../composables/usePurchaseEstimateDisplay'
 import { catalogDate } from '../../utils/catalogDisplay'
-import PurchaseContacts from './PurchaseContacts.vue'
+import SupplierContacts from '../catalog/SupplierContacts.vue'
 import PurchaseVariantCard from './PurchaseVariantCard.vue'
 
 const props = defineProps<{ variant: PurchaseVariant }>()
@@ -46,7 +46,7 @@ const supplierLabel = computed(() => {
           </div>
           <p v-if="shipment.warehouse">Склад · {{ shipment.warehouse }}</p>
           <p v-if="shipment.arrives_by">Доставка до {{ catalogDate(shipment.arrives_by) }}</p>
-          <PurchaseContacts :contacts="shipment.contacts" />
+          <SupplierContacts :contacts="shipment.contacts" />
         </section>
       </section>
     </PurchaseVariantCard>

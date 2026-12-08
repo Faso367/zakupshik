@@ -7,6 +7,7 @@ import { catalogOriginId, catalogSupplierLink, type CatalogAction, type CatalogO
 import DeliveryTerms from '~/components/delivery/DeliveryTerms.vue'
 import OfferActions from '~/components/selection/OfferActions.vue'
 import CatalogProvenance from './CatalogProvenance.vue'
+import SupplierContacts from './SupplierContacts.vue'
 
 type Item = components['schemas']['SearchItem']
 const props = defineProps<{
@@ -48,6 +49,7 @@ function remember(event: MouseEvent, action: CatalogAction) {
             :to="to('card')" @click="remember($event, 'card')"
           >{{ item.supplier.name }}</NuxtLink>
           <small>{{ offerName }}</small>
+          <SupplierContacts compact :contacts="item.supplier.direct_contacts" :contact="item.contact" :source-url="item.supplier.source_url" />
         </div>
       </div>
       <div class="rowShipping">

@@ -1,5 +1,6 @@
 """Public catalog wire types and query vocabulary, also used by selections."""
 
+from dataclasses import replace
 from datetime import UTC, datetime
 from decimal import Decimal
 from enum import StrEnum
@@ -43,22 +44,12 @@ class OfferContext(BaseModel):
         )
 
 
-class CatalogQuery(OfferContext):
-    category_id: UUID | None = None
+class RouteQuery(OfferContext):
     max_minimum: Nonnegative | None = None
     minimum_unit: Unit | None = None
-    max_price: Nonnegative | None = Field(default=None, description="Maximum published price in RUB/kg.")
-    price_known: bool | None = None
-    price_kind: PriceKind | None = None
-    documents: catalog.DocumentsFilter | None = None
     confirmed_delivery: bool | None = None
     delivery: catalog.DeliveryFilter | None = None
     max_free_delivery: Nonnegative | None = Field(default=None, description="Maximum free delivery threshold in RUB.")
-    work_area_code: TerritoryCode | None = None
-    work_area_known: bool | None = None
-    has_comments: bool | None = None
-    contact_status: ContactStatus | None = None
-    wholesale: bool | None = None
 
     @model_validator(mode="after")
     def check_filter_pairs(self):
@@ -73,26 +64,45 @@ class CatalogQuery(OfferContext):
 
     def to_filters(self, service: catalog.Catalog) -> catalog.CatalogFilters:
         context = super().to_filters(service)
-        try:
-            work_area = service.resolve_territory(self.work_area_code)
-        except catalog.UnknownTerritory as error:
-            raise catalog.UnknownTerritory(str(error), "work_area_code") from error
         delivery = self.delivery
         if self.confirmed_delivery is True:
             delivery = catalog.DeliveryFilter.CONFIRMED
         elif self.confirmed_delivery is False:
             delivery = catalog.DeliveryFilter.UNKNOWN
         return catalog.CatalogFilters(
-            category_id=self.category_id,
             territory=context.territory,
             order=context.order,
             max_minimum=Quantity(self.max_minimum, self.minimum_unit) if self.max_minimum is not None else None,
+            delivery=delivery,
+            max_free_delivery=Quantity(self.max_free_delivery, Unit.RUB) if self.max_free_delivery is not None else None,
+        )
+
+
+class CatalogQuery(RouteQuery):
+    category_id: UUID | None = None
+    max_price: Nonnegative | None = Field(default=None, description="Maximum published price in RUB/kg.")
+    price_known: bool | None = None
+    price_kind: PriceKind | None = None
+    documents: catalog.DocumentsFilter | None = None
+    work_area_code: TerritoryCode | None = None
+    work_area_known: bool | None = None
+    has_comments: bool | None = None
+    contact_status: ContactStatus | None = None
+    wholesale: bool | None = None
+
+    def to_filters(self, service: catalog.Catalog) -> catalog.CatalogFilters:
+        context = super().to_filters(service)
+        try:
+            work_area = service.resolve_territory(self.work_area_code)
+        except catalog.UnknownTerritory as error:
+            raise catalog.UnknownTerritory(str(error), "work_area_code") from error
+        return replace(
+            context,
+            category_id=self.category_id,
             max_price=Price(PriceKind.FIXED, self.max_price, "RUB", Unit.KG) if self.max_price is not None else None,
             price_known=self.price_known,
             price_kind=self.price_kind,
             documents=self.documents,
-            delivery=delivery,
-            max_free_delivery=Quantity(self.max_free_delivery, Unit.RUB) if self.max_free_delivery is not None else None,
             work_area=work_area,
             work_area_known=self.work_area_known,
             has_comments=self.has_comments,
@@ -178,6 +188,9 @@ class SupplierResponse(WireModel):
     source_url: str | None
     updated_at: UtcDateTime | None
     refresh_available: bool
+    direct_contacts: tuple[ContactResponse, ...] = Field(
+        default_factory=tuple, exclude_if=lambda value: not value, description="Published phone numbers and email addresses.",
+    )
 
 
 class ProductResponse(WireModel):

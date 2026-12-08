@@ -76,7 +76,7 @@ export function normalizeFilters(filters: CatalogFilters): CatalogFilters {
     price_kind: filters.price_kind || undefined,
     documents: filters.documents || undefined,
     delivery,
-    max_free_delivery: decimalValue(filters.max_free_delivery),
+    max_free_delivery: delivery === 'pickup' ? undefined : decimalValue(filters.max_free_delivery),
     work_area_code: filters.work_area_code || undefined,
     work_area_known: filters.work_area_code ? undefined : filters.work_area_known ?? undefined,
     has_comments: filters.has_comments ?? undefined,
@@ -135,5 +135,5 @@ export function countFilters(filters: CatalogFilters): number {
 }
 
 export function toggleQuickDelivery(filters: CatalogFilters, delivery: QuickDelivery): CatalogFilters {
-  return { ...filters, delivery: filters.delivery === delivery ? undefined : delivery, confirmed_delivery: undefined }
+  return normalizeFilters({ ...filters, delivery: filters.delivery === delivery ? undefined : delivery, confirmed_delivery: undefined })
 }

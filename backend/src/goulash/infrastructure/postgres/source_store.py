@@ -94,6 +94,11 @@ class SourceStore:
 
         metadata_changed = False
         if snapshot.offer_binding_key is None:
+            if not offer_created:
+                category_id = self._category(snapshot.category_name)
+                if offer.category_id != category_id:
+                    offer.category_id = category_id
+                    metadata_changed = True
             if company.name != snapshot.company_name:
                 company.name = snapshot.company_name
                 metadata_changed = True

@@ -3,6 +3,12 @@
 import re
 from urllib.parse import parse_qs, urlencode, urlsplit
 
+from uuid import UUID
+
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
+from goulash.infrastructure.postgres.catalog_models import DeliveryRule, Fact
+
 from playwright.sync_api import Page, Response, expect
 
 from e2e.stand import Stand
@@ -68,6 +74,48 @@ def test_quick_search_region_then_quantity_and_unit(page: Page):
     expect(unit).to_have_value("kg")
     expect(amount).to_have_value("500")
     expect(region).to_have_value("any")
+
+
+def test_incomplete_quantity_retains_applied_amount_on_region_change(page: Page):
+    page.goto("/")
+    amount = page.get_by_role("spinbutton", name="Количество")
+    with page.expect_response(lambda r: catalog_response(r) and "quantity=500" in r.url):
+        amount.fill("500")
+    amount.press("End")
+    amount.press("e")
+    assert amount.evaluate("field => field.validity.badInput")
+    with page.expect_response(catalog_response) as changed:
+        page.get_by_role("combobox", name="Город или регион доставки").select_option("any")
+    assert parse_qs(urlsplit(changed.value.url).query)["quantity"] == ["500"]
+
+
+def test_pickup_route_survives_opening_supplier(page: Page, stand: Stand, demo_data: dict):
+    offer_id = demo_data["offers"]["a_east"]["id"]
+    engine = create_engine(stand.database_url)
+    try:
+        with Session(engine) as db, db.begin():
+            rule = DeliveryRule(offer_id=UUID(offer_id), method="pickup")
+            db.add(rule)
+            db.flush()
+            db.add(Fact(offer_id=rule.offer_id, delivery_rule_id=rule.id, kind="pickup_minimum",
+                        value={"value": 150, "unit": "kg"}))
+    finally:
+        engine.dispose()
+    params = {"category_id": demo_data["categories"]["flour"]["id"], "delivery": "pickup",
+              "territory_code": "ekaterinburg", "max_free_delivery": "1000"}
+    with page.expect_response(catalog_response) as search_result:
+        page.goto("/?" + urlencode(params))
+    assert "max_free_delivery" not in parse_qs(urlsplit(search_result.value.url).query)
+    link = page.locator(f"#delivery-link-{offer_id}")
+    expect(link).to_contain_text("Самовывоз")
+    with page.expect_response(lambda r: urlsplit(r.url).path == "/api/suppliers/" + demo_data["suppliers"]["a"]["id"]) as card:
+        link.click()
+    offers = [row["offer"] for product in card.value.json()["products"] for row in product["offers"]]
+    selected = next(offer for offer in offers if offer["id"] == offer_id)
+    assert selected["delivery"]["method"] == "pickup"
+    assert selected["minimum_order"]["value"] == 150
+    assert any(option["method"] == "supplier" for option in selected["delivery_options"])
+    expect(page.locator(f'section[aria-labelledby="delivery-{offer_id}"] p').first).to_have_text("Самовывоз")
 
 
 def contact_filtered_response(response: Response) -> bool:

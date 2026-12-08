@@ -35,7 +35,7 @@ describe('URL-фильтры каталога и подборки', () => {
     const draft = readFilters({ confirmed_delivery: 'true', max_free_delivery: '9000', has_comments: 'false' }, 'catalog')
     expect(draft.delivery).toBe('confirmed')
     const pickup = toggleQuickDelivery(draft, 'pickup')
-    expect(pickup).toMatchObject({ delivery: 'pickup', max_free_delivery: '9000', has_comments: false })
+    expect(pickup).toMatchObject({ delivery: 'pickup', max_free_delivery: undefined, has_comments: false })
     expect(countFilters(pickup)).toBe(2)
     expect(toggleQuickDelivery(pickup, 'pickup').delivery).toBeUndefined()
   })

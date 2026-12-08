@@ -1,0 +1,16 @@
+[Unit]
+Description=Goulash catalog and purchase API
+After=postgresql.service
+
+[Service]
+Type=exec
+User=goulash
+Group=goulash
+WorkingDirectory=/opt/goulash/backend
+EnvironmentFile=/etc/goulash/backend.env
+ExecStart=/opt/goulash/backend/.venv/bin/uvicorn goulash.main:create_app --factory --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

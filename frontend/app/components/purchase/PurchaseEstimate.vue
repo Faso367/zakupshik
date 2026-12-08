@@ -3,7 +3,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import type { components } from '../../api/generated/schema'
 import { estimateMoney, estimateQuantity, estimateReasons } from '../../composables/usePurchaseEstimateDisplay'
 import { catalogSupplierLink } from '../../utils/catalogRoute'
-import PurchaseContacts from './PurchaseContacts.vue'
+import SupplierContacts from '../catalog/SupplierContacts.vue'
 import PurchaseEstimateLines from './PurchaseEstimateLines.vue'
 import PurchaseEstimateShipments from './PurchaseEstimateShipments.vue'
 import PurchaseOfferQuoteEditor, { type OfferQuoteValues } from './PurchaseOfferQuoteEditor.vue'
@@ -166,7 +166,7 @@ function confirmVariant(variant: Schema['PurchaseVariant']) {
         <p v-for="(row, index) in reasons" :key="index">
           {{ estimateReasons[row.reason] }} <span v-if="row.limit">{{ estimateQuantity(row.limit.value, row.limit.unit) }}</span>
         </p>
-        <PurchaseContacts v-if="issue.supplier_id" :contacts="issue.contacts" />
+        <SupplierContacts v-if="issue.supplier_id" :contacts="issue.contacts" />
         <NuxtLink v-if="issue.supplier_id && issue.offer_id" :to="catalogSupplierLink(issue.supplier_id, issue.offer_id, {}, 'delivery')">
           Доставка и склад
         </NuxtLink>

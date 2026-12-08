@@ -92,7 +92,8 @@ def test_postgres_catalog_retains_offer_details_when_sale_unit_blocks_allocation
         imported.offer_id, imported.company_id, imported.supplier_product_id, category.category_id,
     )
     assert result.offers_by_id[candidate.offer_id].offer.warehouse == "Восточный"
-    assert candidate.warehouse_id is candidate.stock is candidate.sale_unit is candidate.sale_step is None
+    assert candidate.warehouse_id is not None
+    assert candidate.stock is candidate.sale_unit is candidate.sale_step is None
     assert candidate.minimum == Quantity(Decimal("2"), "bag")
     assert candidate.packages == (Package("bag", Quantity(Decimal("25"), "kg")),)
     assert candidate.price.kind == PriceKind.RANGE

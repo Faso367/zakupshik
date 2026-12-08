@@ -4651,6 +4651,14 @@
               }
             ]
           },
+          "direct_contacts": {
+            "description": "Published phone numbers and email addresses.",
+            "items": {
+              "$ref": "#/components/schemas/ContactResponse"
+            },
+            "title": "Direct Contacts",
+            "type": "array"
+          },
           "id": {
             "format": "uuid",
             "title": "Id",
@@ -7776,23 +7784,6 @@
           },
           {
             "in": "query",
-            "name": "category_id",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "format": "uuid",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Category Id"
-            }
-          },
-          {
-            "in": "query",
             "name": "max_minimum",
             "required": false,
             "schema": {
@@ -7825,6 +7816,77 @@
                 }
               ],
               "title": "Minimum Unit"
+            }
+          },
+          {
+            "in": "query",
+            "name": "confirmed_delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Confirmed Delivery"
+            }
+          },
+          {
+            "in": "query",
+            "name": "delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/DeliveryFilter"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Delivery"
+            }
+          },
+          {
+            "description": "Maximum free delivery threshold in RUB.",
+            "in": "query",
+            "name": "max_free_delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Maximum free delivery threshold in RUB.",
+              "title": "Max Free Delivery"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category Id"
             }
           },
           {
@@ -7895,60 +7957,6 @@
                 }
               ],
               "title": "Documents"
-            }
-          },
-          {
-            "in": "query",
-            "name": "confirmed_delivery",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Confirmed Delivery"
-            }
-          },
-          {
-            "in": "query",
-            "name": "delivery",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "$ref": "#/components/schemas/DeliveryFilter"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Delivery"
-            }
-          },
-          {
-            "description": "Maximum free delivery threshold in RUB.",
-            "in": "query",
-            "name": "max_free_delivery",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "minimum": 0.0,
-                  "type": "number"
-                },
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Maximum free delivery threshold in RUB.",
-              "title": "Max Free Delivery"
             }
           },
           {
@@ -8183,23 +8191,6 @@
           },
           {
             "in": "query",
-            "name": "category_id",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "format": "uuid",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Category Id"
-            }
-          },
-          {
-            "in": "query",
             "name": "max_minimum",
             "required": false,
             "schema": {
@@ -8232,6 +8223,77 @@
                 }
               ],
               "title": "Minimum Unit"
+            }
+          },
+          {
+            "in": "query",
+            "name": "confirmed_delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Confirmed Delivery"
+            }
+          },
+          {
+            "in": "query",
+            "name": "delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/DeliveryFilter"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Delivery"
+            }
+          },
+          {
+            "description": "Maximum free delivery threshold in RUB.",
+            "in": "query",
+            "name": "max_free_delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Maximum free delivery threshold in RUB.",
+              "title": "Max Free Delivery"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category Id"
             }
           },
           {
@@ -8302,60 +8364,6 @@
                 }
               ],
               "title": "Documents"
-            }
-          },
-          {
-            "in": "query",
-            "name": "confirmed_delivery",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Confirmed Delivery"
-            }
-          },
-          {
-            "in": "query",
-            "name": "delivery",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "$ref": "#/components/schemas/DeliveryFilter"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Delivery"
-            }
-          },
-          {
-            "description": "Maximum free delivery threshold in RUB.",
-            "in": "query",
-            "name": "max_free_delivery",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "minimum": 0.0,
-                  "type": "number"
-                },
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Maximum free delivery threshold in RUB.",
-              "title": "Max Free Delivery"
             }
           },
           {
@@ -8600,23 +8608,6 @@
           },
           {
             "in": "query",
-            "name": "category_id",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "format": "uuid",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Category Id"
-            }
-          },
-          {
-            "in": "query",
             "name": "max_minimum",
             "required": false,
             "schema": {
@@ -8649,6 +8640,77 @@
                 }
               ],
               "title": "Minimum Unit"
+            }
+          },
+          {
+            "in": "query",
+            "name": "confirmed_delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Confirmed Delivery"
+            }
+          },
+          {
+            "in": "query",
+            "name": "delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/DeliveryFilter"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Delivery"
+            }
+          },
+          {
+            "description": "Maximum free delivery threshold in RUB.",
+            "in": "query",
+            "name": "max_free_delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Maximum free delivery threshold in RUB.",
+              "title": "Max Free Delivery"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category Id"
             }
           },
           {
@@ -8719,60 +8781,6 @@
                 }
               ],
               "title": "Documents"
-            }
-          },
-          {
-            "in": "query",
-            "name": "confirmed_delivery",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Confirmed Delivery"
-            }
-          },
-          {
-            "in": "query",
-            "name": "delivery",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "$ref": "#/components/schemas/DeliveryFilter"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Delivery"
-            }
-          },
-          {
-            "description": "Maximum free delivery threshold in RUB.",
-            "in": "query",
-            "name": "max_free_delivery",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "minimum": 0.0,
-                  "type": "number"
-                },
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Maximum free delivery threshold in RUB.",
-              "title": "Max Free Delivery"
             }
           },
           {
@@ -9054,23 +9062,6 @@
           },
           {
             "in": "query",
-            "name": "category_id",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "format": "uuid",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Category Id"
-            }
-          },
-          {
-            "in": "query",
             "name": "max_minimum",
             "required": false,
             "schema": {
@@ -9103,6 +9094,77 @@
                 }
               ],
               "title": "Minimum Unit"
+            }
+          },
+          {
+            "in": "query",
+            "name": "confirmed_delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Confirmed Delivery"
+            }
+          },
+          {
+            "in": "query",
+            "name": "delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/DeliveryFilter"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Delivery"
+            }
+          },
+          {
+            "description": "Maximum free delivery threshold in RUB.",
+            "in": "query",
+            "name": "max_free_delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Maximum free delivery threshold in RUB.",
+              "title": "Max Free Delivery"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category Id"
             }
           },
           {
@@ -9173,60 +9235,6 @@
                 }
               ],
               "title": "Documents"
-            }
-          },
-          {
-            "in": "query",
-            "name": "confirmed_delivery",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Confirmed Delivery"
-            }
-          },
-          {
-            "in": "query",
-            "name": "delivery",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "$ref": "#/components/schemas/DeliveryFilter"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Delivery"
-            }
-          },
-          {
-            "description": "Maximum free delivery threshold in RUB.",
-            "in": "query",
-            "name": "max_free_delivery",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "minimum": 0.0,
-                  "type": "number"
-                },
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Maximum free delivery threshold in RUB.",
-              "title": "Max Free Delivery"
             }
           },
           {
@@ -10325,16 +10333,6 @@
           },
           {
             "in": "query",
-            "name": "category_id",
-            "required": true,
-            "schema": {
-              "format": "uuid",
-              "title": "Category Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
             "name": "max_minimum",
             "required": false,
             "schema": {
@@ -10367,6 +10365,70 @@
                 }
               ],
               "title": "Minimum Unit"
+            }
+          },
+          {
+            "in": "query",
+            "name": "confirmed_delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Confirmed Delivery"
+            }
+          },
+          {
+            "in": "query",
+            "name": "delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/DeliveryFilter"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Delivery"
+            }
+          },
+          {
+            "description": "Maximum free delivery threshold in RUB.",
+            "in": "query",
+            "name": "max_free_delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Maximum free delivery threshold in RUB.",
+              "title": "Max Free Delivery"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Category Id",
+              "type": "string"
             }
           },
           {
@@ -10437,60 +10499,6 @@
                 }
               ],
               "title": "Documents"
-            }
-          },
-          {
-            "in": "query",
-            "name": "confirmed_delivery",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Confirmed Delivery"
-            }
-          },
-          {
-            "in": "query",
-            "name": "delivery",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "$ref": "#/components/schemas/DeliveryFilter"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Delivery"
-            }
-          },
-          {
-            "description": "Maximum free delivery threshold in RUB.",
-            "in": "query",
-            "name": "max_free_delivery",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "minimum": 0.0,
-                  "type": "number"
-                },
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Maximum free delivery threshold in RUB.",
-              "title": "Max Free Delivery"
             }
           },
           {
@@ -10763,6 +10771,96 @@
                 }
               ],
               "title": "Quantity Unit"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_minimum",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Minimum"
+            }
+          },
+          {
+            "in": "query",
+            "name": "minimum_unit",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Unit"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Minimum Unit"
+            }
+          },
+          {
+            "in": "query",
+            "name": "confirmed_delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Confirmed Delivery"
+            }
+          },
+          {
+            "in": "query",
+            "name": "delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/DeliveryFilter"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Delivery"
+            }
+          },
+          {
+            "description": "Maximum free delivery threshold in RUB.",
+            "in": "query",
+            "name": "max_free_delivery",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Maximum free delivery threshold in RUB.",
+              "title": "Max Free Delivery"
             }
           }
         ],

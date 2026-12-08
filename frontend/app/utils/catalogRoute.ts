@@ -22,7 +22,9 @@ function pickQuery(query: LocationQuery, keys: readonly string[]) {
 }
 
 export function catalogSearchParams(query: LocationQuery) {
-  return pickQuery(query, ['category_id', ...contextKeys, ...filterKeys])
+  const params = pickQuery(query, ['category_id', ...contextKeys, ...filterKeys])
+  if (params.delivery === 'pickup') delete params.max_free_delivery
+  return params
 }
 
 export function withoutCatalogContactStatus(query: LocationQuery): LocationQuery {
@@ -37,7 +39,9 @@ export function catalogSearchQuery(query: LocationQuery): SearchQuery | undefine
 }
 
 export function catalogCardQuery(query: LocationQuery): CardQuery {
-  return pickQuery(query, contextKeys) as CardQuery
+  return pickQuery(catalogSearchParams(query), [
+    ...contextKeys, 'delivery', 'confirmed_delivery', 'max_free_delivery', 'max_minimum', 'minimum_unit',
+  ]) as CardQuery
 }
 
 export type CatalogSearchInput = {
@@ -49,7 +53,7 @@ export type CatalogSearchInput = {
 
 export function catalogWithSearch(query: LocationQuery, values: CatalogSearchInput): LocationQueryRaw {
   return {
-    ...pickQuery(query, filterKeys),
+    ...pickQuery(catalogSearchParams(query), filterKeys),
     category_id: values.categoryId,
     territory_code: values.territory,
     quantity: values.quantity,

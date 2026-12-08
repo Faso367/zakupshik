@@ -43,7 +43,7 @@ def configure_discovery(session: Session, spec: SourceSpec, seed: str) -> None:
     session.execute(
         insert(WeeklyDiscoverySource)
         .values(source_id=source.id, url=seed)
-        .on_conflict_do_nothing(index_elements=[WeeklyDiscoverySource.source_id]),
+        .on_conflict_do_update(index_elements=[WeeklyDiscoverySource.source_id], set_={"url": seed}),
     )
 
 

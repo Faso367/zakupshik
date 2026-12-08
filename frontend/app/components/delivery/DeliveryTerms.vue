@@ -28,8 +28,8 @@ const confirmed = computed(() => props.assessment?.delivery === 'confirmed'
     && 'observed_at' in primary.value.evidence))
 const badge = computed(() => {
   const evaluation = props.assessment?.delivery
-  if (evaluation && evaluation !== 'not_requested') return deliveryLabels[evaluation]
   if (primary.value?.method === 'pickup') return 'Самовывоз'
+  if (evaluation && evaluation !== 'not_requested') return deliveryLabels[evaluation]
   if (confirmed.value) return deliveryLabels.confirmed
   if (primary.value?.evidence && 'origin' in primary.value.evidence && zone.value) return deliveryLabels.manual
   return deliveryLabels.unknown

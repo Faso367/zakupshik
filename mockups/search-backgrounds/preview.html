@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Фон быстрого поиска · Goulash</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #f8fbfa; color: #172f31; font: 14px/20px system-ui, sans-serif; }
+    header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 8px clamp(10px, 3vw, 40px); border-bottom: 1px solid #c6d6d3; }
+    h1 { margin: 0; font-size: 15px; }
+    nav { display: flex; flex-wrap: wrap; gap: 4px; }
+    button { display: flex; align-items: center; gap: 6px; border: 1px solid transparent; border-radius: 6px; padding: 4px 8px 4px 4px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+    button[aria-pressed=true] { border-color: #33735e; background: #e0eee8; }
+    button:focus-visible { outline: 2px solid #154e51; outline-offset: 2px; }
+    button img { width: 34px; height: 28px; object-fit: cover; object-position: 93% center; border-radius: 3px; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 560px) {
+      header { gap: 5px; padding: 5px 8px; }
+      h1 { font-size: 13px; }
+      nav { gap: 1px; }
+      button { min-height: 36px; font-size: 12px; }
+      button img { width: 22px; height: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Фон быстрого поиска</h1>
+    <nav aria-label="Варианты фона">
+      <button type="button" data-choice="wheat" aria-pressed="true"><img src="images/wheat.webp" alt="">Колосья</button>
+      <button type="button" data-choice="forest" aria-pressed="false"><img src="images/forest.webp" alt="">Хвойный лес</button>
+      <button type="button" data-choice="oranges" aria-pressed="false"><img src="images/oranges.webp" alt="">Апельсины</button>
+      <button type="button" data-choice="tomatoes" aria-pressed="false"><img src="images/tomatoes.webp" alt="">Томаты</button>
+      <button type="button" data-choice="fields" aria-pressed="false"><img src="images/fields.webp" alt="">Поле на закате</button>
+    </nav>
+  </header>
+  <iframe title="Каталог с выбранным фоном" src="/"></iframe>
+  <script>
+    const catalog = document.querySelector('iframe');
+    const choices = [...document.querySelectorAll('[data-choice]')];
+    function apply() {
+      const current = choices.find(button => button.dataset.choice === location.hash.slice(1)) || choices[0];
+      for (const button of choices) button.setAttribute('aria-pressed', String(current === button));
+      const doc = catalog.contentDocument;
+      if (!doc?.head) return;
+      if (!doc.getElementById('search-background-css')) {
+        const link = doc.createElement('link');
+        link.id = 'search-background-css';
+        link.rel = 'stylesheet';
+        link.href = '/backgrounds/backgrounds.css';
+        doc.head.append(link);
+      }
+      doc.documentElement.dataset.background = current.dataset.choice;
+    }
+    for (const button of choices) button.addEventListener('click', () => { location.hash = button.dataset.choice; });
+    window.addEventListener('hashchange', apply);
+    catalog.addEventListener('load', apply);
+    apply();
+  </script>
+</body>
+</html>

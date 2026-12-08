@@ -32,6 +32,9 @@ const workArea = computed({
 })
 
 watch(() => JSON.stringify(props.modelValue), () => { draft.value = { ...props.modelValue } }, { immediate: true })
+watch(() => draft.value.delivery, delivery => {
+  if (delivery === 'pickup') draft.value.max_free_delivery = undefined
+})
 watch(() => props.expanded, (open) => {
   if (open) deliveryField.value?.focus()
 }, { flush: 'post', immediate: true })
@@ -80,7 +83,7 @@ function reset() {
           </label>
           <label class="field">
             <span>Порог бесплатной доставки до, ₽</span>
-            <input :value="draft.max_free_delivery ?? ''"
+            <input :disabled="draft.delivery === 'pickup'" :value="draft.max_free_delivery ?? ''"
               @input="draft.max_free_delivery = ($event.target as HTMLInputElement).value" name="max_free_delivery" type="number" step="any" min="0" placeholder="Без ограничения">
           </label>
         </div>

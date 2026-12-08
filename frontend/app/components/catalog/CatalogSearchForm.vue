@@ -62,9 +62,13 @@ watch([
 
 function editQuantity(event: Event) {
   const field = event.target as HTMLInputElement
+  clearTimeout(quantityTimer)
+  if (field.validity.badInput) {
+    quantity.value = catalogQueryValue(props.query, 'quantity') ?? ''
+    return
+  }
   if (field.valueAsNumber < 0) field.value = '0'
   quantity.value = field.value
-  clearTimeout(quantityTimer)
   if (field.validity.valid) quantityTimer = setTimeout(applySearch, 300)
 }
 
