@@ -1,0 +1,48 @@
+{
+  "database": "goulash_catalog_preview",
+  "revision": "0008",
+  "batch": "local",
+  "data_sha256": "123078d1b19ed48d0465da633c93638ef357e4f15d79865e04fce74dfd126a2f",
+  "mode": "committed",
+  "before": {
+    "companies": 136,
+    "offers": 137,
+    "sources": 5,
+    "bindings": 149,
+    "facts": 809,
+    "evidence": 1550
+  },
+  "transaction_after": {
+    "companies": 138,
+    "offers": 139,
+    "sources": 6,
+    "bindings": 155,
+    "facts": 824,
+    "evidence": 1565
+  },
+  "new_companies": 2,
+  "new_offers": 2,
+  "rows": [
+    {
+      "key": "dinastia",
+      "category": "Йогурт",
+      "company_id": "13672741-d95e-48a1-90a4-1a081e28fe35",
+      "offer_id": "38090984-880d-4cca-91ab-7297743d17ec",
+      "product_id": "1bf5af7d-1eff-4afa-83e8-db04e35f5210"
+    },
+    {
+      "key": "gastronomija",
+      "category": "Йогурт",
+      "company_id": "7debbdad-914c-4de0-882a-a22d7f3a6676",
+      "offer_id": "cc39903c-27ab-464b-8a76-a35e4b45343c",
+      "product_id": "d116ea40-7501-4b60-bd41-d0e615a7b720"
+    },
+    {
+      "key": "mos-milk-local-routes",
+      "category": "Йогурт",
+      "company_id": "ad36beed-d139-4f9b-b9d3-8d9421087586",
+      "offer_id": "8c424815-41ad-43bf-a6ce-c6e9d8c2e398",
+      "product_id": "12a12529-308f-42c9-89d3-2610f8cb59b1"
+    }
+  ]
+}

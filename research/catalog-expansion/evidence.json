@@ -1,0 +1,1173 @@
+{
+  "format_version": 1,
+  "verified_on": "2026-12-08",
+  "notes": [
+    "Цены и условия проверены в открытых витринах. SHA-256 относится к байтам сверенного ответа, а observed_at — к моменту сохранения ответа для сверки.",
+    "Для «На полке» взяты по одному предложению РПС и «Мещерских Рос», чтобы не считать их тарифы «ОПТ» за независимые компании.",
+    "Адресная выдача Москвы и регионы вне действующего справочника представлены цитатой в условиях. Они не преобразованы в покрытие России или Екатеринбурга."
+  ],
+  "records": [
+    {
+      "key": "rps",
+      "company": "РПС",
+      "category": "Йогурт",
+      "category_id": "ccaca6e0-e9d7-4a84-89ce-76f06bef6059",
+      "product": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+      "pages": [
+        {
+          "url": "https://napolke.ru/catalog/molochnye_produkty/yogurty_lochkovie/product/jogurt_savushkin_teos_grecheskij_natural_ny_j_2_140_gr_pe_t-e08901be-9c2a-4ea3-9463-d9bac4de27cb",
+          "observed_at": "2026-12-08T05:11:21+00:00",
+          "sha256": "f810b5be27206dfb6a700bd57b45a6d58848ac9378cde992b9a4b43bf710884e",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+              "excerpt": "Йогурт Савушкин Teos Греческий натуральный 2% 140 гр., ПЭТ"
+            },
+            {
+              "kind": "price",
+              "value": {
+                "kind": "fixed",
+                "amount": "55.39",
+                "currency": "RUB",
+                "unit": "piece"
+              },
+              "excerpt": "РПС · Заказ от 10,000 ₽ · 55.39 ₽ / шт · В корзину 3 шт"
+            },
+            {
+              "kind": "minimum_order",
+              "value": {
+                "value": "10000",
+                "unit": "rub"
+              },
+              "excerpt": "РПС · Заказ от 10,000 ₽ · 55.39 ₽ / шт · В корзину 3 шт"
+            },
+            {
+              "kind": "wholesale",
+              "value": true,
+              "excerpt": "Йогурт Савушкин Teos Греческий натуральный 2% 140 гр., ПЭТ — цены от поставщиков и производителей крупным и мелким оптом."
+            }
+          ],
+          "delivery": [
+            {
+              "territory_code": null,
+              "method": "supplier_delivery",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "РПС · Доставка: четверг, 10 декабря, бесплатно, без заноса в точку. Выбранный адрес: Москва, Красная пл., 9."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Для цены и доставки в интерфейсе была выбрана Москва, Красная пл., 9. Покрытие всего города не выводится из одной точки.",
+        "В интерфейсе кнопка добавляет 3 шт. В каталоге как минимум хранится опубликованный денежный порог заказа."
+      ]
+    },
+    {
+      "key": "meshcherskie-rosy",
+      "company": "Мещерские Росы ТД",
+      "category": "Йогурт",
+      "category_id": "ccaca6e0-e9d7-4a84-89ce-76f06bef6059",
+      "product": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+      "pages": [
+        {
+          "url": "https://napolke.ru/catalog/molochnye_produkty/yogurty_lochkovie/product/jogurt_savushkin_teos_grecheskij_natural_ny_j_2_140_gr_pe_t-e08901be-9c2a-4ea3-9463-d9bac4de27cb",
+          "observed_at": "2026-12-08T05:11:21+00:00",
+          "sha256": "f810b5be27206dfb6a700bd57b45a6d58848ac9378cde992b9a4b43bf710884e",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+              "excerpt": "Йогурт Савушкин Teos Греческий натуральный 2% 140 гр., ПЭТ"
+            },
+            {
+              "kind": "price",
+              "value": {
+                "kind": "fixed",
+                "amount": "59.37",
+                "currency": "RUB",
+                "unit": "piece"
+              },
+              "excerpt": "Мещерские Росы ТД · Заказ от 7,000 ₽ · 59.37 ₽ / шт · В корзину 6 шт"
+            },
+            {
+              "kind": "minimum_order",
+              "value": {
+                "value": "7000",
+                "unit": "rub"
+              },
+              "excerpt": "Мещерские Росы ТД · Заказ от 7,000 ₽ · 59.37 ₽ / шт · В корзину 6 шт"
+            },
+            {
+              "kind": "wholesale",
+              "value": true,
+              "excerpt": "Йогурт Савушкин Teos Греческий натуральный 2% 140 гр., ПЭТ — цены от поставщиков и производителей крупным и мелким оптом."
+            }
+          ],
+          "delivery": [
+            {
+              "territory_code": null,
+              "method": "supplier_delivery",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Мещерские Росы ТД · Доставка: завтра, 9 декабря, бесплатно, без заноса в точку. Выбранный адрес: Москва, Красная пл., 9."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Для цены и доставки в интерфейсе была выбрана Москва, Красная пл., 9. Покрытие всего города не выводится из одной точки.",
+        "В интерфейсе кнопка добавляет 6 шт. В каталоге как минимум хранится опубликованный денежный порог заказа."
+      ]
+    },
+    {
+      "key": "kalina",
+      "company": "Калина ООО",
+      "category": "Йогурт",
+      "category_id": "ccaca6e0-e9d7-4a84-89ce-76f06bef6059",
+      "product": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+      "pages": [
+        {
+          "url": "https://napolke.ru/catalog/molochnye_produkty/yogurty_lochkovie/product/jogurt_savushkin_teos_grecheskij_natural_ny_j_2_140_gr_pe_t-e08901be-9c2a-4ea3-9463-d9bac4de27cb",
+          "observed_at": "2026-12-08T05:11:21+00:00",
+          "sha256": "f810b5be27206dfb6a700bd57b45a6d58848ac9378cde992b9a4b43bf710884e",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+              "excerpt": "Йогурт Савушкин Teos Греческий натуральный 2% 140 гр., ПЭТ"
+            },
+            {
+              "kind": "price",
+              "value": {
+                "kind": "fixed",
+                "amount": "57.31",
+                "currency": "RUB",
+                "unit": "piece"
+              },
+              "excerpt": "Калина ООО · Заказ от 3,000 ₽ · 57.31 ₽ / шт · В корзину 6 шт"
+            },
+            {
+              "kind": "minimum_order",
+              "value": {
+                "value": "3000",
+                "unit": "rub"
+              },
+              "excerpt": "Калина ООО · Заказ от 3,000 ₽ · 57.31 ₽ / шт · В корзину 6 шт"
+            },
+            {
+              "kind": "wholesale",
+              "value": true,
+              "excerpt": "Йогурт Савушкин Teos Греческий натуральный 2% 140 гр., ПЭТ — цены от поставщиков и производителей крупным и мелким оптом."
+            }
+          ],
+          "delivery": [
+            {
+              "territory_code": null,
+              "method": "supplier_delivery",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Калина ООО · Доставка: завтра, 9 декабря, бесплатно, без заноса в точку. Выбранный адрес: Москва, Красная пл., 9."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Для цены и доставки в интерфейсе была выбрана Москва, Красная пл., 9. Покрытие всего города не выводится из одной точки.",
+        "В интерфейсе кнопка добавляет 6 шт. В каталоге как минимум хранится опубликованный денежный порог заказа."
+      ]
+    },
+    {
+      "key": "global-group",
+      "company": "ГЛОБАЛ ГРУПП",
+      "category": "Йогурт",
+      "category_id": "ccaca6e0-e9d7-4a84-89ce-76f06bef6059",
+      "product": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+      "pages": [
+        {
+          "url": "https://napolke.ru/catalog/molochnye_produkty/yogurty_lochkovie/product/jogurt_savushkin_teos_grecheskij_natural_ny_j_2_140_gr_pe_t-e08901be-9c2a-4ea3-9463-d9bac4de27cb",
+          "observed_at": "2026-12-08T05:11:21+00:00",
+          "sha256": "f810b5be27206dfb6a700bd57b45a6d58848ac9378cde992b9a4b43bf710884e",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+              "excerpt": "Йогурт Савушкин Teos Греческий натуральный 2% 140 гр., ПЭТ"
+            },
+            {
+              "kind": "price",
+              "value": {
+                "kind": "fixed",
+                "amount": "71.50",
+                "currency": "RUB",
+                "unit": "piece"
+              },
+              "excerpt": "ГЛОБАЛ ГРУПП · Заказ от 7,000 ₽ · 71.50 ₽ / шт · В корзину 1 шт"
+            },
+            {
+              "kind": "minimum_order",
+              "value": {
+                "value": "7000",
+                "unit": "rub"
+              },
+              "excerpt": "ГЛОБАЛ ГРУПП · Заказ от 7,000 ₽ · 71.50 ₽ / шт · В корзину 1 шт"
+            },
+            {
+              "kind": "wholesale",
+              "value": true,
+              "excerpt": "Йогурт Савушкин Teos Греческий натуральный 2% 140 гр., ПЭТ — цены от поставщиков и производителей крупным и мелким оптом."
+            }
+          ],
+          "delivery": [
+            {
+              "territory_code": null,
+              "method": "supplier_delivery",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "ГЛОБАЛ ГРУПП · Доставка: завтра, 9 декабря, бесплатно, без заноса в точку. Выбранный адрес: Москва, Красная пл., 9."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Для цены и доставки в интерфейсе была выбрана Москва, Красная пл., 9. Покрытие всего города не выводится из одной точки.",
+        "В интерфейсе кнопка добавляет 1 шт. В каталоге как минимум хранится опубликованный денежный порог заказа."
+      ]
+    },
+    {
+      "key": "alfa-okolo",
+      "company": "Альфа ООО",
+      "category": "Йогурт",
+      "category_id": "ccaca6e0-e9d7-4a84-89ce-76f06bef6059",
+      "product": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+      "pages": [
+        {
+          "url": "https://okolo.market/product/yogurt-savushkin-teos-grecheskiy-2-140-g/",
+          "observed_at": "2026-12-08T05:11:22+00:00",
+          "sha256": "5bf882b9b98625dd92879f86bd808c2a1c8147a79542ffb5ea4df5f0cd48cad7",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+              "excerpt": "Йогурт Савушкин \"Teos Греческий\", 2%, 140 г. Вкус - натуральный. Вес - 140 г."
+            },
+            {
+              "kind": "price",
+              "value": {
+                "kind": "fixed",
+                "amount": "48.50",
+                "currency": "RUB",
+                "unit": "piece"
+              },
+              "excerpt": "Йогурт Савушкин \"Teos Греческий\", 2%, 140 г · Артикул: 0177707 · 48.50 ₽ · В корзину 6 шт. В разметке Offer цена 48.5 RUB для этого SKU."
+            },
+            {
+              "kind": "minimum_order",
+              "value": {
+                "value": "15000",
+                "unit": "rub"
+              },
+              "excerpt": "Альфа ООО, Основной склад (доставка) · Мин. оптовый заказ 15000 ₽"
+            },
+            {
+              "kind": "wholesale",
+              "value": true,
+              "excerpt": "Оптовые предложения всех поставщиков · Альфа ООО"
+            }
+          ],
+          "delivery": [
+            {
+              "territory_code": null,
+              "method": "supplier_delivery",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "г. Москва · Мин. оптовый заказ 15 000 ₽ · Доставка: Завтра, Бесплатно. У некоторых поставщиков ограничены зоны доставки."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://okolo.market/catalog/distr-alfa-ooo/",
+          "observed_at": "2026-12-08T05:11:46+00:00",
+          "sha256": "f16eee59412375a9efe69c55400cb811d7d36cdcff99f95be3bbe79483f26892"
+        }
+      ],
+      "notes": [
+        "Площадка связывает 48,50 ₽ с отдельным SKU 140 г, кнопка заказывает 6 шт. Указанная Москва — контекст витрины, адрес не задан.",
+        "Профиль подтверждает название продавца на площадке. ИНН площадки продавцу не присвоен. Пометки ЧЗ и Меркурий в карточке не подтверждают передачу сопроводительных документов."
+      ]
+    },
+    {
+      "key": "td-vesna",
+      "company": "ТД «Весна»",
+      "category": "Йогурт",
+      "category_id": "ccaca6e0-e9d7-4a84-89ce-76f06bef6059",
+      "product": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+      "pages": [
+        {
+          "url": "https://alligator.market/ru/products/molochnaya-produkciya/jogurty/iogurt-greceskii-2-teos-140-gr6st-savuskin-produkt-20163",
+          "observed_at": "2026-12-08T05:11:22+00:00",
+          "sha256": "5ac498a879cc7d094e5c100b17af811066a7974443ca41a85892f27684de537f",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+              "excerpt": "Йогурт греческий 2% TEOS 140 гр/6шт Савушкин продукт"
+            },
+            {
+              "kind": "price",
+              "value": {
+                "kind": "from",
+                "amount": "35",
+                "currency": "RUB",
+                "unit": "piece"
+              },
+              "excerpt": "Йогурт греческий 2% TEOS 140 гр/6шт Савушкин продукт · 35 ₽ / шт. Заголовок страницы: «по цене от 35 руб.»"
+            },
+            {
+              "kind": "wholesale",
+              "value": true,
+              "excerpt": "Йогурт греческий 2% TEOS 140 гр/6шт Савушкин продукт — купить оптом"
+            }
+          ],
+          "delivery": [
+            {
+              "territory_code": null,
+              "method": "supplier_delivery",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Поставщик осуществляет доставку · Ленинградская область. Если вы не нашли свой регион, свяжитесь с поставщиком, чтобы уточнить возможность доставки."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://alligator.market/ru/counterparty/ooo-td-vesna-1674",
+          "observed_at": "2026-12-08T05:12:41+00:00",
+          "sha256": "b781c2b60acca4aed1d00062605b8e625586409bcc9b7cbc3ca1d79634cb6eb9",
+          "identifiers": [
+            {
+              "kind": "inn",
+              "value": "7802627590",
+              "excerpt": "ИНН / КПП: 7802627590 / 780201001"
+            },
+            {
+              "kind": "ogrn",
+              "value": "1177847252626",
+              "excerpt": "ОГРН: 1177847252626"
+            }
+          ]
+        }
+      ],
+      "legal_name": "ООО «Торговый дом «Весна»»",
+      "notes": [
+        "ИНН взят из карточки контрагента. Цена отображается за штуку, заголовок объявляет цену «от». В карточке 6 шт. — фасовка, минимум заказа явно не указан."
+      ]
+    },
+    {
+      "key": "mos-milk",
+      "company": "Мос-Милк",
+      "category": "Йогурт",
+      "category_id": "ccaca6e0-e9d7-4a84-89ce-76f06bef6059",
+      "product": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+      "pages": [
+        {
+          "url": "https://mos-milk.ru/catalog/jogurt-grecheskij-teos-savushkin-produkt-klassicheskyi-140g",
+          "observed_at": "2026-12-08T05:11:46+00:00",
+          "sha256": "79a47235462a590263e4949b7e53aaf06ce6f8efe24477eded3f1cf938ecb794",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+              "excerpt": "Йогурт греческий с мдж 2% классический в п/стакане 140г"
+            },
+            {
+              "kind": "price",
+              "value": {
+                "kind": "fixed",
+                "amount": "59.55",
+                "currency": "RUB",
+                "unit": "piece"
+              },
+              "excerpt": "Код: S1487 · Йогурт греческий с мдж 2% классический в п/стакане 140г · 59.55 р. · Продается по 6 штук"
+            },
+            {
+              "kind": "wholesale",
+              "value": true,
+              "excerpt": "Йогурты «TEOS» оптом; товар S1487 продается по 6 штук."
+            }
+          ],
+          "identifiers": [
+            {
+              "kind": "inn",
+              "value": "5038128143",
+              "excerpt": "ООО “Мос-Милк” · ИНН: 5038128143"
+            },
+            {
+              "kind": "ogrn",
+              "value": "1175050006130",
+              "excerpt": "ОГРН: 1175050006130"
+            }
+          ],
+          "contacts": [
+            {
+              "kind": "website",
+              "value": "https://mos-milk.ru/"
+            },
+            {
+              "kind": "email",
+              "value": "info@mos-milk.ru"
+            }
+          ]
+        },
+        {
+          "url": "https://mos-milk.ru/delivery-payment",
+          "observed_at": "2026-12-08T05:06:15+00:00",
+          "sha256": "75d75c4aba6261235b9be68583326fe8c6f8775ab0cb6f1ac64ea34261f9ef0a",
+          "facts": [
+            {
+              "kind": "documents",
+              "value": {
+                "kind": "claimed"
+              },
+              "excerpt": "Наш отдел логистики гарантирует безопасность доставки и сохранность груза, оформляя соответствующие сопроводительные документы."
+            }
+          ],
+          "delivery": [
+            {
+              "territory_code": "ru",
+              "method": "carrier",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Доставка по России - услугами транспортных компаний клиента."
+                },
+                {
+                  "kind": "minimum_order",
+                  "value": {
+                    "value": "40000",
+                    "unit": "rub"
+                  },
+                  "excerpt": "Сумма минимальной партии поставки товара: при доставке - 40 000 руб."
+                }
+              ]
+            },
+            {
+              "territory_code": null,
+              "method": "pickup",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Доставка заказа может осуществляться как самовывозом; при самовывозе - 30 000 руб."
+                },
+                {
+                  "kind": "pickup_minimum",
+                  "value": {
+                    "value": "30000",
+                    "unit": "rub"
+                  },
+                  "excerpt": "при самовывозе - 30 000 руб."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "legal_name": "ООО «Мос-Милк»",
+      "notes": [
+        "Цена отдельного стакана в карточке S1487, отпуск кратно 6. 30 000 ₽ относится к самовывозу, 40 000 ₽ — к доставке.",
+        "Отправки по России через перевозчика клиента. Указанный на сайте юридический адрес не трактуется как склад или пункт самовывоза."
+      ]
+    },
+    {
+      "key": "gross-food",
+      "company": "Гросс Фуд",
+      "category": "Мука",
+      "category_id": "49916dc8-875c-416d-b114-3cc51855c3b9",
+      "product": "Мука пшеничная, в/с, 1/25 кг Снегири",
+      "pages": [
+        {
+          "url": "https://ekat.grossfood.ru/catalog/bakaleya/muka/muka-pshenichnaya-v-s-1-25-kg-snegiri/",
+          "observed_at": "2026-12-08T04:59:09+00:00",
+          "sha256": "8f35328fd000b3684283d9320e4858940adf2078f3e6380278b9acddaaccca48",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Мука пшеничная, в/с, 1/25 кг Снегири",
+              "excerpt": "Мука пшеничная, в/с, 1/25 кг Снегири"
+            },
+            {
+              "kind": "price",
+              "value": {
+                "kind": "fixed",
+                "amount": "64.20",
+                "currency": "RUB",
+                "unit": "kg"
+              },
+              "excerpt": "В наличии: ЕКАТЕРИНБУРГ · Цена за 1 кг · 64 20"
+            }
+          ],
+          "contacts": [
+            {
+              "kind": "website",
+              "value": "https://ekat.grossfood.ru/"
+            }
+          ]
+        },
+        {
+          "url": "https://ekat.grossfood.ru/about/dostavka/",
+          "observed_at": "2026-12-08T04:59:09+00:00",
+          "sha256": "42fc63c7878b30acaad6aa63c6770616c93162696ca09305e378e4d0d449c51f",
+          "delivery": [
+            {
+              "territory_code": "sverdlovsk-oblast",
+              "method": "supplier_delivery",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Развозим заказы по городу и области."
+                }
+              ]
+            },
+            {
+              "territory_code": "ekaterinburg",
+              "method": "supplier_delivery",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Доставка продуктов от Гросс Фуд в Екатеринбурге"
+                },
+                {
+                  "kind": "free_delivery_threshold",
+                  "value": {
+                    "kind": "money",
+                    "value": "20000",
+                    "unit": "rub",
+                    "currency": "RUB",
+                    "caveat": "Для доставки по Екатеринбургу"
+                  },
+                  "excerpt": "Доставка продуктов от Гросс Фуд в Екатеринбурге осуществляется бесплатно при соблюдении минимальной суммы заказа. Минимальная сумма - 20 000 рублей, подробности уточняйте у менеджера при оформлении заявки."
+                }
+              ]
+            },
+            {
+              "territory_code": "ekaterinburg",
+              "method": "pickup",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Самовывоз с нашего склада · г. Екатеринбург, ул. Завокзальная 13."
+                },
+                {
+                  "kind": "pickup_address",
+                  "value": "г. Екатеринбург, ул. Завокзальная, 13",
+                  "excerpt": "Самовывоз с нашего склада · г. Екатеринбург, ул. Завокзальная 13."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://ekat.grossfood.ru/contacts/",
+          "observed_at": "2026-12-08T04:59:09+00:00",
+          "sha256": "61acc48377c6f14b807c9766feae67d5b7c5c326a22c9ce8029d928057f1511f",
+          "identifiers": [
+            {
+              "kind": "inn",
+              "value": "9724111544",
+              "excerpt": "Реквизиты компании · ИНН 9724111544"
+            },
+            {
+              "kind": "ogrn",
+              "value": "1227700826638",
+              "excerpt": "ОГРН 1227700826638 от 02.12.2022г."
+            }
+          ],
+          "contacts": [
+            {
+              "kind": "email",
+              "value": "n.muzychenko@grossfood.ru"
+            }
+          ]
+        }
+      ],
+      "legal_name": "ООО «Гросс Фуд»",
+      "notes": [
+        "В названии 1/25 кг, а в характеристиках вес 1 кг, вложение 1 шт. и минимальная отгрузка 1 шт. Цена за кг явная. Вес мешка и минимум в кг не выводились.",
+        "Денежный порог бесплатной доставки относится к Екатеринбургу. Цена пшеничной муки в другой фасовке здесь не использовалась."
+      ]
+    },
+    {
+      "key": "mukomoloff",
+      "company": "Мукомолофф",
+      "category": "Мука",
+      "category_id": "49916dc8-875c-416d-b114-3cc51855c3b9",
+      "product": "Мука пшеничная высшего сорта, мешок 50 кг",
+      "pages": [
+        {
+          "url": "https://mukomoloff.ru/catalog/detail/muka-pshenichnaya-vysshiy-sort-v-meshkakh-50-kg-optom/",
+          "observed_at": "2026-12-08T05:06:09+00:00",
+          "sha256": "cfd0a88bb5459e1d5d3848b8ddcc48aa91e19dbed88db0f1cf205199fdc7268e",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Мука пшеничная высшего сорта, мешок 50 кг",
+              "excerpt": "Купить муку пшеничную высшего сорта оптом в мешках 50 кг"
+            },
+            {
+              "kind": "package_weight",
+              "value": {
+                "value": "50",
+                "unit": "kg"
+              },
+              "excerpt": "Вес упаковки — 50 кг"
+            },
+            {
+              "kind": "price",
+              "value": {
+                "kind": "from",
+                "amount": "21",
+                "currency": "RUB",
+                "unit": "kg"
+              },
+              "excerpt": "от 21* руб. /кг"
+            },
+            {
+              "kind": "wholesale",
+              "value": true,
+              "excerpt": "Купить муку пшеничную высшего сорта оптом в мешках 50 кг"
+            }
+          ],
+          "contacts": [
+            {
+              "kind": "website",
+              "value": "https://mukomoloff.ru/"
+            },
+            {
+              "kind": "email",
+              "value": "zakaz@mukomoloff.ru"
+            }
+          ]
+        },
+        {
+          "url": "https://mukomoloff.ru/delivery/",
+          "observed_at": "2026-12-08T05:12:06+00:00",
+          "sha256": "3f0444153036b3563e0cdb36001370a18d2d952a433cee1d5f2cc97fd17971da",
+          "facts": [
+            {
+              "kind": "documents",
+              "value": {
+                "kind": "claimed"
+              },
+              "excerpt": "Вместе с товаром Вы получите все товаросопроводительные документы."
+            }
+          ],
+          "delivery": [
+            {
+              "territory_code": "ru",
+              "method": "carrier",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Доставка по России. Отправляем оплаченный товар через любую транспортную компанию. Доставку оплачивает покупатель."
+                }
+              ]
+            },
+            {
+              "territory_code": null,
+              "method": "pickup",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Оплаченный товар возможно забрать самовывозом в рабочие часы склада."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://mukomoloff.ru/contact/",
+          "observed_at": "2026-12-08T05:06:09+00:00",
+          "sha256": "d004a2390099fb2c64fde3142af674fcdc74746aeab1acef29d20261cb9bed5b"
+        }
+      ],
+      "notes": [
+        "Цена справочная, сайт предлагает уточнить минимальный объём. Складов несколько, к одному конкретному складу предложение не привязано."
+      ]
+    },
+    {
+      "key": "belyaevskaya",
+      "company": "Беляевская мука",
+      "category": "Мука",
+      "category_id": "49916dc8-875c-416d-b114-3cc51855c3b9",
+      "product": "Мука пшеничная высшего сорта, мешок 50 кг, «Беляевская»",
+      "pages": [
+        {
+          "url": "https://belyaevskaya.ru/product/muka-pshenichnaya-vysshiy-sort-50-kg/",
+          "observed_at": "2026-12-08T05:06:10+00:00",
+          "sha256": "bb30f1813208218aca11085ee8a81bd5a317c3910ebf3ebd3391303754c87952",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Мука пшеничная высшего сорта, мешок 50 кг",
+              "excerpt": "Мука пшеничная высший сорт, 50 кг"
+            },
+            {
+              "kind": "package_weight",
+              "value": {
+                "value": "50",
+                "unit": "kg"
+              },
+              "excerpt": "Полипропиленовый мешок, 50 кг"
+            },
+            {
+              "kind": "minimum_order",
+              "value": {
+                "value": "20",
+                "unit": "t"
+              },
+              "excerpt": "Минимальная партия заказа — 20 тонн."
+            },
+            {
+              "kind": "wholesale",
+              "value": true,
+              "excerpt": "Мука пшеничная высший сорт, 50 кг — купить оптом по цене производителя"
+            }
+          ],
+          "contacts": [
+            {
+              "kind": "website",
+              "value": "https://belyaevskaya.ru/"
+            }
+          ]
+        },
+        {
+          "url": "https://belyaevskaya.ru/payment-delivery/",
+          "observed_at": "2026-12-08T05:06:10+00:00",
+          "sha256": "93c7c1d9a0fa62b40a8eba20458e581b430054a0756920b9d43a0508d86521b0",
+          "delivery": [
+            {
+              "territory_code": "ru",
+              "method": "supplier_delivery",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Вся продукция представлена под единой торговой маркой «Беляевская» как в России, так и в других странах. Доставка осуществляется железнодорожным и автомобильным транспортом в любую точку мира."
+                }
+              ]
+            },
+            {
+              "territory_code": null,
+              "method": "pickup",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Товар под торговой маркой «Беляевская» вы можете отгрузить самостоятельно. Обратите внимание на точное расположение нашего предприятия, с которого организуется самовывоз оптового заказа."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://belyaevskaya.ru/contacts/",
+          "observed_at": "2026-12-08T05:06:11+00:00",
+          "sha256": "16da6750c0190978813f340e1c6085fb6d8fd7e48426c12b703e85f72a215b23",
+          "contacts": [
+            {
+              "kind": "email",
+              "value": "komotdel@muka.pro"
+            }
+          ]
+        },
+        {
+          "url": "https://belyaevskaya.ru/legal-info/personal-info/",
+          "observed_at": "2026-12-08T05:11:46+00:00",
+          "sha256": "8f6378d0a7009471941350640b9b3298e25683e892eb24714a5110600fdafa5b"
+        }
+      ],
+      "legal_name": "ООО «Новокузнецкий мелькомбинат»",
+      "notes": [
+        "На общем сайте группы заказами и данными занимается ООО «Новокузнецкий мелькомбинат». Точный завод-отправитель зависит от склада."
+      ]
+    },
+    {
+      "key": "mukomol24",
+      "company": "Мукомол24",
+      "category": "Мука",
+      "category_id": "49916dc8-875c-416d-b114-3cc51855c3b9",
+      "product": "Мука пшеничная высшего сорта, мешок 50 кг, «Кораблино»",
+      "pages": [
+        {
+          "url": "https://mukomol24.ru/",
+          "observed_at": "2026-12-08T05:04:53+00:00",
+          "sha256": "9eff4dcd5c0ca724442acaa55e7ec2b285e3a4c68a6acc9e11e2a20c27b4ac31",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Мука пшеничная высшего сорта, мешок 50 кг",
+              "excerpt": "Топ продаж · Кораблино, в/с, 50кг · Качественная мука"
+            },
+            {
+              "kind": "price",
+              "value": {
+                "kind": "fixed",
+                "amount": "1250",
+                "currency": "RUB",
+                "unit": "bag"
+              },
+              "excerpt": "Кораблино, в/с, 50кг · 1250руб. · 1шт. Отдельная цена 1200руб. от 10 тонн."
+            },
+            {
+              "kind": "package_weight",
+              "value": {
+                "value": "50",
+                "unit": "kg"
+              },
+              "excerpt": "Кораблино, в/с, 50кг"
+            },
+            {
+              "kind": "wholesale",
+              "value": true,
+              "excerpt": "1250руб. · 1200руб. (от 10 тонн)"
+            }
+          ],
+          "contacts": [
+            {
+              "kind": "website",
+              "value": "https://mukomol24.ru/"
+            }
+          ]
+        },
+        {
+          "url": "https://mukomol24.ru/page/kontakty/",
+          "observed_at": "2026-12-08T05:06:11+00:00",
+          "sha256": "de2d8ed5f62bfe366fe469ebcf8813cb0832aeb29a39ebed4379c1372cda987e",
+          "delivery": [
+            {
+              "territory_code": null,
+              "method": "pickup",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Адрес склада: Московская область, г. Домодедово, ул. Промышленная, дом. 9. Территория завода «ЗЖБИ». Самовывоз осуществляется только после подтверждения заказа."
+                },
+                {
+                  "kind": "pickup_address",
+                  "value": "Московская область, г. Домодедово, ул. Промышленная, 9, территория завода «ЗЖБИ»",
+                  "excerpt": "Адрес склада: Московская область, г. Домодедово, ул. Промышленная, дом. 9. Территория завода «ЗЖБИ». Самовывоз осуществляется только после подтверждения заказа."
+                }
+              ]
+            }
+          ],
+          "contacts": [
+            {
+              "kind": "phone",
+              "value": "+74997559300"
+            }
+          ]
+        },
+        {
+          "url": "https://mukomol24.ru/upload/card.doc?23",
+          "observed_at": "2026-12-08T05:14:23+00:00",
+          "sha256": "6fe35f919cdf34e81b49b95f886b15bca9ef1ea4f1073e21d5e1a22d4fbe826d",
+          "identifiers": [
+            {
+              "kind": "inn",
+              "value": "7722859186",
+              "excerpt": "ООО «ВТА» · ИНН 7722859186"
+            },
+            {
+              "kind": "ogrn",
+              "value": "5147746240550",
+              "excerpt": "ОГРН 5147746240550"
+            }
+          ]
+        },
+        {
+          "url": "https://mukomol24.ru/upload/sert522.jpg",
+          "observed_at": "2026-12-08T05:14:18+00:00",
+          "sha256": "c102a39388dd9f4ef10d3987128a658cadb0d80f67beb9e4cc0451acb761bcca",
+          "facts": [
+            {
+              "kind": "documents",
+              "value": {
+                "kind": "linked",
+                "url": "https://mukomol24.ru/upload/sert522.jpg"
+              },
+              "excerpt": "ООО «Мукомол», г. Кораблино. Удостоверение о качестве муки №15422 от 26 октября 2026 г. Пшеничная хлебопекарная, высший сорт, ГОСТ 26574-2017."
+            }
+          ],
+          "published_or_document_date": "2026-10-26"
+        },
+        {
+          "url": "https://mukomol24.ru/page/dostavka/",
+          "observed_at": "2026-12-08T05:06:11+00:00",
+          "sha256": "12bccc6685c257515102ea246c1cc465ac5e2292f66fb8bbc3c7f7a1be002fec"
+        }
+      ],
+      "legal_name": "ООО «ВТА»",
+      "notes": [
+        "1250 ₽ за один 50-кг мешок. 1200 ₽ — опубликованный оптовый уровень от 10 т, не общий минимум заказа.",
+        "Открыт скан удостоверения качества конкретной партии. Упомянутая в удостоверении декларация отдельно по реестру не проверялась."
+      ]
+    },
+    {
+      "key": "nilan",
+      "company": "ССПСПК НИЛАН",
+      "category": "Мука",
+      "category_id": "49916dc8-875c-416d-b114-3cc51855c3b9",
+      "product": "Мука пшеничная высшего сорта, мешок 50 кг",
+      "pages": [
+        {
+          "url": "https://lipeck.tradedir.ru/good/p990480-muka_pshenichnaya_vysshij_sort.htm",
+          "observed_at": "2026-12-08T05:06:17+00:00",
+          "sha256": "7a76595c8481b28d653389d293ef13d9b48bd14c735162b43fd7070cccfaabda",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Мука пшеничная высшего сорта, мешок 50 кг",
+              "excerpt": "Мука пшеничная оптом от производителя, высший и первый сорт; фасовка: мешки по 50 кг, поставка на паллетах."
+            },
+            {
+              "kind": "package_weight",
+              "value": {
+                "value": "50",
+                "unit": "kg"
+              },
+              "excerpt": "фасовка: мешки по 50 кг, поставка на паллетах"
+            },
+            {
+              "kind": "minimum_order",
+              "value": {
+                "value": "1",
+                "unit": "t"
+              },
+              "excerpt": "Условия поставки: минимальный объём: от 1 тонны"
+            },
+            {
+              "kind": "price",
+              "value": {
+                "kind": "on_request"
+              },
+              "excerpt": "цена: договорная"
+            },
+            {
+              "kind": "wholesale",
+              "value": true,
+              "excerpt": "Мука пшеничная оптом от производителя, высший и первый сорт."
+            },
+            {
+              "kind": "documents",
+              "value": {
+                "kind": "claimed"
+              },
+              "excerpt": "документы: декларация соответствия, протоколы испытаний, ветеринарно, сопроводительные документы при необходимости."
+            }
+          ],
+          "delivery": [
+            {
+              "territory_code": null,
+              "method": "pickup",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "доставка: собственным транспортом по региону либо самовывоз со склада"
+                }
+              ]
+            },
+            {
+              "territory_code": null,
+              "method": "supplier_delivery",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Липецк. Доставка: собственным транспортом по региону либо самовывоз со склада."
+                }
+              ]
+            }
+          ],
+          "published_or_document_date": "2026-07-13"
+        }
+      ],
+      "notes": [
+        "Оптовая карточка продавца на TradeDir от 13 июля. Адрес точки самовывоза в объявлении не приравнен к юридическому адресу."
+      ]
+    },
+    {
+      "key": "shuvakin",
+      "company": "ИП Шувакин С. А., глава КФХ",
+      "category": "Мука",
+      "category_id": "49916dc8-875c-416d-b114-3cc51855c3b9",
+      "product": "Мука пшеничная высшего сорта, мешок 50 кг",
+      "pages": [
+        {
+          "url": "https://saratov.tradedir.ru/good/p984896-muka_pshenichnaya_vysshego_pervogo_sorta.htm",
+          "observed_at": "2026-12-08T05:06:17+00:00",
+          "sha256": "318d20747aafd14f5420f5490093663080d0208e26bfb0c8a6a3055fd67b9844",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Мука пшеничная высшего сорта, мешок 50 кг",
+              "excerpt": "Фасовка в мешки по 50 кг. В наличии мука высшего, первого сорта."
+            },
+            {
+              "kind": "package_weight",
+              "value": {
+                "value": "50",
+                "unit": "kg"
+              },
+              "excerpt": "Фасовка в мешки по 50 кг."
+            },
+            {
+              "kind": "price",
+              "value": {
+                "kind": "fixed",
+                "amount": "24",
+                "currency": "RUB",
+                "unit": "kg"
+              },
+              "excerpt": "Цена высшего сорта за кг 24 рубля, цена первого сорта за кг 19."
+            },
+            {
+              "kind": "wholesale",
+              "value": true,
+              "excerpt": "Только оптом"
+            }
+          ],
+          "delivery": [
+            {
+              "territory_code": null,
+              "method": "supplier_delivery",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Доставка по Саратовской области до 100 км от 5 тонн, свыше 100 км от 10 тонн. Доставка по соседним областям от Саратовской области, обговаривается отдельно."
+                }
+              ]
+            }
+          ],
+          "published_or_document_date": "2026-05-13"
+        }
+      ],
+      "notes": [
+        "Пороги 5 т и 10 т относятся к разным расстояниям доставки в Саратовской области. Они сохранены в цитате без общего числового минимума."
+      ]
+    },
+    {
+      "key": "sladkiy-gorod",
+      "company": "ГК «Сладкий Город»",
+      "category": "Мука",
+      "category_id": "49916dc8-875c-416d-b114-3cc51855c3b9",
+      "product": "Мука пшеничная высшего сорта, мешок 50 кг, «Согласие»",
+      "pages": [
+        {
+          "url": "https://ingredientpro.ru/catalog/cat-3/muka-pshenichnaya-vysshiy-sort-50-kg",
+          "observed_at": "2026-12-08T05:11:23+00:00",
+          "sha256": "db67bec714cc622d5c3fcfc9f8806493a67152485a3ba4a8284e6ad9f253e03e",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Мука пшеничная высшего сорта, мешок 50 кг",
+              "excerpt": "Мука пшеничная высший сорт 50 кг · Артикул: ИС000994"
+            },
+            {
+              "kind": "package_weight",
+              "value": {
+                "value": "50",
+                "unit": "kg"
+              },
+              "excerpt": "Полипропиленовый мешок масса нетто 50 кг."
+            },
+            {
+              "kind": "minimum_order",
+              "value": {
+                "value": "5000",
+                "unit": "rub"
+              },
+              "excerpt": "Минимальный заказ корзины 5 000 руб."
+            },
+            {
+              "kind": "wholesale",
+              "value": true,
+              "excerpt": "Купить оптом муку пшеничную хлебопекарную с мукомольного предприятия Саратовской области «Согласие» пос. Екатериновка"
+            }
+          ],
+          "contacts": [
+            {
+              "kind": "website",
+              "value": "https://ingredientpro.ru/"
+            }
+          ]
+        },
+        {
+          "url": "https://ingredientpro.ru/catalog/cat-3/muka-157",
+          "observed_at": "2026-12-08T05:06:12+00:00",
+          "sha256": "b0e1041fb6429f04f01d22279edb7e083807cfe0551bbf1d47b4fbea8ae5dad4",
+          "delivery": [
+            {
+              "territory_code": "ru",
+              "method": "supplier_delivery",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Группа компаний «Сладкий Город» — это, то место, где приобрести муку оптом мешками с доставкой по России легко!"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://ingredientpro.ru/kontakty",
+          "observed_at": "2026-12-08T05:06:11+00:00",
+          "sha256": "6c1d72cf4f6dbde28c4d8ee84b08c67f78fadd9ee2465f7bc3d0f17c3c32b597",
+          "contacts": [
+            {
+              "kind": "email",
+              "value": "sg_saratov@ratio-group.ru"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "На карточке поле цены пустое. «Согласие» указано как производитель, поставщик в этом предложении — «Сладкий Город»."
+      ]
+    }
+  ]
+}

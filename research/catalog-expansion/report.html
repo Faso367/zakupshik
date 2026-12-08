@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>По сценариям — расширение каталога Goulash</title>
+  <style>
+    body { font: 16px/1.55 system-ui, sans-serif; max-width: 62rem; margin: 2rem auto; padding: 0 1.25rem; color: #23332d; }
+    h1, h2 { line-height: 1.2; }
+    a { color: #176450; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: .5rem .75rem; border-bottom: 1px solid #d5ded9; text-align: left; }
+    details { border: 1px solid #d5ded9; border-radius: .5rem; padding: .65rem .85rem; margin: .75rem 0; }
+    summary { cursor: pointer; font-weight: 600; }
+    pre { overflow: auto; background: #f0f5f2; padding: .85rem; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>По сценариям</h1>
+  <p>8 декабря 2026 года в локальную <code>goulash_catalog_preview</code> (ревизия <code>0008</code>) загружены <strong>16 новых компаний и 16 новых предложений</strong>. Первый пакет дал 14 и 14, второй — 2 и 2. Всего в базе стало 138 компаний и 139 предложений. У «Мос-Милк» дополнены маршруты на той же записи предложения. Источники проверены 8 декабря, точное время, цитаты, ссылки и даты публикации или документа, где они известны, записаны в пакетах. <a href="evidence.json">Первый пакет</a> · <a href="evidence-local.json">Местный пакет и география</a> · <a href="applied.json">Результат первой загрузки</a> · <a href="applied-local.json">Результат второй загрузки</a></p>
+
+  <h2>Йогурт · Екатеринбург · 1 кг</h2>
+  <p>Категория <code>ccaca6e0-e9d7-4a84-89ce-76f06bef6059</code>. Добавлено 9 компаний и 9 предложений. В восьми новых предложениях товар — греческий натуральный йогурт «Савушкин Teos» 2%, 140 г. ТД «Весна» виден при любой территории или в Ленинградской области. Два местных предложения розничные. <a href="http://localhost:62776/?category_id=ccaca6e0-e9d7-4a84-89ce-76f06bef6059&amp;territory_code=any&amp;quantity=1&amp;quantity_unit=kg">Любая территория, 1 кг</a></p>
+  <table>
+    <thead><tr><th>Фильтр от исходной выдачи</th><th>Кандидаты</th><th>Из них Teos</th></tr></thead>
+    <tbody>
+      <tr><td><a href="http://localhost:62776/?category_id=ccaca6e0-e9d7-4a84-89ce-76f06bef6059&amp;territory_code=ekaterinburg&amp;quantity=1&amp;quantity_unit=kg">Без фильтра</a></td><td>9</td><td>7</td></tr>
+      <tr><td><a href="http://localhost:62776/?category_id=ccaca6e0-e9d7-4a84-89ce-76f06bef6059&amp;territory_code=ekaterinburg&amp;quantity=1&amp;quantity_unit=kg&amp;price_known=true">Опубликована цена</a></td><td>8</td><td>7</td></tr>
+      <tr><td><a href="http://localhost:62776/?category_id=ccaca6e0-e9d7-4a84-89ce-76f06bef6059&amp;territory_code=ekaterinburg&amp;quantity=1&amp;quantity_unit=kg&amp;max_minimum=10000&amp;minimum_unit=rub">Минимум заказа до 10 000 ₽</a></td><td>6</td><td>5</td></tr>
+      <tr><td><a href="http://localhost:62776/?category_id=ccaca6e0-e9d7-4a84-89ce-76f06bef6059&amp;territory_code=ekaterinburg&amp;quantity=1&amp;quantity_unit=kg&amp;delivery=confirmed">Зона подтверждена</a></td><td>2</td><td>1</td></tr>
+      <tr><td><a href="http://localhost:62776/?category_id=ccaca6e0-e9d7-4a84-89ce-76f06bef6059&amp;territory_code=ekaterinburg&amp;quantity=1&amp;quantity_unit=kg&amp;delivery=pickup">Самовывоз</a></td><td>2</td><td>2</td></tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>Применить фильтры по одному и сравнить выдачу</summary>
+    <p>В браузере открыта исходная ссылка. В панели «Фильтры» применены «Опубликована» и минимум 10 000 ₽, между проверками выполнен сброс. Затем на исходной выдаче включён быстрый фильтр «Зона подтверждена». Наблюдаемые счётчики — 9, 8, 6 и 2. Отдельный HTTP-прогон проверил также список поставщиков, самовывоз и документы.</p>
+    <pre>backend/.venv/bin/python research/catalog-expansion/verify_preview.py</pre>
+    <p>Цена за штуку сохранена как цена за штуку. Поле интерфейса «До, ₽/кг» требует сопоставимой цены в единицах массы. Денежный минимум — порог заказа, он не доказывает, что заказ ровно на 1 кг проходит.</p>
+  </details>
+  <details>
+    <summary>Проверить два местных предложения и географию</summary>
+    <p>«Династия» публикует 77 ₽ за Teos, минимум заказа 500 ₽ и самовывоз на Дарьинской, 7а. Одна страница обещает доставку, другая говорит о её приостановке. В фильтр подтверждённой доставки предложение не попадает. Название, фасовка и 2% сверены с карточкой и её фотографией упаковки. Пищевая ценность и страна в тексте магазина расходятся с другими источниками, эти данные оставлены за пределами импорта. <a href="https://dinastia96.ru/produkty-pitaniya/yogurt-grecheskiy-teos-140gr">Товар</a> · <a href="https://dinastia96.ru/dostavka">Условия</a> · <a href="https://dinastia96.ru/poryadok-dostavki">Противоречащая страница</a></p>
+    <p>«Гастрономия в Покровском» публикует 124 ₽/шт. за сливочный йогурт «Коломенский» 170 г. По Екатеринбургу указаны минимум заказа 2 000 ₽, доставка за 350 ₽ и бесплатная доставка от 5 000 ₽. За городом действует ограничение в 50 км, оно не представлено как охват всей области. <a href="https://gastronomija.ru/catalog/molochnye_produkty_yaytso/yogurty_deserty_kokteyli/yogurt_slivochnyy_kolomenskiy_mak_biskvit_chernosliv_9_170_g_bzmzh/">Товар</a> · <a href="https://gastronomija.ru/information/zakaz_i_dostavka/">Условия</a></p>
+    <p>В справочнике Москва (<code>moscow</code>) заведена как город федерального значения с типом <code>city</code>. Московская и Ленинградская области имеют свои коды. У «Мос-Милк» прямые поставки в Москву и область отражены отдельными маршрутами. Для Екатеринбурга подтверждена отправка по России транспортной компанией клиента. ТД «Весна» указывает только Ленинградскую область, другой регион требует обращения к продавцу. У «НИЛАН» добавлена Липецкая область по условию «доставка собственным транспортом по региону» в липецком объявлении. <a href="http://localhost:62776/api/territories">Справочник</a> · <a href="https://mos-milk.ru/delivery-payment">«Мос-Милк»</a> · <a href="https://alligator.market/ru/products/molochnaya-produkciya/jogurty/iogurt-greceskii-2-teos-140-gr6st-savuskin-produkt-20163">ТД «Весна»</a> · <a href="https://lipeck.tradedir.ru/good/p990480-muka_pshenichnaya_vysshij_sort.htm">«НИЛАН»</a></p>
+    <p>Для «На полке» в витрине был выбран один адрес, Москва, Красная площадь, 9. У «Альфы» витрина также показывала Москву и предупреждала об ограничениях зоны по адресу. Эти данные оставлены цитатами для уточнения. Они не подтверждают доставку по Москве целиком или в Екатеринбург. У «Альфы» документальный факт отсутствует, метки ЧЗ и «Меркурий» не подтверждают выдачу документов. На «На полке» пары РПС / РПС ОПТ и «Мещерские Росы ТД» / «Мещерские Росы ТД ОПТ» учтены по одному продавцу на пару. ИНН продавцов без публичных реквизитов не заполнялись. <a href="https://napolke.ru/catalog/molochnye_produkty/yogurty_lochkovie/product/jogurt_savushkin_teos_grecheskij_natural_ny_j_2_140_gr_pe_t-e08901be-9c2a-4ea3-9463-d9bac4de27cb">«На полке»</a> · <a href="https://okolo.market/product/yogurt-savushkin-teos-grecheskiy-2-140-g/">ОКОЛО Маркет</a></p>
+  </details>
+
+  <h2>Мука · Екатеринбург · 500 кг</h2>
+  <p>Категория <code>49916dc8-875c-416d-b114-3cc51855c3b9</code>. Добавлено 7 компаний и 7 предложений. Шесть позиций — пшеничная мука высшего сорта в мешках 50 кг, марки и производители различаются. У «Гросс Фуд» поле веса противоречит названию, поэтому сохранена явная цена 64,20 ₽/кг без структурированной массы упаковки. При поиске 500 кг наблюдались 8 кандидатов, из них 4 с опубликованной ценой и 1 со ссылкой на документ. <a href="http://localhost:62776/?category_id=49916dc8-875c-416d-b114-3cc51855c3b9&amp;territory_code=ekaterinburg&amp;quantity=500&amp;quantity_unit=kg">Выдача муки</a> · <a href="http://localhost:62776/?category_id=49916dc8-875c-416d-b114-3cc51855c3b9&amp;territory_code=ekaterinburg&amp;quantity=500&amp;quantity_unit=kg&amp;documents=linked">Со ссылкой на документ</a></p>
+  <details>
+    <summary>Открыть документ, проверить цену и дату</summary>
+    <p>«Мукомол24» публикует 1 250 ₽ за мешок 50 кг. Цена 1 200 ₽ относится к партии от 10 т. Удостоверение качества №15422 от 26 октября 2026 года относится к партии хлебопекарной муки высшего сорта «Кораблино». Это скан удостоверения, реестровый статус указанной в нём декларации отдельно не проверялся. ГОСТ в характеристиках сам по себе не считался документом. Цена 24 ₽/кг у ИП Шувакина относится к размещённой 13 мая 2026 года публикации. Подтверждения цены на дату заказа нет. <a href="https://mukomol24.ru/">Прайс «Мукомол24»</a> · <a href="https://mukomol24.ru/upload/sert522.jpg">Удостоверение</a> · <a href="https://saratov.tradedir.ru/good/p984896-muka_pshenichnaya_vysshego_pervogo_sorta.htm">Объявление ИП Шувакина</a></p>
+  </details>
+
+  <h2>Загрузка и повторный прогон</h2>
+  <details open>
+    <summary>Проверить импорт с откатом и повтор после записи</summary>
+    <p>Команды запускаются из корня проекта. Скрипт проверяет Unix-сокет, имя базы, схему и UUID категорий, сериализует изменения штатной блокировкой и использует <code>SourceStore</code>. Ключи связывают дополнительные страницы с существующим предложением. Сравнение по ИНН, нормализованным именам, доменам, URL и контактам остановит первый импорт при подозрении на дубль. Отпечаток пакета сохраняется в свидетельствах, повтор сверяет их привязки и даты.</p>
+    <pre>backend/.venv/bin/python research/catalog-expansion/import_preview.py
+backend/.venv/bin/python research/catalog-expansion/import_preview.py --apply
+backend/.venv/bin/python research/catalog-expansion/import_preview.py --batch local
+backend/.venv/bin/python research/catalog-expansion/import_preview.py --batch local --apply
+backend/.venv/bin/python research/catalog-expansion/verify_preview.py</pre>
+    <p>До записи первый пробный прогон оставил счётчики 122 компании и 123 предложения. Второй пробный прогон показал прирост 2 и 2 внутри откатываемой транзакции. После записи повтор обоих пакетов дал 0 компаний и 0 предложений. Проверены все 16 карточек по UUID через публичный API. Сбор завершён на двух местных продавцах по последнему поручению владельца. Существующие карточки уральских заводов не дополнялись в этом проходе.</p>
+    <p>Импорт работает по фиксированным сверенным данным без сетевых обращений. Привязки имеют выключенный автоматический обход. Обновление цены предполагает новую сверку первоисточника. Даты проверки описывают работу с витриной, наличие конкретной партии и доставка до фактического адреса требуют подтверждения продавцом. «Фермерский Дворик» исключён из-за приостановки заказов. Для источников с проверкой доступа или ограничением запросов сбор был прекращён. <a href="import_preview.py">Импорт</a> · <a href="verify_preview.py">Проверка</a></p>
+  </details>
+</body>
+</html>

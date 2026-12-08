@@ -1,0 +1,124 @@
+{
+  "database": "goulash_catalog_preview",
+  "revision": "0008",
+  "data_sha256": "7855d4657bb043193b7ee5bbb2815d66ceec30324da8ffe09f1922b76412ff54",
+  "mode": "committed",
+  "before": {
+    "companies": 122,
+    "offers": 123,
+    "sources": 4,
+    "bindings": 123,
+    "facts": 719,
+    "evidence": 1460
+  },
+  "transaction_after": {
+    "companies": 136,
+    "offers": 137,
+    "sources": 5,
+    "bindings": 149,
+    "facts": 809,
+    "evidence": 1550
+  },
+  "new_companies": 14,
+  "new_offers": 14,
+  "rows": [
+    {
+      "key": "rps",
+      "category": "Йогурт",
+      "company_id": "5116b736-8f30-4a85-a8ad-79838265f76a",
+      "offer_id": "dea6b61d-552f-445c-8f20-5e762ff7a330",
+      "product_id": "fb158a87-acc8-446f-89bd-4ad73da8319d"
+    },
+    {
+      "key": "meshcherskie-rosy",
+      "category": "Йогурт",
+      "company_id": "8e305443-25f0-411c-8b02-a047648a49f9",
+      "offer_id": "1a0af4ad-f35f-44de-a3e2-646ce80cfc13",
+      "product_id": "410fec56-b468-405e-9907-e393d282ba01"
+    },
+    {
+      "key": "kalina",
+      "category": "Йогурт",
+      "company_id": "8400d0c6-f12d-4d3f-8687-f6ad9fd714b6",
+      "offer_id": "c273cffe-863f-4f3c-a8b0-cba61d764f29",
+      "product_id": "22ad7911-5a12-4893-ace8-6c25b4ee33e2"
+    },
+    {
+      "key": "global-group",
+      "category": "Йогурт",
+      "company_id": "5b0132f6-87ed-4527-afc2-d47594b1b542",
+      "offer_id": "4b4bd706-bfbd-4c9d-b070-37bb162d45a6",
+      "product_id": "c81d8f24-dad8-4234-b57d-44ccb7b7c6c5"
+    },
+    {
+      "key": "alfa-okolo",
+      "category": "Йогурт",
+      "company_id": "734cc8ac-6524-419a-bd54-432c7d77f2f1",
+      "offer_id": "76760e8f-fa75-4534-8b2a-25546a1d7d46",
+      "product_id": "ae06c887-fcb5-4185-82e5-3c6e39489548"
+    },
+    {
+      "key": "td-vesna",
+      "category": "Йогурт",
+      "company_id": "23aae1d0-8d87-4f05-aa5e-1e53bc2703c0",
+      "offer_id": "e45fd95c-60aa-4708-8a7a-6b0b8f7d1837",
+      "product_id": "d8f3f271-2932-4cd6-bb26-bfd8d981205d"
+    },
+    {
+      "key": "mos-milk",
+      "category": "Йогурт",
+      "company_id": "ad36beed-d139-4f9b-b9d3-8d9421087586",
+      "offer_id": "8c424815-41ad-43bf-a6ce-c6e9d8c2e398",
+      "product_id": "12a12529-308f-42c9-89d3-2610f8cb59b1"
+    },
+    {
+      "key": "gross-food",
+      "category": "Мука",
+      "company_id": "c482fa35-adb0-4f93-8416-30d396293d5f",
+      "offer_id": "4de6ddbf-bdda-463d-9fff-975c085ff5d2",
+      "product_id": "f7553e98-a6ab-44e8-b3d6-33a7f5e06b97"
+    },
+    {
+      "key": "mukomoloff",
+      "category": "Мука",
+      "company_id": "dd786eb5-bdd4-407f-b2d9-6ec56dc78004",
+      "offer_id": "a1920d01-2124-44b8-941e-cc88e9fc0600",
+      "product_id": "94e1b2a5-da6c-495a-bf6e-86b4bfdbab81"
+    },
+    {
+      "key": "belyaevskaya",
+      "category": "Мука",
+      "company_id": "daf20c06-7bbe-45ed-8c7b-d8e6edc9bd99",
+      "offer_id": "c1f8da51-af97-43f7-81bb-39cc0d40ef5a",
+      "product_id": "056c9917-25c7-42c9-aa39-f3fdd048e809"
+    },
+    {
+      "key": "mukomol24",
+      "category": "Мука",
+      "company_id": "aa713b50-dad5-4c12-90e0-e2dbd74fa8c2",
+      "offer_id": "93e7d56e-20de-4cf9-89b6-c5891aff8cd3",
+      "product_id": "54613416-013b-44bd-9342-543b2e16d5d8"
+    },
+    {
+      "key": "nilan",
+      "category": "Мука",
+      "company_id": "65ed8eee-ea30-49c2-a7e0-150a94819a2c",
+      "offer_id": "98d133b7-9adf-4c04-8ea4-665ff7e2ad22",
+      "product_id": "42ad78cd-1e31-48a4-921a-df58d125381c"
+    },
+    {
+      "key": "shuvakin",
+      "category": "Мука",
+      "company_id": "43de3911-c0b4-43e2-9eb2-7851eac1b53c",
+      "offer_id": "066940b8-44b7-4b27-805c-8338ba292ba6",
+      "product_id": "1816851b-d320-4423-b55d-e901b390cf58"
+    },
+    {
+      "key": "sladkiy-gorod",
+      "category": "Мука",
+      "company_id": "555f7afd-09d5-44c2-8102-4db3cf609c7b",
+      "offer_id": "cc021be7-c674-407b-84df-e14d7cd4f4d5",
+      "product_id": "4c14a6ee-ddea-4990-a8f0-5274eddcb460"
+    }
+  ]
+}

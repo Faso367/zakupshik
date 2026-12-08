@@ -1,0 +1,284 @@
+{
+  "format_version": 1,
+  "verified_on": "2026-12-08",
+  "notes": [
+    "Москва обозначена как город федерального значения, тип city соответствует схеме каталога. Москва, Московская область и Ленинградская область — разные зоны.",
+    "Конкретный московский адрес на «На полке» и контекст витрины ОКОЛО не доказывают сплошную зону. Эти предложения требуют уточнения зоны, в том числе для Екатеринбурга.",
+    "Для «Весны» источник прямо указывает Ленинградскую область. При другом регионе оригинал предлагает связаться с поставщиком.",
+    "Добавление городских и областных маршрутов «Мос-Милк» дополняет отдельную отправку по России транспортной компанией клиента.",
+    "У «НИЛАН» в карточке Липецк и прямо указана доставка собственным транспортом по региону."
+  ],
+  "territories": [
+    {
+      "code": "moscow",
+      "name": "Москва",
+      "kind": "city",
+      "parent_code": "ru"
+    },
+    {
+      "code": "moscow-oblast",
+      "name": "Московская область",
+      "kind": "region",
+      "parent_code": "ru"
+    },
+    {
+      "code": "leningrad-oblast",
+      "name": "Ленинградская область",
+      "kind": "region",
+      "parent_code": "ru"
+    },
+    {
+      "code": "lipetsk-oblast",
+      "name": "Липецкая область",
+      "kind": "region",
+      "parent_code": "ru"
+    }
+  ],
+  "territory_corrections": [
+    {
+      "initial_key": "td-vesna",
+      "territory_code": "leningrad-oblast",
+      "excerpt": "Поставщик осуществляет доставку · Ленинградская область. Если вы не нашли свой регион, свяжитесь с поставщиком, чтобы уточнить возможность доставки."
+    },
+    {
+      "initial_key": "nilan",
+      "territory_code": "lipetsk-oblast",
+      "excerpt": "Липецк. Доставка: собственным транспортом по региону либо самовывоз со склада."
+    }
+  ],
+  "records": [
+    {
+      "key": "dinastia",
+      "company": "Гастроном «Династия»",
+      "category": "Йогурт",
+      "category_id": "ccaca6e0-e9d7-4a84-89ce-76f06bef6059",
+      "product": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+      "pages": [
+        {
+          "url": "https://dinastia96.ru/produkty-pitaniya/yogurt-grecheskiy-teos-140gr",
+          "observed_at": "2026-12-08T05:24:39+00:00",
+          "sha256": "f7b6bafcc89814ba5b8a1c1ee125a734b0dc509d48e11c1f6b20f87b309d1bb7",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+              "excerpt": "Йогурт греческий TEOS 140гр · Код товара 6463 · Производитель Савушкин. На фото упаковки: «Савушкин TEOS 2% ГРЕЧЕСКИЙ ЙОГУРТ»."
+            },
+            {
+              "kind": "price",
+              "value": {
+                "kind": "fixed",
+                "amount": "77",
+                "currency": "RUB",
+                "unit": "piece"
+              },
+              "excerpt": "Йогурт греческий TEOS 140гр · Наличие: Есть в наличии · Цена: 77 руб · Итого: 77 руб"
+            }
+          ],
+          "contacts": [
+            {
+              "kind": "website",
+              "value": "https://dinastia96.ru/"
+            }
+          ]
+        },
+        {
+          "url": "https://dinastia96.ru/poryadok-dostavki",
+          "observed_at": "2026-12-08T05:23:58+00:00",
+          "sha256": "1c636587d11c583fe1d642d1a6946f56c2749f928f44053df85d6eb70cfef43a",
+          "delivery": [
+            {
+              "territory_code": "ekaterinburg",
+              "method": "pickup",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Забрать свой заказ вы можете в нашем магазине по адресу Дарьинская 7а!"
+                },
+                {
+                  "kind": "pickup_address",
+                  "value": "Екатеринбург, ул. Дарьинская, 7а",
+                  "excerpt": "Забрать свой заказ вы можете в нашем магазине по адресу Дарьинская 7а!"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://dinastia96.ru/dostavka",
+          "observed_at": "2026-12-08T05:23:57+00:00",
+          "sha256": "1266003d0c8654764c1b6f1933c2fcbaa1b4050250a5c575d6ef8cd620ccbf31",
+          "facts": [
+            {
+              "kind": "minimum_order",
+              "value": {
+                "value": "500",
+                "unit": "rub"
+              },
+              "excerpt": "Минимальная сумма заказа — 500 рублей."
+            }
+          ]
+        },
+        {
+          "url": "https://dinastia96.ru/image/cache/catalog/import_files/11/11c18f55-dd65-11e9-8430-485b392887e1_1e443a00-5418-11ec-9db6-485b392887e1-500x450.jpeg",
+          "observed_at": "2026-12-08T05:27:27+00:00",
+          "sha256": "00f74d9cf68be0327866adcceb186226b57b2d996f179918bbd9ddb44122df8a"
+        }
+      ],
+      "notes": [
+        "Розничный продавец. Артикул и 2% сверены по фото упаковки. В текстовом описании карточки есть расхождения с другими продавцами по пищевой ценности и стране, эти поля не импортированы.",
+        "Страница «Доставка и оплата» пишет о Яндекс.Доставке по городу, «Порядок доставки» говорит, что доставки сейчас нет. В обеих указан самовывоз на Дарьинской, 7а. Явный общий денежный минимум заказа взят со страницы «Доставка и оплата»."
+      ]
+    },
+    {
+      "key": "gastronomija",
+      "company": "Гастрономия в Покровском",
+      "category": "Йогурт",
+      "category_id": "ccaca6e0-e9d7-4a84-89ce-76f06bef6059",
+      "product": "Йогурт сливочный «Коломенский» Мак-бисквит-чернослив 9%, 170 г",
+      "pages": [
+        {
+          "url": "https://gastronomija.ru/catalog/molochnye_produkty_yaytso/yogurty_deserty_kokteyli/yogurt_slivochnyy_kolomenskiy_mak_biskvit_chernosliv_9_170_g_bzmzh/",
+          "observed_at": "2026-12-08T05:21:48+00:00",
+          "sha256": "259593a33ba12635d4450a4c1f8ddb81c2d3e86fde3ce5ecf57f0654d6db9f82",
+          "facts": [
+            {
+              "kind": "product_listing",
+              "value": "Йогурт сливочный «Коломенский» Мак-бисквит-чернослив 9%, 170 г",
+              "excerpt": "Йогурт сливочный Коломенский Мак-бисквит-чернослив 9%, 170 г, БЗМЖ · Артикул: 23173426"
+            },
+            {
+              "kind": "price",
+              "value": {
+                "kind": "fixed",
+                "amount": "124",
+                "currency": "RUB",
+                "unit": "piece"
+              },
+              "excerpt": "124 руб. /шт · Достаточно"
+            }
+          ],
+          "contacts": [
+            {
+              "kind": "website",
+              "value": "https://gastronomija.ru/"
+            }
+          ]
+        },
+        {
+          "url": "https://gastronomija.ru/information/zakaz_i_dostavka/",
+          "observed_at": "2026-12-08T05:21:17+00:00",
+          "sha256": "2a372333b89fa22fcddf40e16df0b78010612246efade7616462f999fdf03f17",
+          "delivery": [
+            {
+              "territory_code": "ekaterinburg",
+              "method": "supplier_delivery",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "По Екатеринбургу - стоимость доставки 350 руб.; минимальная сумма заказа - 2000 руб.; бесплатная доставка - при сумме от 5000 руб."
+                },
+                {
+                  "kind": "minimum_order",
+                  "value": {
+                    "value": "2000",
+                    "unit": "rub"
+                  },
+                  "excerpt": "По Екатеринбургу - стоимость доставки 350 руб.; минимальная сумма заказа - 2000 руб.; бесплатная доставка - при сумме от 5000 руб."
+                },
+                {
+                  "kind": "delivery_tariff",
+                  "value": {
+                    "kind": "fixed",
+                    "amount": "350",
+                    "currency": "RUB",
+                    "unit": "trip"
+                  },
+                  "excerpt": "По Екатеринбургу - стоимость доставки 350 руб.; минимальная сумма заказа - 2000 руб.; бесплатная доставка - при сумме от 5000 руб."
+                },
+                {
+                  "kind": "free_delivery_threshold",
+                  "value": {
+                    "kind": "money",
+                    "value": "5000",
+                    "currency": "RUB",
+                    "unit": "rub"
+                  },
+                  "excerpt": "По Екатеринбургу - стоимость доставки 350 руб.; минимальная сумма заказа - 2000 руб.; бесплатная доставка - при сумме от 5000 руб."
+                }
+              ]
+            }
+          ],
+          "contacts": [
+            {
+              "kind": "phone",
+              "value": "+79122123030"
+            }
+          ]
+        }
+      ],
+      "legal_name": "ООО «Миллезим»",
+      "notes": [
+        "Розничный продавец. ООО «Миллезим» указано в подвале официальной карточки. Охват за городом ограничен 50 км, условия не распространены на всю область."
+      ]
+    },
+    {
+      "key": "mos-milk-local-routes",
+      "company": "Мос-Милк",
+      "category": "Йогурт",
+      "category_id": "ccaca6e0-e9d7-4a84-89ce-76f06bef6059",
+      "product": "Йогурт «Савушкин Teos» греческий натуральный 2%, 140 г",
+      "pages": [
+        {
+          "url": "https://mos-milk.ru/delivery-payment",
+          "observed_at": "2026-12-08T05:06:15+00:00",
+          "sha256": "75d75c4aba6261235b9be68583326fe8c6f8775ab0cb6f1ac64ea34261f9ef0a",
+          "delivery": [
+            {
+              "territory_code": "moscow",
+              "method": "supplier_delivery",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Осуществляем доставку по Москве и Московской области."
+                },
+                {
+                  "kind": "minimum_order",
+                  "value": {
+                    "value": "40000",
+                    "unit": "rub"
+                  },
+                  "excerpt": "Сумма минимальной партии поставки товара: при доставке - 40 000 руб."
+                }
+              ]
+            },
+            {
+              "territory_code": "moscow-oblast",
+              "method": "supplier_delivery",
+              "facts": [
+                {
+                  "kind": "delivery_coverage",
+                  "value": true,
+                  "excerpt": "Осуществляем доставку по Москве и Московской области."
+                },
+                {
+                  "kind": "minimum_order",
+                  "value": {
+                    "value": "40000",
+                    "unit": "rub"
+                  },
+                  "excerpt": "Сумма минимальной партии поставки товара: при доставке - 40 000 руб."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "legal_name": "ООО «Мос-Милк»",
+      "existing_offer_key": "mos-milk"
+    }
+  ]
+}
