@@ -1,0 +1,106 @@
+@import url("/design-assets/fonts.css");
+@import url("/design-assets/catalog-fonts.css");
+
+html[data-design="atlas"] body { background: #e6e5d9; }
+[data-design="atlas"] .goods.route {
+  --font: Manrope, sans-serif;
+  --bg: #f5f3e9;
+  --surface: #fffdf5;
+  --ink: #143b2d;
+  --text: #283e32;
+  --muted: #516254;
+  --line: #c6ccba;
+  --accent: #20583c;
+  --onAccent: #fffdf5;
+  --soft: #dce8ca;
+  --display: "PT Serif", Georgia, serif;
+}
+
+[data-design="atlas"] .route :is(h1, h2, .nameBtn, .wordmark) {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+[data-design="atlas"] .route .mast {
+  --ink: #fcfaee;
+  --line: #698374;
+  --surface: transparent;
+  --muted: #c3d4c6;
+  --soft: #375d47;
+  background: #153a2c;
+}
+[data-design="atlas"] .mast .brandShape i { background: #c5d5a5; }
+[data-design="atlas"] .mast .gb { border-radius: 22px; }
+[data-design="atlas"] .mastNav .gb:not(.activeTool) { border-color: transparent; }
+[data-design="atlas"] .route .routeIntro {
+  background: linear-gradient(90deg, #193e2c 38%, #193e2ce6 52%, #193e2c40),
+    url("/design-assets/wheat.webp") right 48% / 63% auto no-repeat, #193e2c;
+  padding-block: clamp(24px, 3.8vw, 48px) 25px;
+}
+[data-design="atlas"] .route .routeIntro h1 {
+  font-family: var(--display);
+  color: #fff9e8;
+  font-size: clamp(36px, 5.3vw, 67px);
+  margin: 0 0 .50em;
+}
+[data-design="atlas"] .route .compactSearch {
+  background: var(--surface);
+  color: var(--text);
+  max-width: none;
+  padding: clamp(15px, 2vw, 26px);
+  border-radius: 4px;
+  box-shadow: 0 3px 14px #0f271c20;
+}
+[data-design="atlas"] .route .compactSearch h2 { font-size: 22px; }
+[data-design="atlas"] .route .routeCols { padding-block-start: clamp(25px, 3vw, 39px); }
+[data-design="atlas"] .route .listHead h2 { font-size: clamp(32px, 3.1vw, 42px); }
+[data-design="atlas"] .route .total { font-family: var(--font); }
+[data-design="atlas"] .route .resultList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  border: 0;
+  align-items: stretch;
+}
+[data-design="atlas"] .route .routeList .resultRow.supplierRow {
+  grid-template: "info" auto "actions" auto "meta" 1fr / minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  padding: clamp(15px, 1.65vw, 24px);
+  border: 1px solid var(--line);
+  border-top: 3px solid #76936d;
+  border-radius: 3px;
+  background: var(--surface);
+}
+[data-design="atlas"] .route .supplierRow .rowInfo {
+  grid-area: info;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  grid-template: "who" auto "ship" auto / minmax(0, 1fr);
+}
+[data-design="atlas"] .route .supplierRow .nameBtn { font-size: 23px; }
+[data-design="atlas"] .route .avatar {
+  background: #e3e8d5;
+  color: #355639;
+  border: 1px solid #bdc9af;
+  border-radius: 50%;
+  font-family: var(--display);
+  font-size: 16px;
+}
+[data-design="atlas"] .route .routeList .rowInfo > .rowShipping { padding: 0; }
+[data-design="atlas"] .route .supplierRow .rowActions { justify-content: flex-start; }
+[data-design="atlas"] .route .rowActions > .contactField {
+  display: grid;
+  gap: 2px;
+}
+[data-design="atlas"] .route .rowActions > .contactField > span { position: static; }
+[data-design="atlas"] .route .rowActions > .contactField select { width: 100%; }
+[data-design="atlas"] .route .supplierRow > .rowMeta {
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+  align-self: end;
+}
+@media (max-width: 580px) {
+  [data-design="atlas"] .route .routeIntro { background-size: auto, cover; }
+}

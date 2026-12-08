@@ -1,0 +1,99 @@
+@import url("/design-assets/fonts.css");
+
+html[data-design="registry"] body { background: #101f1b; }
+[data-design="registry"] .goods.route {
+  --font: Inter, sans-serif;
+  --display: "Roboto Condensed", "Arial Narrow", sans-serif;
+  --bg: #10251f;
+  --surface: #183229;
+  --ink: #f2f6ec;
+  --text: #e2ebe2;
+  --muted: #b0c5b9;
+  --line: #405e50;
+  --soft: #385840;
+  --accent: #c1e491;
+  --onAccent: #192e21;
+  color-scheme: dark;
+}
+[data-design="registry"] .route :is(h1, h2, h3, .wordmark, .nameBtn) {
+  font-family: var(--display);
+  letter-spacing: -.02em;
+}
+[data-design="registry"] .route .mast {
+  background: #0c1e18;
+  border-bottom: 2px solid #789565;
+}
+[data-design="registry"] .route .brandShape i { background: var(--accent); }
+[data-design="registry"] .mast .pickedTotal { color: var(--onAccent); }
+[data-design="registry"] .route .gb,
+[data-design="registry"] .route :is(input, select, textarea) { border-radius: 4px; }
+[data-design="registry"] .route .mastNav .activeTool,
+[data-design="registry"] .route .quickShips [aria-pressed="true"] {
+  color: #d7edb5;
+  border-color: #9ebf84;
+  background: #294836;
+}
+[data-design="registry"] .route .routeIntro {
+  background: #1b382c;
+  padding: 24px clamp(15px, 2.2vw, 30px);
+  border-bottom: 1px solid var(--line);
+}
+[data-design="registry"] .route .routeIntro h1 {
+  font-size: clamp(34px, 3.5vw, 46px);
+  line-height: 1.03;
+  margin-bottom: 27px;
+}
+[data-design="registry"] .route .compactSearch {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+[data-design="registry"] .route .compactSearch h2 {
+  font: 600 15px var(--display);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--accent);
+}
+[data-design="registry"] .route .routeCols { padding: clamp(16px, 2.2vw, 32px); }
+[data-design="registry"] .route .listHead h2 { font-size: clamp(29px, 3.2vw, 42px); }
+[data-design="registry"] .route .total {
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--onAccent);
+  font: 600 16px var(--display);
+}
+[data-design="registry"] .route .resultList { border-block: 1px solid var(--line); }
+[data-design="registry"] .route .routeList .supplierRow {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+}
+[data-design="registry"] .route .supplierRow:nth-child(odd) { background: #163027; }
+[data-design="registry"] .route .supplierRow:last-child { border-bottom: 0; }
+[data-design="registry"] .route .nameBtn { font-size: 21px; line-height: 1.13; }
+[data-design="registry"] .route .avatar {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: #cce4b5;
+  background: #244333;
+  font-family: var(--display);
+  font-size: 16px;
+}
+[data-design="registry"] .route .gb.chip { border-radius: 4px; }
+[data-design="registry"] .route .filterRail { border-radius: 4px; }
+[data-design="registry"] .route .contactField select:is([data-stage="ready"], [data-stage="declined"], [data-stage="noReply"], [data-stage="contacted"]) { color: #182b21; }
+[data-design="registry"] .route .entryError { color: #ffb59b; }
+@media (forced-colors: none) {
+  [data-design="registry"] .route input[type="number"]::-webkit-inner-spin-button { background-color: #b7cba9; }
+}
+@media (min-width: 1000px) {
+  [data-design="registry"] .route main > div:has(> .routeIntro) {
+    display: grid;
+    grid-template-columns: clamp(235px, 23vw, 290px) minmax(0, 1fr);
+    min-height: calc(100vh - 68px);
+  }
+  [data-design="registry"] .route .routeIntro {
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+    padding-block-start: 34px;
+  }
+}
