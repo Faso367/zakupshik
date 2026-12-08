@@ -5,7 +5,7 @@ import { purchaseError, purchaseOrderStatus, usePurchaseApi, type PurchaseOrderS
 import { usePurchaseScope } from '../../composables/usePurchaseScope'
 
 definePageMeta({ middleware: 'auth' })
-useHead({ title: 'Заказы — Goulash.tech' })
+useHead({ title: 'Заказы — Маршрут закупок' })
 
 const api = usePurchaseApi()
 const { scope, capture } = usePurchaseScope()

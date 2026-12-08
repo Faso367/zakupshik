@@ -1,4 +1,4 @@
-# Запуск backend Goulash.tech
+# Запуск серверной части каталога
 
 Нужны `uv`, Python 3.12 и PostgreSQL 16. Команды ниже выполняются из корня репозитория. `uv` использует версию Python из `backend/.python-version` и создаёт `backend/.venv`.
 

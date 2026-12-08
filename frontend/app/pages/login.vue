@@ -5,7 +5,7 @@ import { useSession } from '../composables/useSession'
 import { sessionReturnTo } from '../utils/sessionReturn'
 import { sessionErrorMessage } from '../utils/sessionState'
 
-useHead({ title: 'Вход — Goulash.tech' })
+useHead({ title: 'Вход — Маршрут закупок' })
 
 const route = useRoute()
 const router = useRouter()

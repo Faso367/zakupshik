@@ -11,7 +11,7 @@ import {
 import { sessionReturnTo } from '../../utils/sessionReturn'
 
 definePageMeta({ middleware: 'auth' })
-useHead({ title: 'Добавить кандидата — Goulash.tech' })
+useHead({ title: 'Добавить кандидата — Маршрут закупок' })
 
 const route = useRoute()
 const router = useRouter()

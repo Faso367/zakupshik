@@ -4,7 +4,7 @@ import { useCatalog, useCatalogRead } from '~/composables/useCatalog'
 import { useFilters } from '~/composables/useFilters'
 
 definePageMeta({ middleware: 'auth' })
-useHead({ title: 'Сравнение поставщиков · Goulash.tech' })
+useHead({ title: 'Сравнение поставщиков · Маршрут закупок' })
 
 const route = useRoute()
 const session = useSession()

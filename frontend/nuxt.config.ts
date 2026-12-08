@@ -7,7 +7,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'ru' },
-      title: 'Goulash.tech',
+      title: 'Маршрут закупок',
     },
   },
 })

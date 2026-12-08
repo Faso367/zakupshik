@@ -35,7 +35,7 @@ def create_app(settings: Settings | None = None, *, engine: Engine | None = None
                 database.dispose()
 
     app = FastAPI(
-        title="Goulash.tech API",
+        title="API · Маршрут закупок",
         version="0.1.0",
         lifespan=lifespan,
         docs_url=f"{API_PREFIX}/docs",

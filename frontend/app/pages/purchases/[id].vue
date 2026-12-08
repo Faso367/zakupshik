@@ -7,7 +7,7 @@ import { usePurchaseScope } from '../../composables/usePurchaseScope'
 import { catalogDate } from '../../utils/catalogDisplay'
 
 definePageMeta({ middleware: 'auth' })
-useHead({ title: 'Сделка — Goulash.tech' })
+useHead({ title: 'Сделка — Маршрут закупок' })
 
 const route = useRoute()
 const id = computed(() => String(route.params.id))

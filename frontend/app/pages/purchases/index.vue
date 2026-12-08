@@ -7,7 +7,7 @@ import { usePurchaseScope } from '../../composables/usePurchaseScope'
 import { catalogDate } from '../../utils/catalogDisplay'
 
 definePageMeta({ middleware: 'auth' })
-useHead({ title: 'История закупок — Goulash.tech' })
+useHead({ title: 'История закупок — Маршрут закупок' })
 
 const api = usePurchaseApi()
 const { scope, capture } = usePurchaseScope()

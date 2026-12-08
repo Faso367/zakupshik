@@ -20,7 +20,7 @@ import { catalogDate, catalogTerritoryLabel } from '../../utils/catalogDisplay'
 import { catalogQueryValue } from '../../utils/catalogRoute'
 
 definePageMeta({ middleware: 'auth' })
-useHead({ title: 'Заказ — Goulash.tech' })
+useHead({ title: 'Заказ — Маршрут закупок' })
 
 const route = useRoute()
 const id = computed(() => String(route.params.id))

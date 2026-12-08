@@ -115,7 +115,7 @@ function offerOpen(offerId: string, entry: (typeof products.value)[number]) {
   return expandedOffers.get(offerId) ?? offerId === preferred
 }
 
-useHead(() => ({ title: card.value ? `${card.value.supplier.name} · Goulash.tech` : 'Поставщик · Goulash.tech' }))
+useHead(() => ({ title: card.value ? `${card.value.supplier.name} · Маршрут закупок` : 'Поставщик · Маршрут закупок' }))
 
 watch([() => card.value?.supplier.id, supplierId], ([canonical, current]) => {
   if (canonical && canonical !== current && route.path.startsWith('/suppliers/')) {
