@@ -1,9 +1,9 @@
 # Креды для входа в аккаунт
 anna
-0_PtvNR_fx1Q7H6rwi_7C69bjqZkJuVs
+oUH4kV5K9U7aTSQYBnVwXltaSFynjeZFzdVq
 
 boris
-Fkygeo3zklYpd5_UfD-J3dxnw_QLf-t-
+qpJnX5I8Zdlu1URyxIVFaYVQOqVmBBUyB8KU
 
 # Каталог поставщиков для закупщика
 
